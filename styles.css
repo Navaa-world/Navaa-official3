@@ -4693,53 +4693,34 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
   box-shadow: 0 8px 28px rgba(20, 33, 58, .14);
 }
 
-/* NAVAA DASHBOARD — immersive mining experience (visual only). */
-#pageDashboard .navaa-mining-hub{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:18px;width:100%;min-width:0;margin:18px 0 0;padding:clamp(17px,3vw,27px);overflow:hidden;border:1px solid rgba(24,214,197,.22);border-radius:20px;background:radial-gradient(ellipse at 16% 48%,rgba(24,214,197,.13),transparent 38%),radial-gradient(ellipse at 84% 8%,rgba(34,115,154,.17),transparent 40%),linear-gradient(135deg,#0b1728,#0a1425 48%,#101d34);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 36px rgba(0,0,0,.18),0 0 26px rgba(24,214,197,.055)}
-#pageDashboard .mining-hub-glow{position:absolute;z-index:-1;top:-115px;left:20%;width:320px;height:260px;border-radius:50%;background:rgba(24,214,197,.13);filter:blur(75px);pointer-events:none}
-#pageDashboard .mining-hub-topline,#pageDashboard .mining-hub-brand,#pageDashboard .mining-hub-foot,#pageDashboard .mining-hub-bottom{display:flex;align-items:center}
-#pageDashboard .mining-hub-topline{justify-content:space-between;gap:12px}
-#pageDashboard .mining-hub-brand{gap:8px;color:#a7c9d1;font-size:10px;font-weight:750;letter-spacing:1.7px}
-#pageDashboard .mining-live-dot,#pageDashboard .mining-foot-pulse{position:relative;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#18d6c5;box-shadow:0 0 10px rgba(24,214,197,.9)}
-#pageDashboard .mining-live-dot:after{position:absolute;inset:-4px;border:1px solid rgba(24,214,197,.45);border-radius:50%;content:"";animation:navaaMiningPulse 2.2s ease-out infinite}
-#pageDashboard .mining-hub-tag{padding:5px 9px;border:1px solid rgba(24,214,197,.2);border-radius:999px;color:#8de9df;background:rgba(24,214,197,.07);font-size:9px;font-weight:700;letter-spacing:1.1px}
-#pageDashboard .mining-hub-main{display:grid;grid-template-columns:minmax(130px,.72fr) minmax(0,1.6fr);align-items:center;gap:clamp(18px,4vw,42px);min-width:0}
-#pageDashboard .mining-core-visual{position:relative;display:grid;place-items:center;width:min(100%,220px);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:radial-gradient(circle,rgba(24,214,197,.09) 0 25%,transparent 68%)}
-#pageDashboard .mining-orbit{position:absolute;display:block;border:1px solid rgba(67,223,211,.3);border-radius:50%;box-shadow:inset 0 0 13px rgba(24,214,197,.045),0 0 13px rgba(24,214,197,.06)}
-#pageDashboard .mining-orbit-one{width:48%;height:48%;border-color:rgba(24,214,197,.65);animation:navaaMiningSpin 8s linear infinite}
-#pageDashboard .mining-orbit-two{width:70%;height:70%;border-style:dashed;animation:navaaMiningSpin 18s linear infinite reverse}
-#pageDashboard .mining-orbit-three{width:91%;height:91%;border-color:rgba(88,171,204,.24);animation:navaaMiningSpin 28s linear infinite}
-#pageDashboard .mining-core-center{display:grid;place-items:center;width:35%;height:35%;border:1px solid rgba(111,247,232,.75);border-radius:50%;background:radial-gradient(circle at 35% 28%,#1b7c83,#0b3448 65%,#091c30);box-shadow:0 0 18px rgba(24,214,197,.38),inset 0 0 17px rgba(24,214,197,.2);animation:navaaCoreBreath 3.4s ease-in-out infinite}
-#pageDashboard .mining-core-mark{color:#c8fff8;font-size:clamp(25px,4vw,42px);font-weight:800;line-height:1;text-shadow:0 0 16px rgba(104,255,236,.85)}
-#pageDashboard .mining-core-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#9afff3;box-shadow:0 0 10px 2px rgba(24,214,197,.8)}
-#pageDashboard .particle-one{top:13%;left:49%;animation:navaaParticleFloat 3.2s ease-in-out infinite}
-#pageDashboard .particle-two{right:10%;bottom:29%;animation:navaaParticleFloat 4s ease-in-out infinite .5s}
-#pageDashboard .particle-three{left:16%;bottom:22%;animation:navaaParticleFloat 3.6s ease-in-out infinite 1s}
-#pageDashboard .mining-hub-copy{min-width:0}
-#pageDashboard .mining-kicker{color:#54cfc5;font-size:9px;font-weight:750;letter-spacing:1.8px}
-#pageDashboard .mining-hub-copy h2{margin:7px 0 6px;color:#ecfffd;font-size:clamp(19px,2.8vw,27px);font-weight:700;line-height:1.2;letter-spacing:-.45px}
-#pageDashboard .mining-hub-copy p{max-width:440px;margin:0;color:#91aebc;font-size:clamp(11px,1.35vw,13px);line-height:1.6}
-#pageDashboard .mining-energy-line{display:flex;align-items:center;gap:4px;width:min(100%,260px);height:14px;margin-top:15px;overflow:hidden}
-#pageDashboard .mining-energy-line span{flex:1 1 0;height:3px;border-radius:4px;background:linear-gradient(90deg,rgba(24,214,197,.18),#36e6d3);box-shadow:0 0 8px rgba(24,214,197,.45);transform-origin:center;animation:navaaEnergyWave 1.4s ease-in-out infinite alternate}
-#pageDashboard .mining-energy-line span:nth-child(3n){animation-delay:-.45s}
-#pageDashboard .mining-energy-line span:nth-child(3n+1){animation-delay:-.9s}
-#pageDashboard .mining-hub-foot{flex-wrap:wrap;gap:7px;margin-top:13px;color:#7897a7;font-size:8px;font-weight:700;letter-spacing:1.1px}
-#pageDashboard .mining-foot-separator{color:#315b69}
-#pageDashboard .mining-foot-pulse{width:5px;height:5px;flex-basis:5px}
-#pageDashboard .mining-hub-bottom{justify-content:center;gap:15px;padding-top:13px;border-top:1px solid rgba(130,191,202,.12);color:#8eb6c0;font-size:9px;font-weight:750;letter-spacing:2px}
-#pageDashboard .mining-hub-bottom i{width:4px;height:4px;border-radius:50%;background:#20cfc0;box-shadow:0 0 8px rgba(24,214,197,.8)}
+/* NAVAA DASHBOARD — centered animated brand mining core. */
+#pageDashboard .navaa-mining-hub{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-height:clamp(270px,34vw,390px);margin:18px 0 0;padding:22px 12px;overflow:hidden;border:1px solid rgba(24,214,197,.2);border-radius:20px;background:radial-gradient(circle at 50% 50%,rgba(24,214,197,.13),transparent 34%),radial-gradient(ellipse at 50% 0%,rgba(30,117,145,.15),transparent 65%),linear-gradient(145deg,#0b1728,#091525 58%,#101d34);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 36px rgba(0,0,0,.18),0 0 28px rgba(24,214,197,.06)}
+#pageDashboard .navaa-mining-hub:before,#pageDashboard .navaa-mining-hub:after{position:absolute;content:"";pointer-events:none;border-radius:50%}
+#pageDashboard .navaa-mining-hub:before{width:min(76vw,390px);aspect-ratio:1;background:rgba(24,214,197,.12);filter:blur(75px);animation:miningAmbientGlow 5s ease-in-out infinite alternate}
+#pageDashboard .navaa-mining-hub:after{inset:12px;border:1px solid rgba(93,194,197,.08);border-radius:14px}
+#pageDashboard .mining-core-visual{position:relative;z-index:1;display:grid;place-items:center;width:clamp(220px,32vw,310px);max-width:82vw;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,rgba(24,214,197,.13) 0 27%,rgba(24,214,197,.035) 48%,transparent 70%);filter:drop-shadow(0 0 22px rgba(24,214,197,.12))}
+#pageDashboard .mining-orbit{position:absolute;display:block;border:1px solid rgba(67,223,211,.3);border-radius:50%;pointer-events:none}
+#pageDashboard .mining-orbit-one{width:55%;height:55%;border-color:rgba(24,214,197,.7);box-shadow:0 0 14px rgba(24,214,197,.15),inset 0 0 12px rgba(24,214,197,.08);animation:navaaMiningSpin 7s linear infinite}
+#pageDashboard .mining-orbit-two{width:73%;height:73%;border-style:dashed;border-color:rgba(75,213,207,.42);animation:navaaMiningSpin 17s linear infinite reverse}
+#pageDashboard .mining-orbit-three{width:91%;height:91%;border-color:rgba(88,171,204,.27);box-shadow:0 0 18px rgba(24,214,197,.06);animation:navaaMiningSpin 28s linear infinite}
+#pageDashboard .mining-orbit-four{width:100%;height:100%;border-color:rgba(24,214,197,.12);border-style:dotted;animation:navaaMiningSpin 36s linear infinite reverse}
+#pageDashboard .mining-core-center{position:relative;display:grid;place-items:center;width:48%;height:48%;border:1px solid rgba(111,247,232,.65);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(34,125,130,.95),rgba(8,45,61,.96) 68%,#081b2c);box-shadow:0 0 22px rgba(24,214,197,.34),inset 0 0 22px rgba(24,214,197,.2);animation:navaaCoreBreath 3.2s ease-in-out infinite}
+#pageDashboard .mining-logo-aura{position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(94,255,233,.24),transparent 42%,rgba(94,255,233,.18),transparent 76%);filter:blur(9px);animation:navaaMiningSpin 6s linear infinite}
+#pageDashboard .mining-core-logo{position:relative;z-index:1;display:block;width:76%;height:76%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;border-radius:50%;filter:drop-shadow(0 0 10px rgba(119,255,239,.55));animation:miningLogoFloat 3.2s ease-in-out infinite}
+#pageDashboard .mining-core-particle{position:absolute;z-index:2;width:5px;height:5px;border-radius:50%;background:#a5fff5;box-shadow:0 0 11px 2px rgba(24,214,197,.8)}
+#pageDashboard .particle-one{top:10%;left:49%;animation:navaaParticleFloat 3.2s ease-in-out infinite}
+#pageDashboard .particle-two{right:8%;bottom:29%;animation:navaaParticleFloat 4s ease-in-out infinite .5s}
+#pageDashboard .particle-three{left:12%;bottom:22%;animation:navaaParticleFloat 3.6s ease-in-out infinite 1s}
+#pageDashboard .particle-four{right:20%;top:17%;width:3px;height:3px;animation:navaaParticleFloat 3.8s ease-in-out infinite .8s}
+@keyframes miningAmbientGlow{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@keyframes miningLogoFloat{0%,100%{transform:scale(.97)}50%{transform:scale(1.035)}}
 @keyframes navaaMiningSpin{to{transform:rotate(360deg)}}
-@keyframes navaaMiningPulse{0%{transform:scale(.65);opacity:.85}100%{transform:scale(1.9);opacity:0}}
-@keyframes navaaCoreBreath{0%,100%{transform:scale(.96);box-shadow:0 0 15px rgba(24,214,197,.3),inset 0 0 14px rgba(24,214,197,.18)}50%{transform:scale(1.04);box-shadow:0 0 27px rgba(24,214,197,.5),inset 0 0 19px rgba(24,214,197,.28)}}
-@keyframes navaaParticleFloat{0%,100%{transform:translate3d(0,0,0);opacity:.5}50%{transform:translate3d(4px,-7px,0);opacity:1}}
-@keyframes navaaEnergyWave{from{transform:scaleY(.55);opacity:.55}to{transform:scaleY(1.6);opacity:1}}
-[data-theme="light"] #pageDashboard .navaa-mining-hub{border-color:rgba(8,153,145,.24);background:radial-gradient(ellipse at 16% 48%,rgba(15,191,178,.14),transparent 38%),radial-gradient(ellipse at 84% 8%,rgba(49,139,172,.12),transparent 40%),linear-gradient(135deg,#effbfa,#e8f4f6 52%,#f2f7fc);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 30px rgba(20,55,75,.1)}
-[data-theme="light"] #pageDashboard .mining-hub-brand{color:#52727c}
-[data-theme="light"] #pageDashboard .mining-hub-tag{color:#087f79;background:rgba(15,191,178,.09)}
-[data-theme="light"] #pageDashboard .mining-core-center{background:radial-gradient(circle at 35% 28%,#69d8cf,#167f82 65%,#15566b)}
-[data-theme="light"] #pageDashboard .mining-core-mark{color:#fff}
-[data-theme="light"] #pageDashboard .mining-hub-copy h2{color:#153344}
-[data-theme="light"] #pageDashboard .mining-hub-copy p{color:#597783}
-[data-theme="light"] #pageDashboard .mining-hub-foot,[data-theme="light"] #pageDashboard .mining-hub-bottom{color:#5b7d89}
-@media(max-width:600px){#pageDashboard .navaa-mining-hub{gap:15px;margin-top:13px;padding:16px 14px 13px;border-radius:17px}#pageDashboard .mining-hub-main{grid-template-columns:minmax(96px,.72fr) minmax(0,1.5fr);gap:13px}#pageDashboard .mining-core-visual{width:100%}#pageDashboard .mining-kicker{font-size:8px;letter-spacing:1.2px}#pageDashboard .mining-hub-copy h2{font-size:clamp(16px,4.3vw,21px)}#pageDashboard .mining-hub-copy p{font-size:10px}#pageDashboard .mining-energy-line{margin-top:10px}#pageDashboard .mining-hub-foot{margin-top:9px;font-size:7px;gap:5px}#pageDashboard .mining-hub-bottom{gap:11px;font-size:8px}}
-@media(max-width:380px){#pageDashboard .navaa-mining-hub{padding:14px 11px 12px}#pageDashboard .mining-hub-main{grid-template-columns:88px minmax(0,1fr);gap:10px}#pageDashboard .mining-hub-copy h2{font-size:15px}#pageDashboard .mining-hub-copy p{font-size:9px}#pageDashboard .mining-hub-brand{font-size:9px;letter-spacing:1.1px}}
-@media(prefers-reduced-motion:reduce){#pageDashboard .mining-live-dot:after,#pageDashboard .mining-orbit,#pageDashboard .mining-core-center,#pageDashboard .mining-core-particle,#pageDashboard .mining-energy-line span{animation:none!important}}
+@keyframes navaaCoreBreath{0%,100%{transform:scale(.97);box-shadow:0 0 18px rgba(24,214,197,.28),inset 0 0 18px rgba(24,214,197,.16)}50%{transform:scale(1.035);box-shadow:0 0 32px rgba(24,214,197,.48),inset 0 0 24px rgba(24,214,197,.26)}}
+@keyframes navaaParticleFloat{0%,100%{transform:translate3d(0,0,0);opacity:.45}50%{transform:translate3d(4px,-8px,0);opacity:1}}
+[data-theme="light"] #pageDashboard .navaa-mining-hub{border-color:rgba(8,153,145,.22);background:radial-gradient(circle at 50% 50%,rgba(15,191,178,.13),transparent 36%),radial-gradient(ellipse at 50% 0%,rgba(49,139,172,.12),transparent 65%),linear-gradient(145deg,#effbfa,#e8f4f6 58%,#f2f7fc);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 30px rgba(20,55,75,.1)}
+[data-theme="light"] #pageDashboard .mining-orbit-one{border-color:rgba(8,153,145,.62)}
+[data-theme="light"] #pageDashboard .mining-orbit-two{border-color:rgba(8,153,145,.34)}
+[data-theme="light"] #pageDashboard .mining-core-center{border-color:rgba(8,153,145,.55);background:radial-gradient(circle at 35% 28%,#73ded5,#167f82 68%,#15566b)}
+@media(max-width:600px){#pageDashboard .navaa-mining-hub{min-height:250px;margin-top:14px;padding:18px 10px;border-radius:17px}#pageDashboard .mining-core-visual{width:clamp(205px,65vw,270px);max-width:84vw}#pageDashboard .navaa-mining-hub:after{inset:9px;border-radius:12px}}
+@media(max-width:360px){#pageDashboard .navaa-mining-hub{min-height:225px;padding:14px 8px}#pageDashboard .mining-core-visual{width:198px;max-width:82vw}}
+@media(prefers-reduced-motion:reduce){#pageDashboard .navaa-mining-hub:before,#pageDashboard .mining-orbit,#pageDashboard .mining-logo-aura,#pageDashboard .mining-core-logo,#pageDashboard .mining-core-center,#pageDashboard .mining-core-particle{animation:none!important}}
