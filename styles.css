@@ -4724,3 +4724,101 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
 @media(max-width:600px){#pageDashboard .navaa-mining-hub{min-height:250px;margin-top:14px;padding:18px 10px;border-radius:17px}#pageDashboard .mining-core-visual{width:clamp(205px,65vw,270px);max-width:84vw}#pageDashboard .navaa-mining-hub:after{inset:9px;border-radius:12px}}
 @media(max-width:360px){#pageDashboard .navaa-mining-hub{min-height:225px;padding:14px 8px}#pageDashboard .mining-core-visual{width:198px;max-width:82vw}}
 @media(prefers-reduced-motion:reduce){#pageDashboard .navaa-mining-hub:before,#pageDashboard .mining-orbit,#pageDashboard .mining-logo-aura,#pageDashboard .mining-core-logo,#pageDashboard .mining-core-center,#pageDashboard .mining-core-particle{animation:none!important}}
+
+
+/* Mining core refinement: integrated 3D logo + counter-rotating energy rings. */
+#pageDashboard .mining-core-visual {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  background: radial-gradient(circle, rgba(24,214,197,.18) 0 34%, rgba(24,214,197,.07) 56%, transparent 74%);
+  filter: drop-shadow(0 0 24px rgba(24,214,197,.18));
+}
+#pageDashboard .mining-orbit-one {
+  width: 76%;
+  height: 76%;
+  border-width: 2.5px;
+  border-style: solid;
+  border-color: rgba(80,255,231,.9);
+  box-shadow: 0 0 8px rgba(24,214,197,.55), 0 0 19px rgba(24,214,197,.24), inset 0 0 8px rgba(24,214,197,.16);
+  animation: miningRingClockwise 9s linear infinite;
+}
+#pageDashboard .mining-orbit-two {
+  width: 88%;
+  height: 88%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: rgba(83,190,224,.72);
+  box-shadow: 0 0 13px rgba(66,184,222,.2), inset 0 0 9px rgba(66,184,222,.1);
+  animation: miningRingCounter 13s linear infinite;
+}
+#pageDashboard .mining-orbit-three {
+  width: 100%;
+  height: 100%;
+  border-width: 2px;
+  border-style: dashed;
+  border-color: rgba(24,214,197,.46);
+  box-shadow: 0 0 15px rgba(24,214,197,.16);
+  animation: miningRingClockwise 21s linear infinite;
+}
+#pageDashboard .mining-orbit-four {
+  width: 108%;
+  height: 108%;
+  border-width: 1.5px;
+  border-style: dotted;
+  border-color: rgba(113,226,220,.32);
+  animation: miningRingCounter 27s linear infinite;
+}
+#pageDashboard .mining-core-center {
+  width: 79%;
+  height: 79%;
+  overflow: hidden;
+  border: 1px solid rgba(124,255,239,.68);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 25%, rgba(75,204,195,.24), rgba(5,30,43,.96) 72%);
+  box-shadow: 0 0 26px rgba(24,214,197,.3), inset 0 0 24px rgba(24,214,197,.2), inset 0 -10px 22px rgba(0,0,0,.28);
+  animation: none !important;
+  transform: none !important;
+}
+#pageDashboard .mining-core-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  filter: saturate(1.12) contrast(1.08) brightness(1.04) drop-shadow(0 4px 9px rgba(0,0,0,.34));
+  animation: none !important;
+  transform: none !important;
+}
+#pageDashboard .mining-core-center:after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(204,255,249,.22);
+  background: linear-gradient(145deg, rgba(255,255,255,.17), transparent 34%, transparent 68%, rgba(0,0,0,.16));
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.14), inset 0 -8px 14px rgba(0,0,0,.16);
+  content: "";
+  pointer-events: none;
+}
+@keyframes miningRingClockwise { to { transform: rotate(360deg); } }
+@keyframes miningRingCounter { to { transform: rotate(-360deg); } }
+[data-theme="light"] #pageDashboard .mining-core-center {
+  border-color: rgba(8,153,145,.6);
+  background: radial-gradient(circle at 34% 25%, rgba(255,255,255,.35), rgba(15,93,102,.92) 72%);
+  box-shadow: 0 0 24px rgba(8,153,145,.24), inset 0 0 22px rgba(15,191,178,.2), inset 0 -10px 20px rgba(20,55,75,.18);
+}
+[data-theme="light"] #pageDashboard .mining-core-logo {
+  filter: saturate(1.08) contrast(1.06) brightness(1.02) drop-shadow(0 4px 8px rgba(20,55,75,.22));
+}
+@media (max-width: 600px) {
+  #pageDashboard .mining-core-visual { width: clamp(205px, 65vw, 270px); max-width: 84vw; }
+  #pageDashboard .mining-core-center { width: 79%; height: 79%; }
+}
+@media (max-width: 360px) {
+  #pageDashboard .mining-core-visual { width: 198px; max-width: 82vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pageDashboard .mining-orbit-one,
+  #pageDashboard .mining-orbit-two,
+  #pageDashboard .mining-orbit-three,
+  #pageDashboard .mining-orbit-four { animation: none !important; }
+}
