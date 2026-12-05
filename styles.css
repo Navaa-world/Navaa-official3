@@ -2190,25 +2190,15 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-
+  gap: 16px;
   width: 100%;
   min-width: 0;
   margin: 0 0 16px;
-  padding: 23px 25px;
-
-  border: 1px solid var(--line);
-  border-radius: 16px;
-
-  background:
-    linear-gradient(
-      125deg,
-      rgba(24,214,197,.065),
-      transparent 60%
-    ),
-    var(--surface);
-
-  box-shadow: 0 6px 22px rgba(0,0,0,.08);
+  padding: 20px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  box-shadow: none;
 }
 
 /* Balance information */
@@ -2221,9 +2211,14 @@ button:focus-visible {
 
 
 #pageDashboard .balance-label {
-  color: var(--muted);
-  font-size: 13px;
+  color: #ffffff;
+  font-size: 14px;
   font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-theme="light"] #pageDashboard .balance-label {
+  color: var(--text);
 }
 
 /* Eye button */
@@ -2261,14 +2256,6 @@ button:focus-visible {
 
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
-}
-
-#pageDashboard .balance-symbol {
-  margin-left: 4px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
 }
 
 /* Original wallet status */
@@ -2372,28 +2359,21 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-
   min-height: 40px;
-  padding: 0 19px;
-
+  padding: 0 17px;
   border: 0;
   border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-text);
-
-  font-size: 13px;
-  font-weight: 650;
+  background: #FCD535;
+  color: #1E2329;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
-
-  transition:
-    background .2s ease,
-    transform .2s ease,
-    box-shadow .2s ease;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 #pageDashboard .add-fund-btn:hover {
-  background: var(--accent-hover);
-  box-shadow: 0 4px 14px rgba(24,214,197,.16);
+  background: #F0B90B;
+  box-shadow: 0 4px 14px rgba(240,185,11,.2);
   transform: translateY(-1px);
 }
 
@@ -2423,10 +2403,19 @@ button:focus-visible {
   }
 
   #pageDashboard .balance-card {
-    gap: 10px;
-    padding: 16px 14px;
+    gap: 8px;
+    padding: 16px 10px;
     margin-bottom: 14px;
-    border-radius: 13px;
+  }
+
+  #pageDashboard .balance-label {
+    font-size: 13px;
+  }
+
+  #pageDashboard .add-fund-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
   #pageDashboard .balance-value {
@@ -2464,8 +2453,18 @@ button:focus-visible {
   }
 
   #pageDashboard .balance-card {
-    padding: 14px 11px;
+    padding: 14px 8px;
     gap: 7px;
+  }
+
+  #pageDashboard .balance-label {
+    font-size: 12px;
+  }
+
+  #pageDashboard .add-fund-btn {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 12px;
   }
   }
   }
