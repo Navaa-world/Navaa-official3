@@ -425,6 +425,13 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             showPage(button.dataset.pageTarget);
           });
         });
+
+        /* Dashboard quick-action shortcuts reuse the existing page router. */
+        document.querySelectorAll('[data-dashboard-page]').forEach(button => {
+          button.addEventListener('click', () => {
+            showPage(button.dataset.dashboardPage);
+          });
+        });
         
         /*=========== Logo always opens Dashboard ==============*/
         document.getElementById('homeLogoBtn').addEventListener('click', () => {
