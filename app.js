@@ -80,7 +80,7 @@
         const balanceVisibilityBtn = $('balanceVisibilityBtn');
        
         let balanceHidden = false;
-        let actualBalanceText = '—';
+        let actualBalanceText = '0.0000';
         
         const eyeOpenIcon = `
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -310,7 +310,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             walletAddress = accounts.length ? accounts[0] : null;
             if (!walletAddress) {
               connectBtn.textContent = 'Connect wallet';
-              showBalance('—');
+              showBalance('0.0000');
               showStatus('Connect wallet to view your balance');
               const earnNotice = document.getElementById("balanceEarnNotice");
               const earnText = document.getElementById("balanceEarnText");
