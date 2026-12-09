@@ -4765,3 +4765,18 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
     font-size: 12px;
   }
 }
+
+
+/* Small outer breathing space for the Dashboard balance section only. */
+#pageDashboard .balance-card {
+  width: calc(100% - 10px);
+  margin-right: 5px;
+  margin-left: 5px;
+}
+@media (max-width: 600px) {
+  #pageDashboard .balance-card {
+    width: calc(100% - 8px);
+    margin-right: 4px;
+    margin-left: 4px;
+  }
+}
