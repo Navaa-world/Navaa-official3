@@ -4780,3 +4780,115 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
     margin-left: 4px;
   }
 }
+
+
+/* Dashboard quick actions — Binance-inspired icon shortcuts. */
+#pageDashboard .dashboard-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: calc(100% - 10px);
+  margin: 8px 5px 22px;
+  padding: 0;
+}
+#pageDashboard .dashboard-action {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 12px/1.25 'BinancePlex', sans-serif;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#pageDashboard .dashboard-action-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(24,214,197,.18);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(24,214,197,.15), rgba(24,214,197,.045));
+  color: var(--accent);
+  box-shadow: 0 5px 18px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+#pageDashboard .dashboard-action-icon svg {
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pageDashboard .action-earn .dashboard-action-icon {
+  color: #18D6C5;
+  border-color: rgba(24,214,197,.24);
+  background: linear-gradient(145deg, rgba(24,214,197,.19), rgba(24,214,197,.055));
+}
+#pageDashboard .action-refer .dashboard-action-icon {
+  color: #8B9BFF;
+  border-color: rgba(139,155,255,.24);
+  background: linear-gradient(145deg, rgba(139,155,255,.18), rgba(139,155,255,.05));
+}
+#pageDashboard .action-explorer .dashboard-action-icon {
+  color: #F0B90B;
+  border-color: rgba(240,185,11,.25);
+  background: linear-gradient(145deg, rgba(240,185,11,.17), rgba(240,185,11,.045));
+}
+#pageDashboard .dashboard-action:active .dashboard-action-icon {
+  transform: scale(.94);
+}
+#pageDashboard .dashboard-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+@media (hover: hover) {
+  #pageDashboard .dashboard-action:hover .dashboard-action-icon {
+    transform: translateY(-3px);
+    border-color: rgba(24,214,197,.48);
+    box-shadow: 0 8px 22px rgba(24,214,197,.13);
+  }
+}
+[data-theme="light"] #pageDashboard .dashboard-action-icon {
+  box-shadow: 0 5px 16px rgba(20,33,58,.07), inset 0 1px 0 rgba(255,255,255,.85);
+}
+@media (max-width: 600px) {
+  #pageDashboard .dashboard-actions {
+    gap: 6px;
+    margin-top: 6px;
+    margin-bottom: 20px;
+  }
+  #pageDashboard .dashboard-action {
+    gap: 8px;
+    font-size: 11px;
+  }
+  #pageDashboard .dashboard-action-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+  #pageDashboard .dashboard-action-icon svg {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-width: 360px) {
+  #pageDashboard .dashboard-actions { gap: 3px; }
+  #pageDashboard .dashboard-action { font-size: 10px; }
+  #pageDashboard .dashboard-action-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+}
