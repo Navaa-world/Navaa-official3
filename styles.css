@@ -4691,3 +4691,77 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
 [data-theme="light"] body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
   box-shadow: 0 8px 28px rgba(20, 33, 58, .14);
 }
+
+
+/* Dashboard balance: Binance-inspired typography, button and tighter gutters. */
+#pageDashboard {
+  padding-right: 16px;
+  padding-left: 16px;
+}
+#pageDashboard .balance-card {
+  box-sizing: border-box;
+  gap: 16px;
+  padding: 20px 0;
+}
+#pageDashboard .balance-info { min-width: 0; }
+#pageDashboard .balance-label {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+#pageDashboard .balance-value {
+  margin-top: 5px;
+  font-family: inherit;
+  font-size: clamp(28px, 3.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.4px;
+  font-variant-numeric: tabular-nums;
+}
+#pageDashboard .add-fund-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #FCD535;
+  color: #1E2329;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+#pageDashboard .add-fund-btn:hover { background: #F0B90B; }
+@media (max-width: 850px) {
+  #pageDashboard { padding-right: 14px; padding-left: 14px; }
+  #pageDashboard .balance-card { padding-right: 0; padding-left: 0; }
+}
+@media (max-width: 600px) {
+  #pageDashboard { padding-right: 12px; padding-left: 12px; }
+  #pageDashboard .balance-card { gap: 8px; padding: 16px 0; }
+  #pageDashboard .balance-label { font-size: 14px; }
+  #pageDashboard .balance-value {
+    margin-top: 4px;
+    font-size: clamp(23px, 6vw, 28px);
+    letter-spacing: -.3px;
+  }
+  #pageDashboard .add-fund-btn {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+@media (max-width: 380px) {
+  #pageDashboard { padding-right: 10px; padding-left: 10px; }
+  #pageDashboard .balance-card { gap: 7px; }
+  #pageDashboard .balance-label { font-size: 13px; }
+  #pageDashboard .balance-value { font-size: 23px; }
+  #pageDashboard .add-fund-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
