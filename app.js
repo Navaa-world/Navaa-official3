@@ -1433,6 +1433,10 @@ if (referralInput) {
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
     const root = $("positionsAssetAccordion");
     if (!root) return;
+    if (positionsAssetLiveTimer) {
+      clearInterval(positionsAssetLiveTimer);
+      positionsAssetLiveTimer = null;
+    }
     root.replaceChildren();
     if (!account) {
       root.appendChild(createElement("div", "positions-assets-empty", "Connect wallet to view staked assets."));
@@ -1493,9 +1497,6 @@ if (referralInput) {
       item.append(top, lockedRow, aprRow, interestRow);
       details.appendChild(item);
     }
-    updatePositionsAssetLiveValues();
-    if (positionsAssetLiveTimer) clearInterval(positionsAssetLiveTimer);
-    positionsAssetLiveTimer = window.setInterval(updatePositionsAssetLiveValues, 1000);
     toggle.addEventListener("click", () => {
       const expanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!expanded));
@@ -1504,6 +1505,8 @@ if (referralInput) {
     });
     group.append(toggle, details);
     root.appendChild(group);
+    updatePositionsAssetLiveValues();
+    positionsAssetLiveTimer = window.setInterval(updatePositionsAssetLiveValues, 1000);
   }
 
   async function renderAllPositions(count, nextClaim) {
