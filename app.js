@@ -1313,7 +1313,9 @@ if (referralInput) {
       if (count !== null && nextClaim !== null) {
         try {
           await loadPositions(count, nextClaim);
-          await renderAllPositions(count, nextClaim);
+          if ($("pagePositions")?.classList.contains("active")) {
+            await renderAllPositions(count, nextClaim);
+          }
         } catch (error) {
           console.error("NAVAA positions read error:", error);
           setText("earnPositionCount", "Unable to load positions");
