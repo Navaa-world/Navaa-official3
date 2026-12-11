@@ -423,8 +423,13 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
         // Keep mobile browser Back navigation in sync with the visible app page.
         history.replaceState({ navaaPage: 'dashboard' }, '', location.href);
         window.addEventListener('popstate', event => {
-          const pageName = event.state?.navaaPage || 'dashboard';
-          showPage(pageName, true);
+          // Only handle a real NAVAA in-app history entry. If the browser
+          // returns to an external/previous page (state is null), let it leave
+          // this site instead of forcing the Dashboard and trapping Back.
+          const pageName = event.state?.navaaPage;
+          if (pageName && ['dashboard','earn','refer','exchange','positions','claim','history'].includes(pageName)) {
+            showPage(pageName, true);
+          }
         });
 
         // Restore the same section after a pull-to-refresh reload.
