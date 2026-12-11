@@ -5261,3 +5261,73 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(prefers-reduced-motion:reduce) {
   .bottom-nav-item,.bottom-nav-item svg { transition:none; }
 }
+
+
+/* NAVAA bottom navigation final touch — match the site canvas and neutralize
+   the former Claim Rewards-only gold treatment. */
+.bottom-nav {
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  box-shadow:none;
+}
+[data-theme="light"] .bottom-nav {
+  background:var(--bg);
+  border-top-color:var(--line);
+  box-shadow:none;
+}
+.bottom-nav-item[data-page-target="claim"],
+.bottom-nav-item[data-page-target="claim"] svg {
+  color:inherit;
+  stroke:currentColor;
+  filter:none;
+}
+.bottom-nav-item[data-page-target="claim"].active {
+  color:#F0B90B;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+[data-theme="light"] .bottom-nav-item[data-page-target="claim"] {
+  color:#707A8A;
+}
+[data-theme="light"] .bottom-nav-item[data-page-target="claim"].active {
+  color:#C99400;
+}
+.bottom-nav-item[data-page-target="claim"] {
+  overflow:visible;
+}
+.claim-coin-rain {
+  position:absolute;
+  z-index:5;
+  inset:0;
+  overflow:visible;
+  pointer-events:none;
+}
+.claim-coin-particle {
+  position:absolute;
+  left:var(--coin-x);
+  top:-10px;
+  display:grid;
+  place-items:center;
+  width:13px;
+  height:13px;
+  border:1px solid #FFE08A;
+  border-radius:50%;
+  background:linear-gradient(145deg,#FFE9A8,#E5A91A 68%,#A96B08);
+  color:#684000;
+  font:800 7px/1 Arial,sans-serif;
+  text-shadow:0 1px rgba(255,255,255,.45);
+  box-shadow:0 1px 5px rgba(240,185,11,.35);
+  opacity:0;
+  animation:claimCoinFall 980ms cubic-bezier(.18,.65,.38,1) var(--coin-delay) both;
+}
+@keyframes claimCoinFall {
+  0% { opacity:0; transform:translate3d(0,-3px,0) rotate(0deg) scale(.55); }
+  12% { opacity:1; }
+  82% { opacity:1; }
+  100% { opacity:0; transform:translate3d(var(--coin-drift),58px,0) rotate(300deg) scale(.82); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .claim-coin-particle { animation:none; display:none; }
+}
