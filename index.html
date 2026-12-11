@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   </head>
   <body>
     <main>
@@ -503,53 +503,25 @@
                      NAVAA BOTTOM NAVIGATION 
       ===================================================-->
       <!-- 09. GLOBAL BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Main navigation">
-       
-        <button class="bottom-nav-item"
-          type="button"
-          data-page-target="dashboard">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="8" height="8" rx="2"/>
-            <rect x="13" y="3" width="8" height="5" rx="2"/>
-            <rect x="13" y="10" width="8" height="11" rx="2"/>
-            <rect x="3" y="13" width="8" height="8" rx="2"/>
-          </svg>
-          <span>Dashboard</span>
-        </button>
-
-        <button class="bottom-nav-item"
-          type="button"
-          data-page-target="earn">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M16 8.5c-.8-1-2-1.5-4-1.5-2.2 0-3.5 1-3.5 2.5S10 12 12 12s3.5 1 3.5 2.5S14 17 12 17c-1.8 0-3.2-.6-4-1.7"/>
-            <path d="M12 5v14"/>
-          </svg>
-          <span>Earn</span>
-        </button>
-
-        <button class="bottom-nav-item"
-          type="button"
-          data-page-target="refer">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="9" cy="8" r="3"/>
-            <path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20"/>
-            <path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a4.5 4.5 0 0 1 3 4.3V20"/>
-          </svg>
-          <span>Refer &amp; Earn</span>
-        </button>
-
-        <button class="bottom-nav-item"
-          type="button"
-          data-page-target="exchange">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 7h14l-3-3"/>
-            <path d="M21 7l-3 3"/>
-            <path d="M17 17H3l3 3"/>
-            <path d="M3 17l3-3"/>
-          </svg>
-          <span>Exchange</span>
-        </button>
+      <!-- NAVAA ACCOUNT: ALL STAKING POSITIONS -->
+      <section class="app-page" id="pagePositions">
+        <div class="account-page positions-page">
+          <header class="account-page-header"><span class="account-eyebrow">NAVAA EARN</span><h1>All Positions</h1><p>Track every NAVAA stake, lock period and reward in one place.</p></header>
+          <div class="positions-summary"><div><span>Total positions</span><strong id="allPositionsCount">—</strong></div><div><span>Total principal</span><strong id="allPositionsPrincipal">— NAVAA</strong></div><div><span>Pending rewards</span><strong id="allPositionsPending">— NAVAA</strong></div></div>
+          <div class="all-positions-list" id="allPositionsList"><div class="account-empty-state"><strong>Connect wallet to view positions</strong><p>Your individual staking positions will appear here.</p></div></div>
+          <p class="account-data-note" id="allPositionsNote">Position values are read directly from the Polygon staking contract.</p>
+        </div>
+      </section>
+      <!-- NAVAA ACCOUNT: CLAIM REWARDS -->
+      <section class="app-page" id="pageClaim"><div class="account-page"><header class="account-page-header"><span class="account-eyebrow">NAVAA EARN</span><h1>Claim Rewards</h1><p>Your staking reward management will be available here.</p></header><section class="account-placeholder-panel"><div class="account-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c-.8-1-2.2-1.5-4.5-1.5-2.4 0-4 1.1-4 3s1.6 3 4 3 4 1.1 4 3-1.6 3-4 3c-2.1 0-3.7-.6-4.5-1.7"/></svg></div><h2>Rewards Center</h2><p>This section is reserved for the dedicated reward-claim experience. Your existing staking and reward contract functions remain unchanged.</p><span class="account-status-pill">Section ready for next step</span></section></div></section>
+      <!-- NAVAA ACCOUNT: TRANSACTION HISTORY -->
+      <section class="app-page" id="pageHistory"><div class="account-page"><header class="account-page-header"><span class="account-eyebrow">ON-CHAIN RECORDS</span><h1>History</h1><p>Your recent NAVAA staking and reward transactions.</p></header><div class="account-history-panel"><div class="account-panel-heading"><h2>Recent Activity</h2><span>Polygon Mainnet</span></div><div id="earnHistoryList" class="account-history-list"><div class="account-empty-state"><strong>Connect wallet to view history</strong><p>Confirmed staking activity will appear here.</p></div></div></div><p class="account-data-note">Recent event records are indexed from Polygon. Older activity may require a wider block-history scan.</p></div></section>
+      <!-- GLOBAL BOTTOM NAVIGATION -->
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="bottom-nav-item active" type="button" data-page-target="dashboard" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></button>
+        <button class="bottom-nav-item" type="button" data-page-target="positions" aria-label="All Positions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h10M7 12h6M7 16h3M16 12l2 2 3-4"/></svg><span>Positions</span></button>
+        <button class="bottom-nav-item" type="button" data-page-target="claim" aria-label="Claim Rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M17 7.2c-.9-1-2.4-1.5-4.7-1.5-2.4 0-4.1 1.1-4.1 3s1.7 3 4.1 3 4.7 1.1 4.7 3-1.7 3-4.7 3c-2.1 0-3.7-.6-4.7-1.6"/></svg><span>Claim</span></button>
+        <button class="bottom-nav-item" type="button" data-page-target="history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.4-5.9L3.5 8.5"/><path d="M3.5 3.8v4.7h4.7M12 7v5l3.2 2"/></svg><span>History</span></button>
       </nav>
 
 
@@ -567,7 +539,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
   <script src="exchange.js?v=2"></script>
 </body>
 </html>
