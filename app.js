@@ -1348,6 +1348,14 @@ if (referralInput) {
         setText("earnNextClaim", "Read error");
       }
 
+      if (count !== null) {
+        await refreshDashboardStakingMetrics(count);
+      } else {
+        setText("dashboardTotalStaked", "Read error");
+        setText("dashboardPendingRewards", "Read error");
+        setText("dashboardActivePositions", "Read error");
+      }
+
       if (count !== null && nextClaim !== null) {
         try {
           await loadPositions(count, nextClaim);
@@ -1509,6 +1517,53 @@ if (referralInput) {
   /* =========================================
      POSITIONS + REWARD PREVIEW
   ========================================= */
+
+  async function refreshDashboardStakingMetrics(count) {
+    if (!account || !staking) return;
+
+    if (count === 0n) {
+      setText("dashboardTotalStaked", "0");
+      setText("dashboardPendingRewards", "0");
+      setText("dashboardActivePositions", "0");
+      return;
+    }
+
+    let totalPrincipal = 0n;
+    let totalPreview = 0n;
+    let activePositions = 0n;
+
+    try {
+      for (let i = 0n; i < count; i++) {
+        const [positionResult, rewardResult] = await Promise.allSettled([
+          staking.getPosition(account, i),
+          staking.previewReward(account, i)
+        ]);
+
+        if (positionResult.status !== "fulfilled" || rewardResult.status !== "fulfilled") {
+          throw new Error("A staking position could not be read.");
+        }
+
+        const position = positionResult.value;
+        const principal = position.principal ?? position[0];
+        const withdrawn = position.principalWithdrawn ?? position[5] ?? false;
+
+        if (!withdrawn) {
+          totalPrincipal += principal;
+          activePositions++;
+        }
+        totalPreview += rewardResult.value;
+      }
+
+      setText("dashboardTotalStaked", formatAmount(totalPrincipal));
+      setText("dashboardPendingRewards", formatAmount(totalPreview));
+      setText("dashboardActivePositions", activePositions.toString());
+    } catch (error) {
+      console.error("NAVAA dashboard staking metrics failed:", error);
+      setText("dashboardTotalStaked", "Read error");
+      setText("dashboardPendingRewards", "Read error");
+      setText("dashboardActivePositions", "Read error");
+    }
+  }
 
   async function loadPositions(count, nextClaim) {
     const positionsBox = $("earnPositionsList");
