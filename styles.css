@@ -5565,7 +5565,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 #pageDashboard .dashboard-network-strip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:15px 12px}
 #pageDashboard .dashboard-network-heading{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 #pageDashboard .dashboard-network-icon{flex:0 0 30px;width:30px;height:30px;border-radius:9px;color:#8247E5;background:rgba(130,71,229,.12)}
-#pageDashboard .dashboard-network-icon svg{width:23px;height:23px;stroke:currentColor}
+#pageDashboard .dashboard-network-icon svg{width:23px;height:23px;fill:currentColor;stroke:none}
 #pageDashboard .dashboard-network-heading strong{font-size:13px}
 #pageDashboard .dashboard-network-dot{flex:0 0 8px}
 #pageDashboard .dashboard-network-strip>small{font-size:10px;line-height:1.4}
