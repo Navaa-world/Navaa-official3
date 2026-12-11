@@ -641,6 +641,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
 
   const MIN_STAKE = 1000n;
   const LOCK_SECONDS = 1825n * 86400n;
+  const DAILY_RATE = 7n * 10n ** 14n; // 0.07% per day, matching the deployed contract
   const CLAIM_COOLDOWN = 30n * 86400n;
 
   // Recent history scan window. Older events may not appear.
@@ -1401,6 +1402,34 @@ if (referralInput) {
     setText("allPositionsNote", "Borrow is coming soon. Your existing staking positions and contract functions are unchanged.");
   });
 
+  let positionsAssetLiveTimer = null;
+
+  function updatePositionsAssetLiveValues() {
+    const root = $("positionsAssetAccordion");
+    if (!root) return;
+    const now = Math.floor(Date.now() / 1000);
+    root.querySelectorAll(".positions-asset-cumulative").forEach(value => {
+      try {
+        const principal = BigInt(value.dataset.principalRaw || "0");
+        const baseReward = BigInt(value.dataset.baseRewardRaw || "0");
+        const baseTime = Number(value.dataset.baseTime || now);
+        const unlockTime = Number(value.dataset.unlockTime || now);
+        const withdrawn = value.dataset.withdrawn === "true";
+        const accrualEnd = withdrawn ? baseTime : Math.min(now, unlockTime);
+        const elapsed = BigInt(Math.max(0, accrualEnd - baseTime));
+        const growth = principal * DAILY_RATE * elapsed / (10n ** 18n * 86400n);
+        value.textContent = formatAmount(baseReward + growth, 10);
+      } catch (error) {
+        console.warn("NAVAA live cumulative interest update failed:", error);
+      }
+    });
+    root.querySelectorAll(".positions-asset-locked-days").forEach(value => {
+      const started = Number(value.dataset.started || now);
+      const elapsedDays = Math.min(1825, Math.max(0, Math.floor((now - started) / 86400)));
+      value.textContent = elapsedDays + "/1825 Days";
+    });
+  }
+
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
     const root = $("positionsAssetAccordion");
     if (!root) return;
@@ -1438,16 +1467,35 @@ if (referralInput) {
       const top = createElement("div", "positions-asset-detail-top");
       top.append(createElement("strong", "", "Position #" + holding.number),
         createElement("span", "positions-asset-status " + holding.statusClass, holding.status));
-      const principal = createElement("strong", "positions-asset-principal", holding.principal + " NAVAA");
-      const meta = createElement("div", "positions-asset-detail-meta");
-      meta.append(createElement("span", "", "Staked: " + holding.stakedOn),
-        createElement("span", "", "Unlock: " + holding.unlockOn));
-      const rewards = createElement("div", "positions-asset-detail-rewards");
-      rewards.append(createElement("span", "", "Pending: " + holding.pending + " NAVAA"),
-        createElement("span", "", "Claimed: " + holding.claimed + " NAVAA"));
-      item.append(top, principal, meta, rewards);
+
+      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row");
+      const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
+      lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
+      const lockedDays = createElement("small", "positions-asset-locked-days", "0/1825 Days");
+      lockedDays.dataset.started = holding.startedAt;
+      lockedLabelGroup.append(lockedDays);
+      lockedRow.append(lockedLabelGroup,
+        createElement("strong", "positions-asset-metric-value", holding.principal));
+
+      const aprRow = createElement("div", "positions-asset-metric-row");
+      aprRow.append(createElement("span", "positions-asset-metric-label", "APR"),
+        createElement("strong", "positions-asset-metric-value", "≈25.55%"));
+
+      const interestRow = createElement("div", "positions-asset-metric-row");
+      const cumulative = createElement("strong", "positions-asset-metric-value positions-asset-cumulative", "0");
+      cumulative.dataset.principalRaw = holding.principalRaw;
+      cumulative.dataset.baseRewardRaw = holding.cumulativeRaw;
+      cumulative.dataset.baseTime = holding.liveBaseTime;
+      cumulative.dataset.unlockTime = holding.unlocksAt;
+      cumulative.dataset.withdrawn = String(holding.withdrawn);
+      interestRow.append(createElement("span", "positions-asset-metric-label", "Cumulative Interest"), cumulative);
+
+      item.append(top, lockedRow, aprRow, interestRow);
       details.appendChild(item);
     }
+    updatePositionsAssetLiveValues();
+    if (positionsAssetLiveTimer) clearInterval(positionsAssetLiveTimer);
+    positionsAssetLiveTimer = window.setInterval(updatePositionsAssetLiveValues, 1000);
     toggle.addEventListener("click", () => {
       const expanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!expanded));
@@ -1526,10 +1574,12 @@ if (referralInput) {
         assetHoldings.push({
           number: (i + 1n).toString(),
           principal: formatAmount(principal),
-          stakedOn: formatDate(started),
-          unlockOn: formatDate(unlocksAt),
-          pending: formatAmount(reward),
-          claimed: formatAmount(claimed),
+          principalRaw: principal.toString(),
+          cumulativeRaw: (claimed + reward).toString(),
+          startedAt: started.toString(),
+          unlocksAt: unlocksAt.toString(),
+          liveBaseTime: Math.floor(Date.now() / 1000).toString(),
+          withdrawn: Boolean(withdrawn),
           status: withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Active",
           statusClass: withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-active"
         });
