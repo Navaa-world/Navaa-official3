@@ -372,7 +372,10 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             'dashboard',
             'earn',
             'refer',
-            'exchange'
+            'exchange',
+            'positions',
+            'claim',
+            'history'
           ];
 
           if (!validPages.includes(pageName)) return;
@@ -411,6 +414,10 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             top: 0,
             behavior: 'smooth'
           });
+
+          window.dispatchEvent(new CustomEvent('navaa:pagechange', {
+            detail: { page: pageName }
+          }));
         }
 
         // Keep mobile browser Back navigation in sync with the visible app page.
@@ -1306,6 +1313,7 @@ if (referralInput) {
       if (count !== null && nextClaim !== null) {
         try {
           await loadPositions(count, nextClaim);
+          await renderAllPositions(count, nextClaim);
         } catch (error) {
           console.error("NAVAA positions read error:", error);
           setText("earnPositionCount", "Unable to load positions");
@@ -1348,6 +1356,115 @@ if (referralInput) {
   }
   
 
+  /* =========================================
+     DEDICATED ALL POSITIONS PAGE
+  ========================================= */
+
+  async function renderAllPositions(count, nextClaim) {
+    const box = $("allPositionsList");
+    if (!box) return;
+    if (!account || !staking || !provider) {
+      box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
+      setText("allPositionsCount", "—");
+      setText("allPositionsPrincipal", "— NAVAA");
+      setText("allPositionsPending", "— NAVAA");
+      return;
+    }
+    box.replaceChildren(createElement("div", "account-loading", "Loading your on-chain positions..."));
+    try {
+      const total = count ?? await staking.positionCount(account);
+      if (total === 0n) {
+        box.replaceChildren(emptyState("No staking positions yet", "Once you stake at least 1,000 NAVAA, each position will appear here separately."));
+        setText("allPositionsCount", "0");
+        setText("allPositionsPrincipal", "0 NAVAA");
+        setText("allPositionsPending", "0 NAVAA");
+        return;
+      }
+      const claimedByPosition = new Map();
+      let historyNote = "Reward received totals use confirmed RewardClaimed events from the recent 500,000-block scan.";
+      try {
+        const latestBlock = await provider.getBlockNumber();
+        const fromBlock = Math.max(0, latestBlock - HISTORY_BLOCK_WINDOW);
+        const claimedEvents = await staking.queryFilter(staking.filters.RewardClaimed(account), fromBlock, latestBlock);
+        for (const event of claimedEvents) {
+          const id = String(event.args.positionId ?? event.args[1]);
+          const net = event.args.net ?? event.args[4] ?? 0n;
+          claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
+        }
+      } catch (eventError) {
+        historyNote = "Reward received totals could not be indexed by this RPC. Current reward previews are still read directly from the contract.";
+        console.warn("NAVAA claimed reward index unavailable:", eventError);
+      }
+      const now = currentTime();
+      let principalTotal = 0n;
+      let pendingTotal = 0n;
+      box.replaceChildren();
+      for (let i = 0n; i < total; i++) {
+        const [positionResult, rewardResult] = await Promise.allSettled([
+          staking.getPosition(account, i),
+          staking.previewReward(account, i)
+        ]);
+        if (positionResult.status !== "fulfilled" || rewardResult.status !== "fulfilled") {
+          box.appendChild(emptyState("Position #" + (i + 1n) + " unavailable", "The contract read failed for this position. Refresh and try again."));
+          continue;
+        }
+        const position = positionResult.value;
+        const reward = rewardResult.value;
+        const principal = position.principal ?? position[0];
+        const started = BigInt(position.started ?? position[2]);
+        const unlocksAt = BigInt(position.unlocksAt ?? position[3]);
+        const withdrawn = position.principalWithdrawn ?? position[5];
+        const claimed = claimedByPosition.get(String(i)) || 0n;
+        const remaining = unlocksAt > now ? unlocksAt - now : 0n;
+        const daysLeft = remaining / 86400n;
+        const hoursLeft = (remaining % 86400n) / 3600n;
+        const progress = Math.min(100, Math.max(0, Number(now - started) / Number(LOCK_SECONDS) * 100));
+        if (!withdrawn) principalTotal += principal;
+        pendingTotal += reward;
+        const card = createElement("article", "account-position-card");
+        const top = createElement("div", "account-position-top");
+        const identity = createElement("div", "account-position-identity");
+        identity.append(createElement("span", "account-position-kicker", "STAKING POSITION"), createElement("h2", "", "Position #" + (i + 1n)));
+        const status = createElement("span", "account-position-status " + (withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-locked"), withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Locked");
+        top.append(identity, status);
+        card.appendChild(top);
+        const principalBlock = createElement("div", "account-position-principal");
+        principalBlock.append(createElement("span", "", "Principal staked"), createElement("strong", "", formatAmount(principal) + " NAVAA"));
+        card.appendChild(principalBlock);
+        const metrics = createElement("div", "account-position-metrics");
+        const values = [
+          ["Stake date", formatDate(started)],
+          ["Unlock date", formatDate(unlocksAt)],
+          ["Time remaining", withdrawn ? "Principal withdrawn" : remaining === 0n ? "Lock completed" : daysLeft + " days " + hoursLeft + " hrs"],
+          ["Pending reward", formatAmount(reward) + " NAVAA"],
+          ["Reward received", formatAmount(claimed) + " NAVAA"]
+        ];
+        for (const [label, value] of values) {
+          const metric = createElement("div", "account-position-metric");
+          metric.append(createElement("span", "", label), createElement("strong", "", value));
+          metrics.appendChild(metric);
+        }
+        card.appendChild(metrics);
+        const progressWrap = createElement("div", "account-lock-progress");
+        const progressMeta = createElement("div", "account-lock-progress-meta");
+        progressMeta.append(createElement("span", "", "1825-day lock progress"), createElement("strong", "", Math.round(progress) + "%"));
+        const track = createElement("div", "account-lock-track");
+        const fill = createElement("span");
+        fill.style.width = progress + "%";
+        track.appendChild(fill);
+        progressWrap.append(progressMeta, track);
+        card.appendChild(progressWrap);
+        box.appendChild(card);
+      }
+      setText("allPositionsCount", total.toString());
+      setText("allPositionsPrincipal", formatAmount(principalTotal) + " NAVAA");
+      setText("allPositionsPending", formatAmount(pendingTotal) + " NAVAA");
+      setText("allPositionsNote", historyNote);
+    } catch (error) {
+      console.error("NAVAA All Positions error:", error);
+      box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
+    }
+  }
   /* =========================================
      POSITIONS + REWARD PREVIEW
   ========================================= */
@@ -2199,6 +2316,11 @@ function bindWalletEvents() {
   async function init() {
     bindEvents();
     bindWalletEvents();
+    window.addEventListener("navaa:pagechange", event => {
+      const page = event.detail?.page;
+      if (page === "positions" && account && staking) refreshDashboard();
+      if (page === "history" && account && staking) loadHistory();
+    });
     resetDashboard();
 
     try {
