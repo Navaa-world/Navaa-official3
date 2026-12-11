@@ -1406,6 +1406,7 @@ if (referralInput) {
       const now = currentTime();
       let principalTotal = 0n;
       let pendingTotal = 0n;
+      let activeTotal = 0n;
       box.replaceChildren();
       for (let i = 0n; i < total; i++) {
         const [positionResult, rewardResult] = await Promise.allSettled([
@@ -1427,34 +1428,48 @@ if (referralInput) {
         const daysLeft = remaining / 86400n;
         const hoursLeft = (remaining % 86400n) / 3600n;
         const progress = Math.min(100, Math.max(0, Number(now - started) / Number(LOCK_SECONDS) * 100));
-        if (!withdrawn) principalTotal += principal;
+        if (!withdrawn) { principalTotal += principal; activeTotal++; }
         pendingTotal += reward;
-        const card = createElement("article", "account-position-card");
-        const top = createElement("div", "account-position-top");
-        const identity = createElement("div", "account-position-identity");
-        identity.append(createElement("span", "account-position-kicker", "STAKING POSITION"), createElement("h2", "", "Position #" + (i + 1n)));
-        const status = createElement("span", "account-position-status " + (withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-locked"), withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Locked");
-        top.append(identity, status);
+
+        const card = createElement("article", "account-position-card navaa-position-card");
+        const top = createElement("div", "account-position-top navaa-position-top");
+        const identity = createElement("div", "account-position-identity navaa-position-identity");
+        const number = createElement("span", "position-number-badge", "#" + (i + 1n));
+        const logo = createElement("img", "position-token-logo");
+        logo.src = "https://navaa-world.github.io/Navaa-official2/navaa-logo.png?v=2";
+        logo.alt = "NAVAA";
+        identity.append(number, logo);
+        const principalInfo = createElement("div", "position-principal-info");
+        principalInfo.append(createElement("span", "account-position-kicker", "PRINCIPAL STAKED"),
+          createElement("strong", "position-principal-value", formatAmount(principal) + " NAVAA"));
+        const dates = createElement("div", "position-date-lines");
+        dates.append(createElement("span", "", "▦  Staked on: " + formatDate(started)),
+          createElement("span", "", "◷  Unlock on: " + formatDate(unlocksAt)));
+        principalInfo.appendChild(dates);
+        const status = createElement("span", "account-position-status " + (withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-locked"),
+          withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Active");
+        top.append(identity, principalInfo, status);
         card.appendChild(top);
-        const principalBlock = createElement("div", "account-position-principal");
-        principalBlock.append(createElement("span", "", "Principal staked"), createElement("strong", "", formatAmount(principal) + " NAVAA"));
-        card.appendChild(principalBlock);
-        const metrics = createElement("div", "account-position-metrics");
-        const values = [
-          ["Stake date", formatDate(started)],
-          ["Unlock date", formatDate(unlocksAt)],
-          ["Time remaining", withdrawn ? "Principal withdrawn" : remaining === 0n ? "Lock completed" : daysLeft + " days " + hoursLeft + " hrs"],
-          ["Next claim", nextClaim && nextClaim > now ? ((nextClaim - now) / 86400n) + " days remaining" : "Available now"],
-          ["Pending reward", formatAmount(reward) + " NAVAA"],
-          ["Reward received", formatAmount(claimed) + " NAVAA"]
-        ];
-        for (const [label, value] of values) {
-          const metric = createElement("div", "account-position-metric");
-          metric.append(createElement("span", "", label), createElement("strong", "", value));
-          metrics.appendChild(metric);
-        }
-        card.appendChild(metrics);
-        const progressWrap = createElement("div", "account-lock-progress");
+
+        const detailGrid = createElement("div", "position-detail-grid");
+        const timeBlock = createElement("div", "position-time-block");
+        timeBlock.append(createElement("span", "position-detail-label", "◷  TIME REMAINING"),
+          createElement("strong", "position-time-value", withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : daysLeft + " Days"),
+          createElement("span", "position-time-sub", remaining > 0n ? hoursLeft + " hours remaining" : "Lock period completed"));
+        const rewardBlock = createElement("div", "position-reward-block");
+        const pending = createElement("div", "position-reward-item");
+        pending.append(createElement("span", "position-detail-label", "🎁  PENDING REWARD"),
+          createElement("strong", "", formatAmount(reward)),
+          createElement("small", "", "NAVAA"));
+        const claimedItem = createElement("div", "position-reward-item position-claimed-item");
+        claimedItem.append(createElement("span", "position-detail-label", "✓  CLAIMED REWARD"),
+          createElement("strong", "", formatAmount(claimed)),
+          createElement("small", "", "NAVAA"));
+        rewardBlock.append(pending, claimedItem);
+        detailGrid.append(timeBlock, rewardBlock);
+        card.appendChild(detailGrid);
+
+        const progressWrap = createElement("div", "account-lock-progress position-progress");
         const progressMeta = createElement("div", "account-lock-progress-meta");
         progressMeta.append(createElement("span", "", "1825-day lock progress"), createElement("strong", "", Math.round(progress) + "%"));
         const track = createElement("div", "account-lock-track");
@@ -1463,9 +1478,21 @@ if (referralInput) {
         track.appendChild(fill);
         progressWrap.append(progressMeta, track);
         card.appendChild(progressWrap);
+
+        const actions = createElement("div", "position-card-actions");
+        const withdrawBtn = createElement("button", "position-action-btn position-withdraw-btn", "Withdrawal");
+        withdrawBtn.type = "button";
+        withdrawBtn.disabled = true;
+        withdrawBtn.title = "Principal withdrawal will be connected in the next step";
+        const claimBtn = createElement("button", "position-action-btn position-claim-btn", "Claim");
+        claimBtn.type = "button";
+        claimBtn.disabled = true;
+        claimBtn.title = "Reward claim will be connected in the next step";
+        actions.append(withdrawBtn, claimBtn);
+        card.appendChild(actions);
         box.appendChild(card);
       }
-      setText("allPositionsCount", total.toString());
+      setText("allPositionsCount", activeTotal.toString());
       setText("allPositionsPrincipal", formatAmount(principalTotal) + " NAVAA");
       setText("allPositionsPending", formatAmount(pendingTotal) + " NAVAA");
       setText("allPositionsNote", historyNote);
