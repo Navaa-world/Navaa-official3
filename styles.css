@@ -5331,3 +5331,42 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(prefers-reduced-motion:reduce) {
   .claim-coin-particle { animation:none; display:none; }
 }
+
+/* NAVAA dashboard account overview — additive styles only. */
+#pageDashboard .dashboard-overview{width:calc(100% - 10px);max-width:1000px;margin:26px 5px 118px;color:var(--text);font-family:inherit}
+#pageDashboard .dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 13px}
+#pageDashboard .dashboard-section-heading h2{margin:3px 0 0;color:var(--text);font-size:16px;font-weight:650;letter-spacing:-.2px}
+#pageDashboard .dashboard-section-eyebrow{color:var(--muted);font-size:9px;font-weight:750;letter-spacing:1.25px}
+#pageDashboard .dashboard-view-link{display:inline-flex;align-items:center;gap:5px;padding:6px 0;border:0;background:transparent;color:var(--accent);font:600 11px/1 inherit;white-space:nowrap;cursor:pointer}
+#pageDashboard .dashboard-view-link span{font-size:18px;line-height:12px}
+#pageDashboard .dashboard-staking-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#pageDashboard .dashboard-info-card{min-width:0;padding:13px 11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#pageDashboard .dashboard-info-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:3px;border-radius:11px;background:rgba(24,214,197,.11);color:var(--accent)}
+#pageDashboard .dashboard-info-icon svg,#pageDashboard .dashboard-recent-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#pageDashboard .reward-icon{color:#E8B94B;background:rgba(232,185,75,.11)}
+#pageDashboard .positions-icon{color:#91A4FF;background:rgba(145,164,255,.11)}
+#pageDashboard .dashboard-info-label{color:var(--muted);font-size:10px;line-height:1.35}
+#pageDashboard .dashboard-info-card strong{max-width:100%;color:var(--text);font-size:clamp(13px,2.5vw,17px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#pageDashboard .dashboard-info-card small{color:var(--muted);font-size:9px}
+#pageDashboard .dashboard-plan-heading{margin-top:23px}
+#pageDashboard .dashboard-earn-card,#pageDashboard .dashboard-referral-card,#pageDashboard .dashboard-recent-card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(115deg,rgba(24,214,197,.075),transparent 72%),var(--surface)}
+#pageDashboard .dashboard-earn-card{padding:15px}
+#pageDashboard .dashboard-earn-main{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+#pageDashboard .dashboard-earn-mark{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(24,214,197,.3);border-radius:14px;background:rgba(24,214,197,.12);color:var(--accent);font-size:24px;font-weight:800}
+#pageDashboard .dashboard-earn-main div>span,#pageDashboard .dashboard-referral-card div>span{display:block;color:var(--muted);font-size:10px}
+#pageDashboard .dashboard-earn-main strong{display:block;margin-top:3px;color:var(--accent);font-size:23px;font-weight:750}
+#pageDashboard .dashboard-earn-main strong small{font-size:11px}
+#pageDashboard .dashboard-earn-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;padding-top:13px}
+#pageDashboard .dashboard-earn-facts div{display:flex;flex-direction:column;gap:4px;min-width:0}
+#pageDashboard .dashboard-earn-facts span{color:var(--muted);font-size:9px}
+#pageDashboard .dashboard-earn-facts strong{color:var(--text);font-size:11px;font-weight:650;overflow-wrap:anywhere}
+#pageDashboard .dashboard-referral-card,#pageDashboard .dashboard-recent-card{display:flex;align-items:center;gap:12px;padding:14px}
+#pageDashboard .referral-icon{flex:0 0 auto;color:#9B8CFF;background:rgba(155,140,255,.12)}
+#pageDashboard .dashboard-referral-card>div,#pageDashboard .dashboard-recent-card>div{min-width:0;flex:1}
+#pageDashboard .dashboard-referral-card strong,#pageDashboard .dashboard-recent-card strong{display:block;margin-top:4px;color:var(--text);font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#pageDashboard .dashboard-referral-card small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+#pageDashboard .dashboard-referral-arrow{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--accent);font-size:23px;line-height:1;cursor:pointer}
+#pageDashboard .dashboard-recent-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:rgba(24,214,197,.1);color:var(--accent)}
+#pageDashboard .dashboard-recent-card p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:420px){#pageDashboard .dashboard-overview{margin-top:22px}#pageDashboard .dashboard-staking-grid{gap:7px}#pageDashboard .dashboard-info-card{padding:11px 8px}#pageDashboard .dashboard-info-label{font-size:9px}#pageDashboard .dashboard-section-heading h2{font-size:15px}}
+[data-theme="light"] #pageDashboard .dashboard-info-card,[data-theme="light"] #pageDashboard .dashboard-earn-card,[data-theme="light"] #pageDashboard .dashboard-referral-card,[data-theme="light"] #pageDashboard .dashboard-recent-card{box-shadow:0 5px 18px rgba(16,36,58,.045)}
