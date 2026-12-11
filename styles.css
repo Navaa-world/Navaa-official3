@@ -2413,15 +2413,14 @@ button:focus-visible {
   }
 
   #pageDashboard .add-fund-btn {
-    min-height: 36px;
+    min-height: 35px;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: 12px;
   }
 
   #pageDashboard .balance-value {
     font-size: 24px;
     letter-spacing: -.3px;
-  }
   }
 
   #pageDashboard .balance-earn-notice {
@@ -2432,14 +2431,6 @@ button:focus-visible {
   #pageDashboard .balance-earn-message {
     gap: 4px;
     font-size: 10px;
-  }
-  }
-  }
-
-  #pageDashboard .add-fund-btn {
-    min-height: 35px;
-    padding: 0 12px;
-    font-size: 12px;
   }
 }
 
@@ -2459,15 +2450,6 @@ button:focus-visible {
 
   #pageDashboard .balance-label {
     font-size: 12px;
-  }
-
-  #pageDashboard .add-fund-btn {
-    min-height: 34px;
-    padding: 0 9px;
-    font-size: 12px;
-  }
-  }
-  }
   }
 
   #pageDashboard .add-fund-btn {
@@ -2950,7 +2932,7 @@ body {
   min-height: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 main {
