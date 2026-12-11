@@ -1543,6 +1543,7 @@ if (referralInput) {
 
      let totalPreview = 0n;
     let totalPrincipal = 0n;
+    let activePositions = 0n;
     const now = currentTime();
     const canClaim = nextClaim <= now;
 
@@ -1572,7 +1573,7 @@ if (referralInput) {
       const started = position.started ?? position[2];
       const unlocksAt = position.unlocksAt ?? position[3];
       const withdrawn = position.principalWithdrawn ?? position[5] ?? false;
-      if (!withdrawn) totalPrincipal += principal;
+      if (!withdrawn) { totalPrincipal += principal; activePositions++; }
       totalPreview += reward;
 
       const unlocked = now >= unlocksAt;
@@ -1684,7 +1685,7 @@ if (referralInput) {
     );
     setText("dashboardTotalStaked", formatAmount(totalPrincipal));
     setText("dashboardPendingRewards", formatAmount(totalPreview));
-    setText("dashboardActivePositions", count.toString());
+    setText("dashboardActivePositions", activePositions.toString());
   }
 
   /* =========================================
