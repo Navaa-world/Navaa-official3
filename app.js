@@ -1423,9 +1423,9 @@ if (referralInput) {
     logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
     logo.alt = "NAVAA";
     const name = createElement("span", "positions-asset-name");
-    name.append(createElement("strong", "", "NAVAA"), createElement("small", "", "NAVAA Token"));
+    name.append(createElement("strong", "", "NAVAA"), createElement("small", "", holdings.filter(holding => holding.status !== "Withdrawn").length + " holdings"));
     identity.append(logo, name);
-    const amount = createElement("strong", "positions-asset-total", totalStakedText + " NAVAA");
+    const amount = createElement("strong", "positions-asset-total", totalStakedText);
     const chevron = createElement("span", "positions-asset-chevron");
     chevron.setAttribute("aria-hidden", "true");
     chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
