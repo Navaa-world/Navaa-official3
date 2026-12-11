@@ -5392,3 +5392,107 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(max-width:360px){.dashboard-metric-card{padding:9px 7px}.dashboard-metric-card>strong{font-size:10px}.dashboard-earn-plan{grid-template-columns:74px 1px minmax(0,1fr);gap:8px}.dashboard-apy-block strong{font-size:21px}.dashboard-plan-details strong{font-size:9px}.dashboard-referral-card{flex-wrap:wrap}.dashboard-referral-copy{flex-basis:calc(100% - 55px)}.dashboard-referral-card .dashboard-view-link{margin-left:auto}}
 
 .dashboard-section-trigger{appearance:none;-webkit-appearance:none;padding:0;cursor:pointer;font:inherit;transition:transform .16s ease,filter .16s ease}.dashboard-section-trigger:active{transform:scale(.94)}.dashboard-section-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* My Staking Overview — compact bordered card and centered live metrics. */
+#pageDashboard .dashboard-staking-section{
+  position:relative;
+  box-sizing:border-box;
+  margin-top:22px;
+  padding:17px 15px 15px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+}
+#pageDashboard .dashboard-staking-section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15px;
+  right:15px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(24,214,197,.52),transparent);
+}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading{
+  min-height:31px;
+  margin:0 0 15px;
+  padding:0;
+  align-items:center;
+}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading h2{
+  margin:0;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.3;
+  font-weight:650;
+  letter-spacing:-.2px;
+}
+#pageDashboard .dashboard-staking-arrow{
+  width:34px;
+  height:34px;
+  min-width:34px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  color:var(--text);
+  background:transparent;
+  cursor:pointer;
+  transition:background .18s ease,transform .18s ease;
+}
+#pageDashboard .dashboard-staking-arrow span{
+  color:inherit;
+  font-family:Arial,sans-serif;
+  font-size:29px;
+  font-weight:400;
+  line-height:1;
+}
+#pageDashboard .dashboard-staking-arrow:active{transform:scale(.92)}
+#pageDashboard .dashboard-staking-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pageDashboard .dashboard-metric-grid{gap:10px}
+#pageDashboard .dashboard-metric-card{
+  align-items:center;
+  justify-content:flex-start;
+  text-align:center;
+  padding:13px 8px 12px;
+  min-height:128px;
+}
+#pageDashboard .dashboard-metric-icon{
+  display:grid;
+  place-items:center;
+  margin:0 auto 10px;
+  width:34px;
+  height:34px;
+  border-radius:11px;
+}
+#pageDashboard .dashboard-metric-icon svg{width:20px;height:20px}
+#pageDashboard .dashboard-metric-label{
+  width:100%;
+  text-align:center;
+  line-height:1.35;
+}
+#pageDashboard .dashboard-metric-card>strong{
+  width:100%;
+  margin-top:7px;
+  text-align:center;
+  font-size:clamp(11px,2.7vw,16px);
+}
+#pageDashboard .dashboard-metric-card>small{
+  width:100%;
+  margin-top:4px;
+  text-align:center;
+}
+[data-theme="dark"] #pageDashboard .dashboard-staking-arrow{color:#fff}
+[data-theme="light"] #pageDashboard .dashboard-staking-arrow{color:var(--text)}
+[data-theme="light"] #pageDashboard .dashboard-staking-section{background:var(--surface);border-color:var(--line)}
+@media(max-width:560px){
+ #pageDashboard .dashboard-staking-section{margin-top:19px;padding:15px 10px 12px;border-radius:14px}
+ #pageDashboard .dashboard-staking-section::before{left:11px;right:11px}
+ #pageDashboard .dashboard-staking-section .dashboard-section-heading{margin-bottom:12px}
+ #pageDashboard .dashboard-staking-section .dashboard-section-heading h2{font-size:14px}
+ #pageDashboard .dashboard-metric-grid{gap:7px}
+ #pageDashboard .dashboard-metric-card{min-height:116px;padding:11px 5px 10px}
+ #pageDashboard .dashboard-metric-icon{width:31px;height:31px;margin-bottom:8px}
+ #pageDashboard .dashboard-metric-label{font-size:9px}
+ #pageDashboard .dashboard-metric-card>strong{font-size:clamp(10px,2.7vw,14px)}
+}
