@@ -138,29 +138,6 @@
     catch (_) { return null; }
   }
 
-  function updateMarketUI() {
-    const buyRateNode = $("exBuyRate");
-    const sellRateNode = $("exSellRate");
-    const navaaReserveNode = $("exNavaaReserve");
-    const polReserveNode = $("exPolReserve");
-
-    if (buyRateNode) buyRateNode.textContent = buyRate > 0n ? formatRate(buyRate) : "—";
-    if (sellRateNode) sellRateNode.textContent = sellRate > 0n ? formatRate(sellRate) : "—";
-    if (navaaReserveNode) navaaReserveNode.textContent = formatAmount(navaaReserve);
-    if (polReserveNode) polReserveNode.textContent = formatAmount(polReserve);
-
-    const polBalanceNode = $("exPolBalance");
-    const navaaBalanceNode = $("exWalletNavaa");
-    if (polBalanceNode) polBalanceNode.textContent = account ? formatAmount(polBalance) + " POL" : "—";
-    if (navaaBalanceNode) navaaBalanceNode.textContent = account ? formatAmount(navaaBalance) + " NAVAA" : "—";
-
-    const state = $("exWalletState");
-    if (!state) return;
-    if (!account) state.textContent = "Connect your wallet to view live rates and calculate a quote.";
-    else if (!walletOnPolygon) state.textContent = "Wallet connected (" + shortAddress(account) + "). Switch to Polygon Mainnet to trade.";
-    else state.textContent = "Connected: " + shortAddress(account) + " · Polygon Mainnet";
-  }
-
   function updateRateDisplay() {
     const rateNode = $("exRateValue");
     if (!rateNode) return;
