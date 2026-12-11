@@ -1441,11 +1441,12 @@ if (referralInput) {
         pendingTotal += reward;
 
         const card = createElement("article", "account-position-card navaa-position-card");
-        const top = createElement("div", "account-position-top navaa-position-top");
+        const cardMain = createElement("div", "navaa-position-main");
+        const leftColumn = createElement("div", "navaa-position-left");
         const identity = createElement("div", "account-position-identity navaa-position-identity");
         const number = createElement("span", "position-number-badge", "#" + (i + 1n));
         const logo = createElement("img", "position-token-logo");
-        logo.src = "https://navaa-world.github.io/Navaa-official2/navaa-logo.png?v=2";
+        logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
         logo.alt = "NAVAA";
         identity.append(number, logo);
         const principalInfo = createElement("div", "position-principal-info");
@@ -1457,14 +1458,13 @@ if (referralInput) {
         principalInfo.appendChild(dates);
         const status = createElement("span", "account-position-status " + (withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-locked"),
           withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Active");
-        top.append(identity, principalInfo, status);
-        card.appendChild(top);
+        leftColumn.append(identity, principalInfo, status);
 
-        const detailGrid = createElement("div", "position-detail-grid");
         const timeBlock = createElement("div", "position-time-block");
         timeBlock.append(createElement("span", "position-detail-label", "◷  TIME REMAINING"),
           createElement("strong", "position-time-value", withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : daysLeft + " Days"),
           createElement("span", "position-time-sub", remaining > 0n ? hoursLeft + " hours remaining" : "Lock period completed"));
+
         const rewardBlock = createElement("div", "position-reward-block");
         const pending = createElement("div", "position-reward-item");
         pending.append(createElement("span", "position-detail-label", "🎁  PENDING REWARD"),
@@ -1475,8 +1475,8 @@ if (referralInput) {
           createElement("strong", "", formatAmount(claimed)),
           createElement("small", "", "NAVAA"));
         rewardBlock.append(pending, claimedItem);
-        detailGrid.append(timeBlock, rewardBlock);
-        card.appendChild(detailGrid);
+        cardMain.append(leftColumn, timeBlock, rewardBlock);
+        card.appendChild(cardMain);
 
         const progressWrap = createElement("div", "account-lock-progress position-progress");
         const progressMeta = createElement("div", "account-lock-progress-meta");
