@@ -6095,3 +6095,66 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  .navaa-position-left .position-token-logo{width:35px;height:35px}
  .navaa-position-left .position-date-lines{font-size:8px}
 }
+
+
+/* 2026-12-12: All Positions balance card and three quick actions */
+#pagePositions .positions-page{padding-top:24px}
+#pagePositions .positions-balance-card{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;min-width:0;margin:0;padding:20px 28px;
+  background:var(--bg);border:0;border-radius:0;
+}
+#pagePositions .positions-balance-info{min-width:0}
+#pagePositions .positions-balance-heading{display:flex;align-items:center;gap:9px}
+#pagePositions .positions-balance-label{color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0}
+#pagePositions .positions-balance-toggle{
+  display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;
+  transition:color .2s ease,background .2s ease;
+}
+#pagePositions .positions-balance-toggle:hover{color:var(--accent);background:var(--surface2)}
+#pagePositions .positions-balance-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pagePositions .positions-balance-value{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin-top:5px;
+  color:var(--text);font-size:clamp(28px,3.5vw,36px);font-weight:600;line-height:1.2;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+}
+#pagePositions .positions-balance-value small{color:var(--muted);font-size:13px;font-weight:600}
+#pagePositions .positions-quick-actions{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  width:calc(100% - 10px);margin:8px 5px 22px;padding:0;
+}
+#pagePositions .positions-quick-action{
+  display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:9px;padding:4px 2px;border:0;background:transparent;color:var(--text);
+  font:500 12px/1.25 'BinancePlex',sans-serif;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#pagePositions .positions-quick-icon{
+  display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(24,214,197,.18);
+  border-radius:18px;background:linear-gradient(145deg,rgba(24,214,197,.15),rgba(24,214,197,.045));
+  color:var(--accent);box-shadow:0 5px 18px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#pagePositions .positions-quick-icon svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pagePositions .positions-action-redeem .positions-quick-icon{color:#8B9BFF;border-color:rgba(139,155,255,.24);background:linear-gradient(145deg,rgba(139,155,255,.18),rgba(139,155,255,.05))}
+#pagePositions .positions-action-borrow .positions-quick-icon{color:#F0B90B;border-color:rgba(240,185,11,.25);background:linear-gradient(145deg,rgba(240,185,11,.17),rgba(240,185,11,.045))}
+#pagePositions .positions-quick-action:active .positions-quick-icon{transform:scale(.94)}
+#pagePositions .positions-quick-action:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+#pagePositions .all-positions-list{scroll-margin-top:16px}
+@media(max-width:600px){
+  #pagePositions .positions-page{padding-top:18px}
+  #pagePositions .positions-balance-card{padding:17px 12px;gap:8px}
+  #pagePositions .positions-balance-label{font-size:12px}
+  #pagePositions .positions-balance-value{font-size:24px}
+  #pagePositions .positions-balance-value small{font-size:11px}
+  #pagePositions .positions-quick-actions{gap:8px;margin:7px 5px 18px}
+  #pagePositions .positions-quick-action{gap:7px;font-size:11px}
+  #pagePositions .positions-quick-icon{width:52px;height:52px;border-radius:16px}
+  #pagePositions .positions-quick-icon svg{width:29px;height:29px}
+}
+@media(max-width:360px){
+  #pagePositions .positions-balance-card{padding-inline:9px}
+  #pagePositions .positions-quick-actions{gap:4px}
+  #pagePositions .positions-quick-icon{width:48px;height:48px}
+}
