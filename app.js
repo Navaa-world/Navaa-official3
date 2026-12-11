@@ -831,6 +831,10 @@ function getReferralLink() {
      if (copy) {
         copy.disabled = value || !account || !canGenerateReferralLink;
      }
+
+    document.querySelectorAll(".position-card-actions button").forEach(button => {
+      button.disabled = value || button.dataset.contractReady !== "true";
+    });
   }
 
   function parseAmount(value) {
@@ -1487,12 +1491,32 @@ if (referralInput) {
         const actions = createElement("div", "position-card-actions");
         const withdrawBtn = createElement("button", "position-action-btn position-withdraw-btn", "Withdrawal");
         withdrawBtn.type = "button";
-        withdrawBtn.disabled = true;
-        withdrawBtn.title = "Principal withdrawal will be connected in the next step";
+        const canWithdraw = !withdrawn && remaining === 0n;
+        withdrawBtn.dataset.contractReady = String(canWithdraw);
+        withdrawBtn.disabled = !canWithdraw || busy;
+        withdrawBtn.title = withdrawn
+          ? "Principal has already been withdrawn"
+          : canWithdraw
+            ? "Withdraw principal from this unlocked position"
+            : "Available after the 1,825-day lock period";
+        withdrawBtn.addEventListener("click", () => withdrawPrincipal(i));
+
         const claimBtn = createElement("button", "position-action-btn position-claim-btn", "Claim");
         claimBtn.type = "button";
-        claimBtn.disabled = true;
-        claimBtn.title = "Reward claim will be connected in the next step";
+        const claimAvailableAt = nextClaim === null ? null : BigInt(nextClaim);
+        const cooldownComplete = claimAvailableAt !== null && claimAvailableAt <= now;
+        const canClaim = reward > 0n && cooldownComplete;
+        claimBtn.dataset.contractReady = String(canClaim);
+        claimBtn.disabled = !canClaim || busy;
+        claimBtn.title = reward === 0n
+          ? "No staking reward is currently available"
+          : claimAvailableAt === null
+            ? "Unable to read the reward claim cooldown"
+            : !cooldownComplete
+              ? "Available after the 30-day claim cooldown"
+              : "Claim the available staking reward";
+        claimBtn.addEventListener("click", () => claimReward(i));
+
         actions.append(withdrawBtn, claimBtn);
         card.appendChild(actions);
         box.appendChild(card);
