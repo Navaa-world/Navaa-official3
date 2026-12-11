@@ -929,6 +929,36 @@ function getReferralLink() {
     return true;
   }
 
+  async function copyDashboardWalletAddress() {
+    if (!account) return;
+    const copyButton = $("dashboardWalletCopy");
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(account);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = account;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Copy unavailable.");
+      }
+      if (copyButton) {
+        copyButton.setAttribute("aria-label", "Wallet address copied");
+        copyButton.title = "Wallet address copied";
+      }
+    } catch (error) {
+      if (copyButton) {
+        copyButton.setAttribute("aria-label", "Copy failed");
+        copyButton.title = "Copy failed";
+      }
+    }
+  }
+
   function resetDashboard() {
     [
       "earnTotalStaked",
@@ -945,6 +975,8 @@ function getReferralLink() {
     setText("dashboardActivePositions", "—");
     setText("dashboardReferralRewards", "Connect wallet to view rewards");
     setText("dashboardWalletStatus", "Wallet not connected");
+    $("dashboardWalletAddressRow")?.setAttribute("hidden", "");
+    setText("dashboardWalletAddress", "");
     const dashboardActivity = $("dashboardRecentActivity");
     if (dashboardActivity) dashboardActivity.innerHTML = '<div class="dashboard-empty-state"><span class="dashboard-empty-icon">↗</span><div><strong>Connect wallet to view activity</strong><small>Your confirmed NAVAA transactions will appear here.</small></div></div>';
     $("dashboardNetworkStatus")?.classList.remove("is-connected");
@@ -1190,7 +1222,9 @@ function getReferralLink() {
       const rootReferrer = getValue(11);
 
       canGenerateReferralLink = alreadyStaked === true;
-      setText("dashboardWalletStatus", "Wallet connected · " + (account ? account.slice(0,6) + "…" + account.slice(-4) : ""));
+      setText("dashboardWalletStatus", "Wallet connected");
+      setText("dashboardWalletAddress", account || "");
+      $("dashboardWalletAddressRow")?.removeAttribute("hidden");
       $("dashboardNetworkStatus")?.classList.add("is-connected");
       setText("dashboardReferralRewards", referralAmount === null ? "Reward balance unavailable" : formatAmount(referralAmount) + " NAVAA available");
 
@@ -2329,6 +2363,10 @@ if (referralInput) {
 
     if ($("earnCopyReferralBtn")) {
       $("earnCopyReferralBtn").addEventListener("click", copyReferralAddress);
+    }
+
+    if ($("dashboardWalletCopy")) {
+      $("dashboardWalletCopy").addEventListener("click", copyDashboardWalletAddress);
     }
 
     const topupSheet = $("earnTopupSheet");
