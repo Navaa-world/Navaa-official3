@@ -6158,3 +6158,39 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   #pagePositions .positions-quick-actions{gap:4px}
   #pagePositions .positions-quick-icon{width:48px;height:48px}
 }
+
+
+/* Match the current Dashboard balance card exactly; remove the old page heading above it. */
+#pagePositions .positions-page{padding-top:0}
+#pagePositions .positions-balance-card{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;min-width:0;padding:20px 28px;margin:0;background:var(--bg);
+  border:0;border-radius:0;box-shadow:none;
+}
+#pagePositions .positions-balance-info{min-width:0}
+#pagePositions .positions-balance-heading{display:flex;align-items:center;gap:9px}
+#pagePositions .positions-balance-label{
+  color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0;line-height:normal;
+}
+#pagePositions .positions-balance-toggle{
+  display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;
+  transition:color .2s ease,background .2s ease;
+}
+#pagePositions .positions-balance-toggle:hover{color:var(--accent);background:var(--surface2)}
+#pagePositions .positions-balance-toggle svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#pagePositions .positions-balance-value{
+  display:block;margin-top:5px;color:var(--text);
+  font-size:clamp(28px,3.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:0;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#pagePositions .positions-balance-value small{display:none}
+@media(max-width:600px){
+  #pagePositions .positions-page{padding-top:0}
+  #pagePositions .positions-balance-card{padding:17px 12px;gap:8px}
+  #pagePositions .positions-balance-label{font-size:12px}
+  #pagePositions .positions-balance-value{font-size:24px}
+}
