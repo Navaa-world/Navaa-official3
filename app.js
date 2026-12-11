@@ -1524,7 +1524,10 @@ if (referralInput) {
       setText("allPositionsCount", activeTotal.toString());
       setText("allPositionsPrincipal", formatAmount(principalTotal) + " NAVAA");
       setText("allPositionsPending", formatAmount(pendingTotal) + " NAVAA");
-      setText("allPositionsNote", historyNote);
+      const claimCooldownNote = nextClaim !== null && BigInt(nextClaim) > now
+        ? " Reward claims have one account-wide 30-day cooldown. You have already claimed once; the next claim is available after " + formatDate(nextClaim) + "."
+        : " Reward claims have one account-wide 30-day cooldown, shared by all your positions.";
+      setText("allPositionsNote", historyNote + claimCooldownNote);
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
       box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
@@ -1770,7 +1773,9 @@ if (referralInput) {
       setStatus("Staking reward claimed successfully.");
 
     } catch (error) {
-      setStatus(showError(error), true);
+      const message = showError(error);
+      setStatus(message, true);
+      setText("allPositionsNote", message);
 
     } finally {
       setBusy(false);
