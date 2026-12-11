@@ -5509,3 +5509,37 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pageDashboard .dashboard-metric-card{min-height:108px;padding:9px 5px 8px}
  #pageDashboard .dashboard-metric-icon{margin-bottom:6px}
 }
+
+
+/* Dashboard refinement — compact staking heading and glass-style Earn overview. */
+#pageDashboard .dashboard-staking-section{padding:6px 15px 9px}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading{min-height:22px;margin-bottom:5px}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading h2{font-weight:550}
+#pageDashboard .dashboard-staking-arrow{width:30px;height:30px;min-width:30px}
+#pageDashboard .dashboard-staking-arrow span{font-size:26px}
+#pageDashboard .dashboard-earn-section{
+  box-sizing:border-box;
+  padding:15px;
+  border:0;
+  border-radius:17px;
+  background:var(--surface);
+  background:color-mix(in srgb,var(--surface) 82%,transparent);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  overflow:hidden;
+}
+#pageDashboard .dashboard-earn-heading{min-height:34px;margin:0 0 12px;align-items:center}
+#pageDashboard .dashboard-earn-heading h2{margin:0;color:var(--text);font-size:15px;line-height:1.3;font-weight:650;letter-spacing:-.2px}
+#pageDashboard .dashboard-earn-heading .dashboard-view-link{align-self:center;padding:0 0 0 8px;line-height:1.2;align-items:center}
+#pageDashboard .dashboard-earn-heading .dashboard-view-link span{display:inline-block;font-size:18px;line-height:1;vertical-align:middle;transform:translateY(-.5px)}
+@media(max-width:560px){
+ #pageDashboard .dashboard-staking-section{padding:5px 10px 8px}
+ #pageDashboard .dashboard-staking-section .dashboard-section-heading{min-height:21px;margin-bottom:4px}
+ #pageDashboard .dashboard-staking-section .dashboard-section-heading h2{font-size:14px;font-weight:550}
+ #pageDashboard .dashboard-staking-arrow{width:28px;height:28px;min-width:28px}
+ #pageDashboard .dashboard-staking-arrow span{font-size:25px}
+ #pageDashboard .dashboard-earn-section{padding:12px;border-radius:15px}
+ #pageDashboard .dashboard-earn-heading{min-height:30px;margin-bottom:10px}
+ #pageDashboard .dashboard-earn-heading h2{font-size:13px}
+ #pageDashboard .dashboard-earn-heading .dashboard-view-link{font-size:10px}
+}
