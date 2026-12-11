@@ -1330,6 +1330,11 @@ if (referralInput) {
         setText("dashboardActivePositions", "Read error");
       }
 
+      // Load the dedicated position cards whenever the All Positions page is open.
+      if (count !== null && $("pagePositions")?.classList.contains("active")) {
+        await renderAllPositions(count, nextClaim);
+      }
+
 
 
       const referralButton = $("earnWithdrawReferralBtn");
