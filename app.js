@@ -1401,6 +1401,63 @@ if (referralInput) {
     setText("allPositionsNote", "Borrow is coming soon. Your existing staking positions and contract functions are unchanged.");
   });
 
+  function renderPositionsAssetAccordion(holdings, totalStakedText) {
+    const root = $("positionsAssetAccordion");
+    if (!root) return;
+    root.replaceChildren();
+    if (!account) {
+      root.appendChild(createElement("div", "positions-assets-empty", "Connect wallet to view staked assets."));
+      return;
+    }
+    if (!holdings.length) {
+      root.appendChild(createElement("div", "positions-assets-empty", "No NAVAA holdings yet."));
+      return;
+    }
+    const group = createElement("section", "positions-asset-group");
+    const toggle = createElement("button", "positions-asset-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "positionsAssetDetails");
+    const identity = createElement("span", "positions-asset-identity");
+    const logo = createElement("img", "positions-asset-logo");
+    logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
+    logo.alt = "NAVAA";
+    const name = createElement("span", "positions-asset-name");
+    name.append(createElement("strong", "", "NAVAA"), createElement("small", "", "NAVAA Token"));
+    identity.append(logo, name);
+    const amount = createElement("strong", "positions-asset-total", totalStakedText + " NAVAA");
+    const chevron = createElement("span", "positions-asset-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+    toggle.append(identity, amount, chevron);
+    const details = createElement("div", "positions-asset-details");
+    details.id = "positionsAssetDetails";
+    details.hidden = true;
+    for (const holding of holdings) {
+      const item = createElement("article", "positions-asset-detail");
+      const top = createElement("div", "positions-asset-detail-top");
+      top.append(createElement("strong", "", "Position #" + holding.number),
+        createElement("span", "positions-asset-status " + holding.statusClass, holding.status));
+      const principal = createElement("strong", "positions-asset-principal", holding.principal + " NAVAA");
+      const meta = createElement("div", "positions-asset-detail-meta");
+      meta.append(createElement("span", "", "Staked: " + holding.stakedOn),
+        createElement("span", "", "Unlock: " + holding.unlockOn));
+      const rewards = createElement("div", "positions-asset-detail-rewards");
+      rewards.append(createElement("span", "", "Pending: " + holding.pending + " NAVAA"),
+        createElement("span", "", "Claimed: " + holding.claimed + " NAVAA"));
+      item.append(top, principal, meta, rewards);
+      details.appendChild(item);
+    }
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      details.hidden = expanded;
+      group.classList.toggle("is-expanded", !expanded);
+    });
+    group.append(toggle, details);
+    root.appendChild(group);
+  }
+
   async function renderAllPositions(count, nextClaim) {
     const box = $("allPositionsList");
     if (!box) return;
@@ -1409,6 +1466,7 @@ if (referralInput) {
       setText("allPositionsCount", "—");
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "—";
       updatePositionsTotal("—");
+      renderPositionsAssetAccordion([], "—");
       return;
     }
     box.replaceChildren(createElement("div", "account-loading", "Loading your on-chain positions..."));
@@ -1419,6 +1477,7 @@ if (referralInput) {
         setText("allPositionsCount", "0");
         if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "0";
         updatePositionsTotal("0");
+        renderPositionsAssetAccordion([], "0");
         return;
       }
       const claimedByPosition = new Map();
@@ -1440,6 +1499,7 @@ if (referralInput) {
       let principalTotal = 0n;
       let pendingTotal = 0n;
       let activeTotal = 0n;
+      const assetHoldings = [];
       box.replaceChildren();
       for (let i = 0n; i < total; i++) {
         const [positionResult, rewardResult] = await Promise.allSettled([
@@ -1463,6 +1523,16 @@ if (referralInput) {
         const progress = Math.min(100, Math.max(0, Number(now - started) / Number(LOCK_SECONDS) * 100));
         if (!withdrawn) { principalTotal += principal; activeTotal++; }
         pendingTotal += reward;
+        assetHoldings.push({
+          number: (i + 1n).toString(),
+          principal: formatAmount(principal),
+          stakedOn: formatDate(started),
+          unlockOn: formatDate(unlocksAt),
+          pending: formatAmount(reward),
+          claimed: formatAmount(claimed),
+          status: withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Active",
+          statusClass: withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-active"
+        });
 
         const card = createElement("article", "account-position-card navaa-position-card");
         const cardMain = createElement("div", "navaa-position-main");
@@ -1549,6 +1619,7 @@ if (referralInput) {
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
       updatePositionsTotal(totalStakedText);
+      renderPositionsAssetAccordion(assetHoldings, totalStakedText);
       const claimCooldownNote = nextClaim !== null && BigInt(nextClaim) > now
         ? " Reward claims have one account-wide 30-day cooldown. You have already claimed once; the next claim is available after " + formatDate(nextClaim) + "."
         : " Reward claims have one account-wide 30-day cooldown, shared by all your positions.";
