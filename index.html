@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=13">
   </head>
   <body>
     <main>
@@ -518,10 +518,22 @@
       <section class="app-page" id="pageHistory"><div class="account-page"><header class="account-page-header"><span class="account-eyebrow">ON-CHAIN RECORDS</span><h1>History</h1><p>Your recent NAVAA staking and reward transactions.</p></header><div class="account-history-panel"><div class="account-panel-heading"><h2>Recent Activity</h2><span>Polygon Mainnet</span></div><div id="earnHistoryList" class="account-history-list"><div class="account-empty-state"><strong>Connect wallet to view history</strong><p>Confirmed staking activity will appear here.</p></div></div></div><p class="account-data-note">Recent event records are indexed from Polygon. Older activity may require a wider block-history scan.</p></div></section>
       <!-- GLOBAL BOTTOM NAVIGATION -->
       <nav class="bottom-nav" aria-label="Main navigation">
-        <button class="bottom-nav-item active" type="button" data-page-target="dashboard" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>Dashboard</span></button>
-        <button class="bottom-nav-item" type="button" data-page-target="positions" aria-label="All Positions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.8"/><path d="M7.5 8h9M7.5 12h5M7.5 16h2.5M16 14.5l1.8 1.8 3.2-3.8"/></svg><span>All Positions</span></button>
-        <button class="bottom-nav-item" type="button" data-page-target="claim" aria-label="Claim Rewards"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10.5" r="7.2"/><path d="m8.8 17.1-1.3 4 4.5-1.7 4.5 1.7-1.3-4"/><path d="m8.2 12.8 2.5-2.4 2 1.7 3.2-3.6M13.5 8.5h2.8v2.8"/><path d="M5.1 4.1 3.8 2.8M18.9 4.1l1.3-1.3"/></svg><span>Claim Rewards</span></button>
-        <button class="bottom-nav-item" type="button" data-page-target="history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.4-5.9L3.5 8.5"/><path d="M3.5 3.8v4.7h4.7M12 7v5l3.2 2"/></svg><span>History</span></button>
+        <button class="bottom-nav-item active" type="button" data-page-target="dashboard" aria-label="Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="bottom-nav-item" type="button" data-page-target="positions" aria-label="All Positions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="14" rx="2"/><path d="M8 6.5V4.8A1.8 1.8 0 0 1 9.8 3h4.4A1.8 1.8 0 0 1 16 4.8v1.7M3 12h18M10 12v2h4v-2"/></svg>
+          <span>All Positions</span>
+        </button>
+        <button class="bottom-nav-item" type="button" data-page-target="claim" aria-label="Claim Rewards">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.5 5l3.1-.1.9 3 2.4 2-1.2 2.9.5 3.1-2.7 1.5-1.5 2.7-3.1-.5-2.9 1.2-2-2.4-3-.9.1-3.1L3.3 12l1.8-2.5-.1-3.1 3-.9 2-2.4 2 .1Z"/><path d="m8.7 12.1 2.1 2.1 4.6-4.7"/></svg>
+          <span>Claim Rewards</span>
+        </button>
+        <button class="bottom-nav-item" type="button" data-page-target="history" aria-label="History">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.4 2M4.1 5.2 3.5 9l3.8-.3"/></svg>
+          <span>History</span>
+        </button>
       </nav>
 
 
