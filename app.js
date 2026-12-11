@@ -1377,14 +1377,39 @@ if (referralInput) {
      DEDICATED ALL POSITIONS PAGE
   ========================================= */
 
+  let allPositionsBalanceHidden = false;
+  const positionsEyeOpenIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const positionsEyeClosedIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3-.5"/></svg>';
+  function updatePositionsTotal(value) {
+    const amount = $("allPositionsTotalStaked");
+    if (amount) amount.textContent = allPositionsBalanceHidden ? "••••••••" : value;
+  }
+  const positionsEyeButton = $("positionsBalanceVisibilityBtn");
+  if (positionsEyeButton) {
+    positionsEyeButton.addEventListener("click", () => {
+      allPositionsBalanceHidden = !allPositionsBalanceHidden;
+      updatePositionsTotal(positionsEyeButton.dataset.actualValue || "—");
+      positionsEyeButton.innerHTML = allPositionsBalanceHidden ? positionsEyeClosedIcon : positionsEyeOpenIcon;
+      positionsEyeButton.setAttribute("aria-label", allPositionsBalanceHidden ? "Show total staked balance" : "Hide total staked balance");
+      positionsEyeButton.title = allPositionsBalanceHidden ? "Show balance" : "Hide balance";
+    });
+  }
+  $("positionsRedeemBtn")?.addEventListener("click", () => {
+    $("allPositionsList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("positionsBorrowBtn")?.addEventListener("click", () => {
+    setText("allPositionsNote", "Borrow is coming soon. Your existing staking positions and contract functions are unchanged.");
+  });
+
   async function renderAllPositions(count, nextClaim) {
     const box = $("allPositionsList");
     if (!box) return;
     if (!account || !staking || !provider) {
       box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
       setText("allPositionsCount", "—");
-      setText("allPositionsPrincipal", "— NAVAA");
-      setText("allPositionsPending", "— NAVAA");
+      const totalValue = $("allPositionsTotalStaked");
+      if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "—";
+      updatePositionsTotal("—");
       return;
     }
     box.replaceChildren(createElement("div", "account-loading", "Loading your on-chain positions..."));
@@ -1393,8 +1418,8 @@ if (referralInput) {
       if (total === 0n) {
         box.replaceChildren(emptyState("No staking positions yet", "Once you stake at least 1,000 NAVAA, each position will appear here separately."));
         setText("allPositionsCount", "0");
-        setText("allPositionsPrincipal", "0 NAVAA");
-        setText("allPositionsPending", "0 NAVAA");
+        if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "0";
+        updatePositionsTotal("0");
         return;
       }
       const claimedByPosition = new Map();
@@ -1522,8 +1547,9 @@ if (referralInput) {
         box.appendChild(card);
       }
       setText("allPositionsCount", activeTotal.toString());
-      setText("allPositionsPrincipal", formatAmount(principalTotal) + " NAVAA");
-      setText("allPositionsPending", formatAmount(pendingTotal) + " NAVAA");
+      const totalStakedText = formatAmount(principalTotal);
+      if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
+      updatePositionsTotal(totalStakedText);
       const claimCooldownNote = nextClaim !== null && BigInt(nextClaim) > now
         ? " Reward claims have one account-wide 30-day cooldown. You have already claimed once; the next claim is available after " + formatDate(nextClaim) + "."
         : " Reward claims have one account-wide 30-day cooldown, shared by all your positions.";
