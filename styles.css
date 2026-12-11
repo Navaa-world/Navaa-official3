@@ -5594,3 +5594,117 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pageDashboard .dashboard-referral-title-group{gap:7px}
  #pageDashboard .dashboard-referral-title-group .dashboard-referral-icon{flex-basis:30px;width:30px;height:30px}
 }
+
+
+/* Dashboard Earn Overview — four-column reference layout, NAVAA teal glass finish. */
+#pageDashboard .dashboard-earn-section{
+  padding:15px 17px 12px;
+  border:1px solid rgba(24,214,197,.22);
+  border-radius:18px;
+  background:linear-gradient(112deg,rgba(24,214,197,.085),var(--surface) 48%,rgba(24,214,197,.035));
+  box-shadow:inset 0 -3px 14px rgba(24,214,197,.16),0 8px 24px rgba(0,0,0,.10);
+  overflow:hidden;
+}
+#pageDashboard .dashboard-earn-heading{
+  min-height:42px;
+  margin:0 0 12px;
+  padding:0 0 11px;
+  border-bottom:1px solid var(--line);
+  align-items:center;
+}
+#pageDashboard .dashboard-earn-heading h2{
+  position:relative;
+  padding-left:13px;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.25px;
+}
+#pageDashboard .dashboard-earn-heading h2:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:5px;
+  height:29px;
+  border-radius:5px;
+  background:var(--accent);
+  box-shadow:0 0 12px rgba(24,214,197,.45);
+  transform:translateY(-50%);
+}
+#pageDashboard .dashboard-earn-heading .dashboard-view-link{font-size:14px;font-weight:650;color:var(--accent)}
+#pageDashboard .dashboard-earn-heading .dashboard-view-link span{font-size:25px}
+#pageDashboard .dashboard-earn-reference-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:0;
+  padding:5px 0 2px;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+#pageDashboard .dashboard-earn-item{
+  display:flex;
+  min-width:0;
+  min-height:100px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:5px 8px;
+  text-align:center;
+}
+#pageDashboard .dashboard-earn-item+.dashboard-earn-item{border-left:1px solid var(--line)}
+#pageDashboard .dashboard-earn-icon{
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(24,214,197,.22));
+}
+#pageDashboard .dashboard-earn-icon.dashboard-earn-coins{fill:var(--accent);stroke:var(--accent);stroke-width:1.4}
+#pageDashboard .dashboard-earn-item strong{
+  max-width:100%;
+  color:var(--text);
+  font-size:clamp(13px,2.1vw,18px);
+  font-weight:700;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+#pageDashboard .dashboard-earn-item>span{
+  color:var(--muted);
+  font-size:clamp(10px,1.5vw,13px);
+  line-height:1.25;
+}
+[data-theme="light"] #pageDashboard .dashboard-earn-section{
+  border-color:rgba(0,150,136,.24);
+  background:linear-gradient(112deg,rgba(24,214,197,.10),var(--surface) 48%,rgba(24,214,197,.045));
+  box-shadow:inset 0 -3px 12px rgba(0,150,136,.10),0 8px 22px rgba(20,33,58,.07);
+}
+@media(max-width:560px){
+  #pageDashboard .dashboard-earn-section{padding:12px 10px 10px;border-radius:15px}
+  #pageDashboard .dashboard-earn-heading{min-height:35px;margin-bottom:8px;padding-bottom:8px}
+  #pageDashboard .dashboard-earn-heading h2{font-size:14px;padding-left:11px}
+  #pageDashboard .dashboard-earn-heading h2:before{width:4px;height:24px}
+  #pageDashboard .dashboard-earn-heading .dashboard-view-link{font-size:11px}
+  #pageDashboard .dashboard-earn-heading .dashboard-view-link span{font-size:21px}
+  #pageDashboard .dashboard-earn-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:2px 0 0}
+  #pageDashboard .dashboard-earn-item{min-height:91px;gap:5px;padding:8px 5px}
+  #pageDashboard .dashboard-earn-item:nth-child(3){border-left:0;border-top:1px solid var(--line)}
+  #pageDashboard .dashboard-earn-item:nth-child(4){border-top:1px solid var(--line)}
+  #pageDashboard .dashboard-earn-item:nth-child(2){border-left:1px solid var(--line)}
+  #pageDashboard .dashboard-earn-icon{width:29px;height:29px;flex-basis:29px}
+  #pageDashboard .dashboard-earn-item strong{font-size:clamp(12px,3.6vw,15px)}
+  #pageDashboard .dashboard-earn-item>span{font-size:10px}
+}
+@media(max-width:350px){
+  #pageDashboard .dashboard-earn-heading h2{font-size:13px}
+  #pageDashboard .dashboard-earn-heading .dashboard-view-link{font-size:10px}
+  #pageDashboard .dashboard-earn-item strong{font-size:11px}
+  #pageDashboard .dashboard-earn-item>span{font-size:9px}
+}
