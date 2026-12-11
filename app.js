@@ -937,7 +937,11 @@ function getReferralLink() {
       "earnActivePositions",
       "earnAccruedRewards",
       "earnNextClaim",
-      "earnReferralBalance"
+      "earnReferralBalance",
+      "dashboardStakedAmount",
+      "dashboardPendingRewards",
+      "dashboardActivePositions",
+      "dashboardReferralBalance"
     ].forEach(id => setText(id, "—"));
 
     setText("earnWalletBalance", "—");
@@ -1221,6 +1225,10 @@ pausedState = isPaused === true;
         referralAmount === null
           ? "Read error"
           : formatAmount(referralAmount) + " NAVAA"
+      );
+      setText(
+        "dashboardReferralBalance",
+        referralAmount === null ? "Read error" : formatAmount(referralAmount) + " NAVAA"
       );
 
       const input = $("earnStakeAmount");
@@ -1509,6 +1517,9 @@ if (referralInput) {
     rewardsBox.replaceChildren();
 
     if (count === 0n) {
+      setText("dashboardStakedAmount", "0");
+      setText("dashboardPendingRewards", "0");
+      setText("dashboardActivePositions", "0");
       positionsBox.appendChild(
         emptyState(
           "No staking positions yet",
@@ -1528,6 +1539,8 @@ if (referralInput) {
     }
 
      let totalPreview = 0n;
+    let totalPrincipalActive = 0n;
+    let activePositionCount = 0;
     const now = currentTime();
     const canClaim = nextClaim <= now;
 
@@ -1556,6 +1569,11 @@ if (referralInput) {
       const principal = position.principal ?? position[0];
       const started = position.started ?? position[2];
       const unlocksAt = position.unlocksAt ?? position[3];
+      const principalWithdrawn = position.principalWithdrawn ?? position[5];
+      if (!principalWithdrawn) {
+        totalPrincipalActive += principal;
+        activePositionCount++;
+      }
       totalPreview += reward;
 
       const unlocked = now >= unlocksAt;
@@ -1665,6 +1683,9 @@ if (referralInput) {
       "earnAccruedRewards",
       formatAmount(totalPreview) + " NAVAA"
     );
+    setText("dashboardStakedAmount", formatAmount(totalPrincipalActive));
+    setText("dashboardPendingRewards", formatAmount(totalPreview));
+    setText("dashboardActivePositions", String(activePositionCount));
   }
 
   /* =========================================
