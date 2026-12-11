@@ -4892,3 +4892,100 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons {
     border-radius: 15px;
   }
 }
+
+
+/* NAVAA pull-to-refresh — Binance-inspired pull indicator and motion */
+main {
+  position: relative;
+}
+.navaa-pull-indicator {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 142px;
+  height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgba(24,214,197,.16);
+  border-radius: 24px;
+  background: rgba(16,26,50,.94);
+  color: #DCE7F4;
+  box-shadow: 0 7px 24px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -115%);
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2,.8,.2,1);
+  will-change: transform, opacity;
+}
+.navaa-pull-indicator.is-visible {
+  opacity: 1;
+  transform: translate(-50%, calc(var(--pull-distance, 0px) - 50%));
+}
+.navaa-pull-spinner {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  color: #18D6C5;
+  transform: rotate(var(--spinner-turn, 0deg));
+}
+.navaa-pull-spinner svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.navaa-pull-label {
+  font: 500 12px/1 'BinancePlex', sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.navaa-pull-indicator.is-ready {
+  border-color: rgba(24,214,197,.42);
+  color: #FFFFFF;
+  box-shadow: 0 8px 26px rgba(24,214,197,.12), 0 7px 24px rgba(0,0,0,.18);
+}
+.navaa-pull-indicator.is-ready .navaa-pull-spinner {
+  color: #18D6C5;
+}
+main.navaa-pulling > .navaa-pull-indicator {
+  transition: opacity .12s ease, transform .08s linear;
+}
+main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-spinner {
+  animation: navaaPullSpin .72s linear infinite;
+}
+main.navaa-refreshing > .navaa-pull-indicator {
+  opacity: 1;
+  transform: translate(-50%, 14px);
+}
+main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
+  color: #FFFFFF;
+}
+@keyframes navaaPullSpin {
+  to { transform: rotate(360deg); }
+}
+[data-theme="light"] .navaa-pull-indicator {
+  background: rgba(255,255,255,.97);
+  color: #26364D;
+  border-color: rgba(24,160,150,.18);
+  box-shadow: 0 7px 24px rgba(20,33,58,.12), inset 0 1px 0 rgba(255,255,255,.9);
+}
+[data-theme="light"] .navaa-pull-indicator.is-ready,
+[data-theme="light"] main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
+  color: #10243A;
+}
+@media (prefers-reduced-motion: reduce) {
+  .navaa-pull-indicator,
+  .navaa-pull-spinner {
+    transition: none;
+    animation: none !important;
+  }
+}
