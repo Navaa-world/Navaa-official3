@@ -5496,3 +5496,16 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pageDashboard .dashboard-metric-label{font-size:9px}
  #pageDashboard .dashboard-metric-card>strong{font-size:clamp(10px,2.7vw,14px)}
 }
+
+
+/* My Staking Overview — borderless, tighter spacing and responsive metrics. */
+#pageDashboard .dashboard-staking-section{border:0;padding:10px 15px 12px}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading{min-height:27px;margin-bottom:8px}
+#pageDashboard .dashboard-metric-card{min-height:116px;padding:10px 8px 9px}
+#pageDashboard .dashboard-metric-icon{margin-bottom:7px}
+@media(max-width:560px){
+ #pageDashboard .dashboard-staking-section{padding:9px 10px 10px}
+ #pageDashboard .dashboard-staking-section .dashboard-section-heading{min-height:25px;margin-bottom:7px}
+ #pageDashboard .dashboard-metric-card{min-height:108px;padding:9px 5px 8px}
+ #pageDashboard .dashboard-metric-icon{margin-bottom:6px}
+}
