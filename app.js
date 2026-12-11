@@ -424,6 +424,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
         const refreshRestorePage = sessionStorage.getItem('navaa-refresh-page');
         if (refreshRestorePage) {
           sessionStorage.removeItem('navaa-refresh-page');
+          history.replaceState({ navaaPage: refreshRestorePage }, '', location.href);
           showPage(refreshRestorePage, true);
         }
 
