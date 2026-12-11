@@ -543,8 +543,13 @@
       <!-- NAVAA ACCOUNT: ALL STAKING POSITIONS -->
       <section class="app-page" id="pagePositions">
         <div class="account-page positions-page">
-          <header class="account-page-header"><span class="account-eyebrow">NAVAA EARN</span><h1>All Positions</h1><p>Track every NAVAA stake, lock period and reward in one place.</p></header>
-          <div class="positions-summary"><div><span>Total positions</span><strong id="allPositionsCount">—</strong></div><div><span>Total principal</span><strong id="allPositionsPrincipal">— NAVAA</strong></div><div><span>Pending rewards</span><strong id="allPositionsPending">— NAVAA</strong></div></div>
+          <div class="all-positions-heading">
+            <button class="positions-back-btn" type="button" data-page-target="dashboard" aria-label="Back to Dashboard" title="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h1>All Positions</h1>
+            <div class="positions-active-count"><strong id="allPositionsCount">—</strong><span>Active</span></div>
+          </div>
           <div class="all-positions-list" id="allPositionsList"><div class="account-empty-state"><strong>Connect wallet to view positions</strong><p>Your individual staking positions will appear here.</p></div></div>
           <p class="account-data-note" id="allPositionsNote">Position values are read directly from the Polygon staking contract.</p>
         </div>
