@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" href="./styles.css?v=27">
   </head>
   <body>
     <main>
@@ -550,6 +550,35 @@
             <h1>All Positions</h1>
             <div class="positions-active-count"><strong id="allPositionsCount">—</strong><span>Active</span></div>
           </div>
+
+          <!-- All Positions: total staked balance -->
+          <section class="positions-balance-card" aria-label="Total staked NAVAA balance">
+            <div class="positions-balance-info">
+              <div class="positions-balance-heading">
+                <span class="positions-balance-label">Est. Total Staked Value</span>
+                <button class="positions-balance-toggle" id="positionsBalanceVisibilityBtn" type="button" aria-label="Hide total staked balance" title="Hide balance">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="positions-balance-value"><span id="allPositionsTotalStaked">—</span><small>NAVAA</small></div>
+            </div>
+          </section>
+
+          <section class="positions-quick-actions" aria-label="Position actions">
+            <button class="positions-quick-action positions-action-earn" type="button" data-dashboard-page="earn" aria-label="Open Earn">
+              <span class="positions-quick-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M20 11.5c-.8-1-2-1.5-4-1.5-2.3 0-3.8 1.1-3.8 2.8s1.5 2.7 3.8 2.7 3.8 1 3.8 2.8-1.5 2.7-3.8 2.7c-1.8 0-3.2-.5-4-1.5M16 8v16"/></svg></span>
+              <span>Earn</span>
+            </button>
+            <button class="positions-quick-action positions-action-redeem" id="positionsRedeemBtn" type="button" aria-label="Go to your staking positions">
+              <span class="positions-quick-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 10h16l-4-4M24 10l-4 4M24 22H8l4 4M8 22l4-4"/></svg></span>
+              <span>Redeem</span>
+            </button>
+            <button class="positions-quick-action positions-action-borrow" id="positionsBorrowBtn" type="button" aria-label="Borrow, coming soon">
+              <span class="positions-quick-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 13 16 5l11 8v13H5z"/><path d="M12 26v-8h8v8M10 13h12M16 10v6M13 13h6"/></svg></span>
+              <span>Borrow</span>
+            </button>
+          </section>
+
           <div class="all-positions-list" id="allPositionsList"><div class="account-empty-state"><strong>Connect wallet to view positions</strong><p>Your individual staking positions will appear here.</p></div></div>
           <p class="account-data-note" id="allPositionsNote">Position values are read directly from the Polygon staking contract.</p>
         </div>
@@ -593,7 +622,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script src="exchange.js?v=3"></script>
 </body>
 </html>
