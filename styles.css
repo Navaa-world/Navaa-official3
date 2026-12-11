@@ -5708,3 +5708,60 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   #pageDashboard .dashboard-earn-item strong{font-size:11px}
   #pageDashboard .dashboard-earn-item>span{font-size:9px}
 }
+
+
+/* Dashboard final refinement — borderless staking/earn cards and single-row Earn metrics. */
+/* Remove the colored top edge from the Staking card and use the same vertical title accent as Earn. */
+#pageDashboard .dashboard-staking-section{border:0;box-shadow:none}
+#pageDashboard .dashboard-staking-section::before{display:none}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading h2{
+  position:relative;
+  padding-left:13px;
+}
+#pageDashboard .dashboard-staking-section .dashboard-section-heading h2::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:5px;
+  height:24px;
+  border-radius:5px;
+  background:var(--accent);
+  box-shadow:0 0 10px rgba(24,214,197,.38);
+  transform:translateY(-50%);
+}
+/* Keep the Earn card surface and radius, without a colored outline or tinted border treatment. */
+#pageDashboard .dashboard-earn-section{
+  border:0;
+  background:var(--surface);
+  box-shadow:none;
+}
+/* Four metrics stay in one horizontal row at every viewport width. */
+#pageDashboard .dashboard-earn-reference-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  width:100%;
+  min-width:0;
+}
+@media(max-width:560px){
+  #pageDashboard .dashboard-earn-reference-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pageDashboard .dashboard-earn-item{
+    min-height:82px;
+    gap:5px;
+    padding:5px 2px;
+  }
+  #pageDashboard .dashboard-earn-item+.dashboard-earn-item{border-left:1px solid var(--line)}
+  #pageDashboard .dashboard-earn-item:nth-child(3),
+  #pageDashboard .dashboard-earn-item:nth-child(4){border-top:0}
+  #pageDashboard .dashboard-earn-icon{width:25px;height:25px;flex-basis:25px}
+  #pageDashboard .dashboard-earn-item strong{font-size:clamp(9px,2.7vw,12px);line-height:1.15;overflow-wrap:normal}
+  #pageDashboard .dashboard-earn-item>span{font-size:clamp(8px,2.2vw,10px);line-height:1.15}
+  #pageDashboard .dashboard-staking-section .dashboard-section-heading h2{padding-left:12px}
+  #pageDashboard .dashboard-staking-section .dashboard-section-heading h2::before{width:4px;height:21px}
+}
+@media(max-width:370px){
+  #pageDashboard .dashboard-earn-section{padding-left:7px;padding-right:7px}
+  #pageDashboard .dashboard-earn-item{padding-left:1px;padding-right:1px;gap:4px}
+  #pageDashboard .dashboard-earn-icon{width:22px;height:22px;flex-basis:22px}
+  #pageDashboard .dashboard-earn-item strong{font-size:8.5px}
+  #pageDashboard .dashboard-earn-item>span{font-size:7.5px}
+}
