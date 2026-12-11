@@ -5046,3 +5046,36 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 .bottom-nav-item.active::after { left:30%; width:40%; height:2px; }
 @media(max-width:600px){.account-page{padding:18px 13px calc(100px + env(safe-area-inset-bottom));}.account-page-header{margin-bottom:17px}.positions-summary{gap:7px}.positions-summary>div{padding:12px 9px;border-radius:12px}.positions-summary span{font-size:9px}.positions-summary strong{font-size:12px}.account-position-card{padding:15px;border-radius:15px}.account-position-metrics{gap:13px 12px}.account-position-metric strong{font-size:11px}.account-history-panel{padding:14px}.bottom-nav{min-height:70px;padding:5px 5px max(7px,env(safe-area-inset-bottom))}.bottom-nav-item{gap:4px;font-size:9px}.bottom-nav-item svg{width:22px;height:22px}}
 @media(max-width:360px){.bottom-nav-item{font-size:8px}.bottom-nav-item svg{width:20px;height:20px}.positions-summary{gap:5px}.positions-summary>div{padding:10px 7px}}
+
+/* NAVAA bottom navigation — premium translucent glass dock. */
+.bottom-nav {
+  isolation: isolate; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; gap:5px;
+  min-height:82px; padding:9px max(12px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  border-top:1px solid rgba(55,224,210,.25);
+  background:linear-gradient(180deg,rgba(13,25,43,.78),rgba(7,13,27,.91));
+  box-shadow:0 -10px 38px rgba(0,0,0,.24),0 -1px 20px rgba(24,214,197,.08),inset 0 1px 0 rgba(255,255,255,.055);
+  -webkit-backdrop-filter:blur(26px) saturate(175%); backdrop-filter:blur(26px) saturate(175%);
+}
+.bottom-nav::before { content:""; position:absolute; top:-1px; left:12%; width:76%; height:1px; pointer-events:none; background:linear-gradient(90deg,transparent,rgba(24,214,197,.62),rgba(112,139,255,.38),transparent); }
+.bottom-nav-item {
+  position:relative; display:flex; min-width:0; min-height:62px; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  padding:7px 2px 6px; border:1px solid transparent; border-radius:15px; background:transparent;
+  color:rgba(190,205,222,.78); font:600 10px/1.15 'BinancePlex',sans-serif; letter-spacing:.08px; white-space:nowrap;
+  transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease,filter .22s ease;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.bottom-nav-item svg { display:block; width:25px; height:25px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; transition:filter .22s ease,transform .22s ease; }
+.bottom-nav-item.active {
+  border-color:rgba(24,214,197,.19); background:linear-gradient(155deg,rgba(24,214,197,.17),rgba(24,214,197,.055) 70%,rgba(112,139,255,.055));
+  color:#62F2E1; box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 17px rgba(24,214,197,.09);
+}
+.bottom-nav-item.active svg { filter:drop-shadow(0 0 5px rgba(24,214,197,.45)); transform:translateY(-1px); }
+.bottom-nav-item.active::after { content:""; position:absolute; left:35%; right:35%; bottom:2px; width:auto; height:2px; border-radius:3px; background:linear-gradient(90deg,#18BDAF,#72F8E5); box-shadow:0 0 9px rgba(24,214,197,.8); }
+.bottom-nav-item:active { transform:scale(.96); }
+.bottom-nav-item:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+[data-theme="light"] .bottom-nav { border-top-color:rgba(24,160,150,.22); background:linear-gradient(180deg,rgba(250,253,255,.78),rgba(238,246,251,.91)); box-shadow:0 -9px 30px rgba(22,45,68,.10),0 -1px 16px rgba(24,160,150,.07),inset 0 1px 0 rgba(255,255,255,.9); }
+[data-theme="light"] .bottom-nav-item { color:#637487; }
+[data-theme="light"] .bottom-nav-item.active { color:#078F86; border-color:rgba(8,164,151,.18); background:linear-gradient(155deg,rgba(24,214,197,.17),rgba(24,214,197,.055) 70%,rgba(112,139,255,.045)); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 15px rgba(8,164,151,.09); }
+@media(max-width:600px) { .bottom-nav { min-height:76px; gap:3px; padding:6px 7px max(7px,env(safe-area-inset-bottom)); } .bottom-nav-item { min-height:59px; gap:5px; border-radius:13px; font-size:9px; } .bottom-nav-item svg { width:24px; height:24px; } }
+@media(max-width:380px) { .bottom-nav { gap:1px; padding-inline:4px; } .bottom-nav-item { gap:4px; font-size:8px; letter-spacing:-.12px; } .bottom-nav-item svg { width:22px; height:22px; } }
+@media(prefers-reduced-motion:reduce) { .bottom-nav-item,.bottom-nav-item svg { transition:none; } }
