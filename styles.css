@@ -5584,3 +5584,13 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pageDashboard .dashboard-network-strip{padding:13px 9px}
  #pageDashboard .dashboard-wallet-address-row{font-size:9px}
 }
+
+
+/* Keep the original Refer & Earn icon beside its heading. */
+#pageDashboard .dashboard-referral-title-group{display:flex;align-items:center;gap:9px;min-width:0}
+#pageDashboard .dashboard-referral-title-group .dashboard-referral-icon{flex:0 0 34px;width:34px;height:34px;padding:0;border:0;cursor:pointer}
+#pageDashboard .dashboard-referral-title-group h2{margin:0}
+@media(max-width:560px){
+ #pageDashboard .dashboard-referral-title-group{gap:7px}
+ #pageDashboard .dashboard-referral-title-group .dashboard-referral-icon{flex-basis:30px;width:30px;height:30px}
+}
