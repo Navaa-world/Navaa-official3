@@ -428,20 +428,48 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
           showPage(refreshRestorePage, true);
         }
 
-        // App-shell pull-to-refresh: reload fresh wallet/contract data without leaving the page.
+        // Binance-inspired pull-to-refresh interaction for the app scroll area.
         const appScroller = document.querySelector('main');
         if (appScroller) {
+          const pullIndicator = document.createElement('div');
+          pullIndicator.className = 'navaa-pull-indicator';
+          pullIndicator.setAttribute('role', 'status');
+          pullIndicator.setAttribute('aria-live', 'polite');
+          pullIndicator.innerHTML = `
+            <span class="navaa-pull-spinner" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6.5L20 12M4 17v-5h5m6.2 3A7.5 7.5 0 0 1 6 17.5L4 12"/></svg>
+            </span>
+            <span class="navaa-pull-label">Pull to refresh</span>
+          `;
+          appScroller.prepend(pullIndicator);
+
+          const pullLabel = pullIndicator.querySelector('.navaa-pull-label');
+          const pullSpinner = pullIndicator.querySelector('.navaa-pull-spinner');
+          const pullThreshold = 88;
+          const maxPull = 116;
           let pullStartY = 0;
+          let pullDistance = 0;
           let pullTracking = false;
           let pullRefreshing = false;
 
+          const resetPull = () => {
+            pullTracking = false;
+            pullDistance = 0;
+            appScroller.classList.remove('navaa-pulling', 'navaa-refreshing');
+            pullIndicator.style.setProperty('--pull-progress', '0');
+            pullIndicator.style.setProperty('--pull-distance', '0px');
+            pullIndicator.classList.remove('is-visible', 'is-ready');
+          };
+
           appScroller.addEventListener('touchstart', event => {
+            if (pullRefreshing) return;
             if (
               appScroller.scrollTop <= 0 &&
               !document.querySelector('.fund-sheet.show') &&
               !event.target.closest('input, textarea, select, button, a, [contenteditable="true"]')
             ) {
               pullStartY = event.touches[0].clientY;
+              pullDistance = 0;
               pullTracking = true;
             } else {
               pullTracking = false;
@@ -451,24 +479,49 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
           appScroller.addEventListener('touchmove', event => {
             if (!pullTracking || pullRefreshing) return;
 
-            const pullDistance = event.touches[0].clientY - pullStartY;
-            if (pullDistance > 12) event.preventDefault();
+            const rawDistance = event.touches[0].clientY - pullStartY;
+            if (rawDistance <= 0) {
+              resetPull();
+              return;
+            }
 
-            if (pullDistance >= 90) {
+            event.preventDefault();
+            pullDistance = Math.min(maxPull, rawDistance * 0.58);
+            const progress = Math.min(1, pullDistance / pullThreshold);
+            appScroller.classList.add('navaa-pulling');
+            pullIndicator.classList.add('is-visible');
+            pullIndicator.style.setProperty('--pull-progress', String(progress));
+            pullIndicator.style.setProperty('--pull-distance', `${pullDistance}px`);
+            pullIndicator.classList.toggle('is-ready', pullDistance >= pullThreshold);
+
+            pullLabel.textContent = pullDistance >= pullThreshold
+              ? 'Release to refresh'
+              : 'Pull to refresh';
+            pullSpinner.style.setProperty('--spinner-turn', `${progress * 270}deg`);
+          }, { passive: false });
+
+          const finishPull = () => {
+            if (!pullTracking) return;
+            pullTracking = false;
+
+            if (pullDistance >= pullThreshold && !pullRefreshing) {
               pullRefreshing = true;
               const activePage = document.querySelector('.app-page.active')?.id
                 ?.replace('page', '').toLowerCase() || 'dashboard';
               sessionStorage.setItem('navaa-refresh-page', activePage);
-              location.reload();
+              appScroller.classList.remove('navaa-pulling');
+              appScroller.classList.add('navaa-refreshing');
+              pullIndicator.classList.add('is-visible', 'is-ready');
+              pullLabel.textContent = 'Refreshing';
+              pullSpinner.style.setProperty('--spinner-turn', '0deg');
+              window.setTimeout(() => location.reload(), 650);
+            } else {
+              resetPull();
             }
-          }, { passive: false });
-
-          const stopPullTracking = () => {
-            pullTracking = false;
-            pullStartY = 0;
           };
-          appScroller.addEventListener('touchend', stopPullTracking, { passive: true });
-          appScroller.addEventListener('touchcancel', stopPullTracking, { passive: true });
+
+          appScroller.addEventListener('touchend', finishPull, { passive: true });
+          appScroller.addEventListener('touchcancel', resetPull, { passive: true });
         }
 
         // Referral visitors land directly on the Earn staking page.
