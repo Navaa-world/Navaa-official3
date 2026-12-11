@@ -5747,3 +5747,27 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   #pageDashboard .dashboard-earn-item strong{font-size:8.5px}
   #pageDashboard .dashboard-earn-item>span{font-size:7.5px}
 }
+
+
+/* Bottom navigation — keep all four destinations fully visible in desktop layouts. */
+@media (min-width:700px) {
+  .bottom-nav {
+    left:50%;
+    right:auto;
+    bottom:max(0px,env(safe-area-inset-bottom));
+    width:min(620px,calc(100% - 24px));
+    box-sizing:border-box;
+    transform:translateX(-50%);
+  }
+}
+
+/* Touch zoom policy:
+   - Standard mobile layout: prevent accidental pinch zoom.
+   - Desktop layout on touch devices: keep pinch zoom available.
+   Desktop mouse/trackpad browser zoom remains native. */
+@media (hover:none) and (pointer:coarse) and (max-width:699px) {
+  html,body,main { touch-action:pan-y; }
+}
+@media (hover:none) and (pointer:coarse) and (min-width:700px) {
+  html,body,main { touch-action:pan-y pinch-zoom; }
+}
