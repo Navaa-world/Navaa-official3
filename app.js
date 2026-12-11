@@ -1436,6 +1436,7 @@ if (referralInput) {
           ["Stake date", formatDate(started)],
           ["Unlock date", formatDate(unlocksAt)],
           ["Time remaining", withdrawn ? "Principal withdrawn" : remaining === 0n ? "Lock completed" : daysLeft + " days " + hoursLeft + " hrs"],
+          ["Next claim", nextClaim && nextClaim > now ? ((nextClaim - now) / 86400n) + " days remaining" : "Available now"],
           ["Pending reward", formatAmount(reward) + " NAVAA"],
           ["Reward received", formatAmount(claimed) + " NAVAA"]
         ];
