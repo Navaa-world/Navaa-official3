@@ -1569,8 +1569,8 @@ if (referralInput) {
       const principal = position.principal ?? position[0];
       const started = position.started ?? position[2];
       const unlocksAt = position.unlocksAt ?? position[3];
-      const principalWithdrawn = position.principalWithdrawn ?? position[5];
-      if (!principalWithdrawn) {
+      const withdrawn = position.principalWithdrawn ?? position[5];
+      if (!withdrawn) {
         totalPrincipalActive += principal;
         activePositionCount++;
       }
