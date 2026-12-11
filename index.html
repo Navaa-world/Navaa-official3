@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=15">
   </head>
   <body>
     <main>
@@ -148,6 +148,26 @@
       
     
       
+        <!-- NAVAA DASHBOARD: ACCOUNT OVERVIEW -->
+      <section class="dashboard-overview" aria-label="Your NAVAA overview">
+        <div class="dashboard-section-heading"><div><span class="dashboard-section-eyebrow">YOUR ACCOUNT</span><h2>My Staking Overview</h2></div><button type="button" class="dashboard-view-link" data-dashboard-page="positions">View All <span aria-hidden="true">›</span></button></div>
+        <div class="dashboard-staking-grid">
+          <article class="dashboard-info-card"><span class="dashboard-info-icon staking-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3.8 7.5 12 12l8.2-4.5L12 3Z"/><path d="m3.8 12 8.2 4.5 8.2-4.5M3.8 16.5 12 21l8.2-4.5"/></svg></span><span class="dashboard-info-label">Total Staked</span><strong id="dashboardStakedAmount">—</strong><small>NAVAA</small></article>
+          <article class="dashboard-info-card"><span class="dashboard-info-icon reward-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c-.8-1-2.2-1.5-4.5-1.5-2.4 0-4 1.1-4 3s1.6 3 4 3 4 1.1 4 3-1.6 3-4 3c-2.1 0-3.7-.6-4.5-1.7"/></svg></span><span class="dashboard-info-label">Pending Rewards</span><strong id="dashboardPendingRewards">—</strong><small>NAVAA</small></article>
+          <article class="dashboard-info-card"><span class="dashboard-info-icon positions-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span class="dashboard-info-label">Active Positions</span><strong id="dashboardActivePositions">—</strong><small>Positions</small></article>
+        </div>
+        <div class="dashboard-section-heading dashboard-plan-heading"><div><span class="dashboard-section-eyebrow">NAVAA STAKING</span><h2>Earn Overview</h2></div><button type="button" class="dashboard-view-link" data-dashboard-page="earn">View Earn <span aria-hidden="true">›</span></button></div>
+        <section class="dashboard-earn-card" aria-label="NAVAA staking plan">
+          <div class="dashboard-earn-main"><span class="dashboard-earn-mark" aria-hidden="true">N</span><div><span>Staking Plan</span><strong>25.55% <small>APY</small></strong></div></div>
+          <div class="dashboard-earn-facts"><div><span>Lock Period</span><strong>1,825 Days</strong></div><div><span>Daily Reward</span><strong>0.07%</strong></div><div><span>Minimum Stake</span><strong>1,000 NAVAA</strong></div><div><span>Reward Claim</span><strong>Every 30 Days</strong></div></div>
+        </section>
+        <div class="dashboard-section-heading dashboard-plan-heading"><div><span class="dashboard-section-eyebrow">YOUR REFERRALS</span><h2>Referral Summary</h2></div><button type="button" class="dashboard-view-link" data-dashboard-page="refer">Open Refer <span aria-hidden="true">›</span></button></div>
+        <section class="dashboard-referral-card"><span class="dashboard-info-icon referral-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 8a3 3 0 0 1 0 6M18 16a4 4 0 0 1 3 4"/></svg></span><div><span>Available Referral Rewards</span><strong id="dashboardReferralBalance">— NAVAA</strong><small>On-chain balance • Polygon Mainnet</small></div><button type="button" class="dashboard-referral-arrow" data-dashboard-page="refer" aria-label="Open referral dashboard">›</button></section>
+        <div class="dashboard-section-heading dashboard-plan-heading"><div><span class="dashboard-section-eyebrow">ON-CHAIN RECORDS</span><h2>Recent Activity</h2></div><button type="button" class="dashboard-view-link" data-dashboard-page="history">View History <span aria-hidden="true">›</span></button></div>
+        <section class="dashboard-recent-card"><span class="dashboard-recent-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg></span><div><strong>Transaction History</strong><p>Your confirmed staking, reward and withdrawal activity is available in History.</p></div><button type="button" class="dashboard-referral-arrow" data-dashboard-page="history" aria-label="View transaction history">›</button></section>
+      </section>
+      <!-- END NAVAA DASHBOARD ACCOUNT OVERVIEW -->
+
         <!--*******************************
                ADD FUNDS : POP UP
         ********************************-->
@@ -551,7 +571,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
   <script src="exchange.js?v=2"></script>
 </body>
 </html>
