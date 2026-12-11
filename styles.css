@@ -5114,3 +5114,41 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   stroke:#A96F12;
   filter:drop-shadow(0 0 5px rgba(185,129,32,.38));
 }
+
+
+/* NAVAA dock refinement — floating, compact glass navigation. */
+.bottom-nav {
+  left:10px;
+  right:10px;
+  bottom:max(10px,env(safe-area-inset-bottom));
+  width:auto;
+  min-height:74px;
+  padding:7px;
+  border:1px solid rgba(83,220,211,.22);
+  border-radius:21px;
+  background:linear-gradient(145deg,rgba(17,31,52,.84),rgba(7,14,29,.94));
+  box-shadow:0 12px 38px rgba(0,0,0,.30),0 0 22px rgba(24,214,197,.075),inset 0 1px 0 rgba(255,255,255,.09);
+  overflow:hidden;
+}
+.bottom-nav::before {
+  top:0;
+  left:9%;
+  width:82%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(89,244,228,.72),rgba(125,151,255,.42),transparent);
+}
+.bottom-nav-item { min-height:58px; border-radius:15px; }
+[data-theme="light"] .bottom-nav {
+  border-color:rgba(24,160,150,.22);
+  background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(239,247,251,.94));
+  box-shadow:0 12px 34px rgba(20,42,65,.14),0 0 18px rgba(24,160,150,.06),inset 0 1px 0 rgba(255,255,255,.95);
+}
+@media(min-width:700px) {
+  .bottom-nav { left:50%; right:auto; width:min(620px,calc(100% - 32px)); transform:translateX(-50%); }
+}
+@media(max-width:600px) {
+  .bottom-nav { left:8px; right:8px; bottom:max(8px,env(safe-area-inset-bottom)); min-height:70px; padding:5px; border-radius:19px; }
+}
+@media(max-width:380px) {
+  .bottom-nav { left:5px; right:5px; padding:4px; border-radius:17px; }
+}
