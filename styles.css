@@ -5771,3 +5771,58 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media (hover:none) and (pointer:coarse) and (min-width:700px) {
   html,body,main { touch-action:pan-y pinch-zoom; }
 }
+
+
+/* 2026-12-11: NAVAA All Positions card redesign only */
+.all-positions-heading{display:flex;align-items:center;gap:12px;margin:0 0 20px;min-height:48px}
+.all-positions-heading h1{margin:0;flex:1;color:var(--text);font-size:clamp(22px,3.8vw,29px);font-weight:750;letter-spacing:-.55px}
+.positions-back-btn{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);cursor:pointer}
+.positions-back-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.positions-active-count{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid rgba(24,214,197,.24);border-radius:999px;background:rgba(24,214,197,.09);color:var(--accent);white-space:nowrap}
+.positions-active-count strong{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.positions-active-count span{font-size:11px;font-weight:700}
+.navaa-position-card{position:relative;overflow:hidden;padding:18px 19px;border:1px solid rgba(24,214,197,.22);border-radius:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--surface) 92%,#0b7f91 8%),var(--surface));box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.navaa-position-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#18d6c5,#168bff);opacity:.9}
+.navaa-position-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:0 0 16px}
+.navaa-position-identity{display:flex;align-items:center;gap:8px;min-width:0}
+.position-number-badge{display:grid;place-items:center;min-width:29px;height:24px;padding:0 6px;border-radius:7px;background:linear-gradient(135deg,#18d6c5,#168bff);color:#061522;font-size:11px;font-weight:900}
+.position-token-logo{width:52px;height:52px;object-fit:contain;border:1px solid rgba(24,214,197,.32);border-radius:50%;background:#071326;padding:5px}
+.position-principal-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.position-principal-value{color:var(--text);font-size:clamp(17px,2.4vw,22px);font-weight:800;overflow-wrap:anywhere}
+.position-date-lines{display:grid;gap:4px;margin-top:5px;color:var(--muted);font-size:11px}
+.navaa-position-card .account-position-status{align-self:start}
+.position-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.position-time-block{display:flex;flex-direction:column;justify-content:center;gap:8px}
+.position-detail-label{color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.45px}
+.position-time-value{color:var(--text);font-size:clamp(19px,3vw,25px);font-weight:800;font-variant-numeric:tabular-nums}
+.position-time-sub{color:var(--muted);font-size:10px}
+.position-reward-block{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.position-reward-item{display:flex;flex-direction:column;gap:4px;min-width:0}
+.position-reward-item strong{color:var(--text);font-size:clamp(15px,2.2vw,19px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.position-reward-item small{color:var(--accent);font-size:10px;font-weight:700}
+.position-claimed-item strong{font-size:15px}
+.position-progress{margin:14px 0 0}
+.position-progress .account-lock-track{height:7px}
+.position-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.position-action-btn{min-height:42px;border:1px solid transparent;border-radius:11px;font:700 12px/1 inherit;letter-spacing:.1px;opacity:1}
+.position-action-btn:disabled{cursor:default}
+.position-withdraw-btn{border-color:rgba(24,214,197,.4);background:rgba(24,214,197,.12);color:var(--accent)}
+.position-claim-btn{background:linear-gradient(100deg,#18d6c5,#16a8dc);color:#041521}
+@media(max-width:560px){
+ .all-positions-heading{gap:9px;margin-bottom:15px}
+ .positions-back-btn{width:38px;height:38px;flex-basis:38px}
+ .all-positions-heading h1{font-size:21px}
+ .positions-active-count{gap:4px;padding:7px 9px}
+ .positions-active-count strong{font-size:13px}
+ .positions-active-count span{font-size:10px}
+ .navaa-position-card{padding:15px 13px}
+ .navaa-position-top{grid-template-columns:auto minmax(0,1fr);gap:10px}
+ .navaa-position-top>.account-position-status{grid-column:2;justify-self:start;margin-top:-3px}
+ .position-token-logo{width:43px;height:43px}
+ .position-detail-grid{grid-template-columns:1fr;gap:13px}
+ .position-time-block{padding-bottom:12px;border-bottom:1px solid var(--line)}
+ .position-reward-block{gap:8px}
+ .position-detail-label{font-size:9px}
+ .position-card-actions{gap:8px}
+ .position-action-btn{min-height:40px;font-size:11px}
+}
