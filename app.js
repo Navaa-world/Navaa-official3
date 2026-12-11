@@ -367,7 +367,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
              NAVAA PAGE NAVIGATION SYSTEM
         ==================================== */
 
-        function showPage(pageName) {
+        function showPage(pageName, fromHistory = false) {
           const validPages = [
             'dashboard',
             'earn',
@@ -376,10 +376,18 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
           ];
 
           if (!validPages.includes(pageName)) return;
-            appPages.forEach(page => {
+
+          const currentPage = document.querySelector('.app-page.active')?.id
+            ?.replace('page', '').toLowerCase();
+
+          if (!fromHistory && currentPage !== pageName) {
+            history.pushState({ navaaPage: pageName }, '', location.href);
+          }
+
+          appPages.forEach(page => {
             page.classList.remove('active');
           });
-          
+
           const targetPage = document.getElementById(
             'page' + pageName.charAt(0).toUpperCase() + pageName.slice(1)
           );
@@ -388,7 +396,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             targetPage.classList.add('active');
           }
 
-            bottomNavItems.forEach(button => {
+          bottomNavItems.forEach(button => {
             const isActive = button.dataset.pageTarget === pageName;
             button.classList.toggle('active', isActive);
 
@@ -403,6 +411,63 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             top: 0,
             behavior: 'smooth'
           });
+        }
+
+        // Keep mobile browser Back navigation in sync with the visible app page.
+        history.replaceState({ navaaPage: 'dashboard' }, '', location.href);
+        window.addEventListener('popstate', event => {
+          const pageName = event.state?.navaaPage || 'dashboard';
+          showPage(pageName, true);
+        });
+
+        // Restore the same section after a pull-to-refresh reload.
+        const refreshRestorePage = sessionStorage.getItem('navaa-refresh-page');
+        if (refreshRestorePage) {
+          sessionStorage.removeItem('navaa-refresh-page');
+          showPage(refreshRestorePage, true);
+        }
+
+        // App-shell pull-to-refresh: reload fresh wallet/contract data without leaving the page.
+        const appScroller = document.querySelector('main');
+        if (appScroller) {
+          let pullStartY = 0;
+          let pullTracking = false;
+          let pullRefreshing = false;
+
+          appScroller.addEventListener('touchstart', event => {
+            if (
+              appScroller.scrollTop <= 0 &&
+              !document.querySelector('.fund-sheet.show') &&
+              !event.target.closest('input, textarea, select, button, a, [contenteditable="true"]')
+            ) {
+              pullStartY = event.touches[0].clientY;
+              pullTracking = true;
+            } else {
+              pullTracking = false;
+            }
+          }, { passive: true });
+
+          appScroller.addEventListener('touchmove', event => {
+            if (!pullTracking || pullRefreshing) return;
+
+            const pullDistance = event.touches[0].clientY - pullStartY;
+            if (pullDistance > 12) event.preventDefault();
+
+            if (pullDistance >= 90) {
+              pullRefreshing = true;
+              const activePage = document.querySelector('.app-page.active')?.id
+                ?.replace('page', '').toLowerCase() || 'dashboard';
+              sessionStorage.setItem('navaa-refresh-page', activePage);
+              location.reload();
+            }
+          }, { passive: false });
+
+          const stopPullTracking = () => {
+            pullTracking = false;
+            pullStartY = 0;
+          };
+          appScroller.addEventListener('touchend', stopPullTracking, { passive: true });
+          appScroller.addEventListener('touchcancel', stopPullTracking, { passive: true });
         }
 
         // Referral visitors land directly on the Earn staking page.
