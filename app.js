@@ -1407,7 +1407,6 @@ if (referralInput) {
     if (!account || !staking || !provider) {
       box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
       setText("allPositionsCount", "—");
-      const totalValue = $("allPositionsTotalStaked");
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "—";
       updatePositionsTotal("—");
       return;
