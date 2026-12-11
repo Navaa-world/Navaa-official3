@@ -5955,3 +5955,143 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   .navaa-position-card .position-reward-block{gap:5px}
   .navaa-position-card .position-detail-label{font-size:7px}
 }
+
+
+/* All Positions — reference-inspired three-column NAVAA staking card */
+.navaa-position-card{
+  padding:15px 16px 13px;
+  border:1px solid rgba(24,214,197,.34);
+  border-radius:17px;
+  background:linear-gradient(112deg,#07172c 0%,#0a1830 52%,#071326 100%);
+  box-shadow:0 0 0 1px rgba(24,214,197,.05),0 8px 26px rgba(0,0,0,.24),inset 0 0 22px rgba(24,214,197,.035);
+}
+.navaa-position-card:before{width:2px;opacity:.65}
+.navaa-position-main{
+  display:grid;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr) minmax(0,.86fr);
+  align-items:stretch;
+  gap:14px;
+}
+.navaa-position-left{
+  display:grid;
+  grid-template-columns:58px minmax(0,1fr);
+  align-content:center;
+  align-items:center;
+  column-gap:11px;
+  row-gap:6px;
+  min-width:0;
+}
+.navaa-position-left .navaa-position-identity{
+  grid-column:1;
+  grid-row:1 / span 2;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:8px;
+}
+.navaa-position-left .position-number-badge{
+  min-width:33px;height:22px;border-radius:6px;
+  background:linear-gradient(135deg,#18e2d0,#08b8d9);
+  box-shadow:0 0 12px rgba(24,214,197,.28);
+}
+.navaa-position-left .position-token-logo{
+  width:52px;height:52px;padding:3px;
+  border:1px solid rgba(24,214,197,.5);
+  border-radius:50%;background:#061326;
+  box-shadow:0 0 13px rgba(24,214,197,.14);
+}
+.navaa-position-left .position-principal-info{
+  grid-column:2;grid-row:1;
+  display:flex;flex-direction:column;gap:4px;min-width:0;
+}
+.navaa-position-left .account-position-kicker{
+  color:#d1dbea;font-size:11px;font-weight:650;letter-spacing:0;
+}
+.navaa-position-left .position-principal-value{
+  color:#f5f9ff;font-size:clamp(16px,2vw,20px);font-weight:800;line-height:1.2;
+}
+.navaa-position-left .position-date-lines{
+  grid-column:2;grid-row:2;
+  display:grid;gap:6px;margin:0;color:#c2cede;font-size:10px;
+}
+.navaa-position-left .account-position-status{
+  grid-column:2;grid-row:3;justify-self:start;margin-top:1px;
+}
+.navaa-position-main>.position-time-block{
+  min-width:0;justify-content:center;gap:8px;
+  padding:0 13px;border-left:1px solid rgba(145,169,199,.2);
+  border-right:1px solid rgba(145,169,199,.2);
+}
+.navaa-position-card .position-detail-label{
+  color:#c6d2e2;font-size:10px;font-weight:650;letter-spacing:0;
+}
+.navaa-position-card .position-time-value{
+  color:#f4f8ff;font-size:clamp(18px,2.3vw,23px);font-weight:800;
+}
+.navaa-position-card .position-time-sub{color:#b7c6d8;font-size:10px}
+.navaa-position-main>.position-reward-block{
+  display:grid;grid-template-columns:1fr;align-content:center;gap:13px;min-width:0;
+}
+.navaa-position-card .position-reward-item{gap:3px}
+.navaa-position-card .position-reward-item strong{
+  color:#f4f8ff;font-size:clamp(15px,2vw,19px);font-weight:800;
+}
+.navaa-position-card .position-reward-item small{color:#18d6c5;font-size:10px}
+.navaa-position-card .position-claimed-item strong{font-size:14px}
+.navaa-position-card .position-progress{margin-top:13px}
+.navaa-position-card .position-progress .account-lock-progress-meta{
+  color:#d5deeb;font-size:10px
+}
+.navaa-position-card .position-progress .account-lock-track{
+  height:7px;background:rgba(130,158,190,.22)
+}
+.navaa-position-card .position-progress .account-lock-track span{
+  background:linear-gradient(90deg,#18d6c5,#11b8d4);
+  box-shadow:0 0 10px rgba(24,214,197,.3)
+}
+.navaa-position-card .position-card-actions{margin-top:13px}
+.navaa-position-card .position-action-btn{min-height:39px;border-radius:9px}
+[data-theme="light"] .navaa-position-card{
+  background:linear-gradient(112deg,#f1f8fc,#eaf4f8 55%,#f7fbfd);
+  border-color:rgba(0,150,136,.34);
+  box-shadow:0 7px 22px rgba(20,33,58,.08);
+}
+[data-theme="light"] .navaa-position-left .account-position-kicker,
+[data-theme="light"] .navaa-position-card .position-detail-label,
+[data-theme="light"] .navaa-position-card .position-time-sub,
+[data-theme="light"] .navaa-position-card .position-progress .account-lock-progress-meta{color:#536579}
+[data-theme="light"] .navaa-position-left .position-principal-value,
+[data-theme="light"] .navaa-position-card .position-time-value,
+[data-theme="light"] .navaa-position-card .position-reward-item strong{color:#10243b}
+[data-theme="light"] .navaa-position-left .position-date-lines{color:#607286}
+[data-theme="light"] .navaa-position-main>.position-time-block{border-color:rgba(48,78,110,.18)}
+@media(max-width:560px){
+ .navaa-position-card{padding:13px 11px 11px}
+ .navaa-position-main{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:10px}
+ .navaa-position-left{grid-column:1;grid-row:1 / span 2;grid-template-columns:44px minmax(0,1fr);column-gap:8px}
+ .navaa-position-left .position-token-logo{width:40px;height:40px}
+ .navaa-position-left .position-number-badge{min-width:29px;height:20px;font-size:10px}
+ .navaa-position-left .position-principal-value{font-size:clamp(13px,3.7vw,17px)}
+ .navaa-position-left .account-position-kicker{font-size:9px}
+ .navaa-position-left .position-date-lines{font-size:9px;gap:5px}
+ .navaa-position-main>.position-time-block{
+   grid-column:2;grid-row:1;padding:0 0 10px 10px;
+   border-left:1px solid rgba(145,169,199,.2);border-right:0;
+   border-bottom:1px solid rgba(145,169,199,.2)
+ }
+ .navaa-position-main>.position-time-block .position-detail-label{font-size:8px}
+ .navaa-position-main>.position-time-block .position-time-value{font-size:clamp(14px,4vw,18px)}
+ .navaa-position-main>.position-reward-block{grid-column:2;grid-row:2;gap:9px;padding-left:10px}
+ .navaa-position-card .position-detail-label{font-size:8px}
+ .navaa-position-card .position-reward-item strong{font-size:clamp(12px,3.4vw,15px)}
+ .navaa-position-card .position-claimed-item strong{font-size:12px}
+ .navaa-position-card .position-card-actions{gap:8px}
+ .navaa-position-card .position-action-btn{min-height:38px;font-size:10px}
+}
+@media(max-width:360px){
+ .navaa-position-main{grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:7px}
+ .navaa-position-left{grid-template-columns:37px minmax(0,1fr);column-gap:6px}
+ .navaa-position-left .position-token-logo{width:35px;height:35px}
+ .navaa-position-left .position-date-lines{font-size:8px}
+}
