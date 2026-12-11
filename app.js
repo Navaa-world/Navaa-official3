@@ -940,6 +940,14 @@ function getReferralLink() {
       "earnReferralBalance"
     ].forEach(id => setText(id, "—"));
 
+    setText("dashboardTotalStaked", "—");
+    setText("dashboardPendingRewards", "—");
+    setText("dashboardActivePositions", "—");
+    setText("dashboardReferralRewards", "Connect wallet to view rewards");
+    setText("dashboardWalletStatus", "Wallet not connected");
+    const dashboardActivity = $("dashboardRecentActivity");
+    if (dashboardActivity) dashboardActivity.innerHTML = '<div class="dashboard-empty-state"><span class="dashboard-empty-icon">↗</span><div><strong>Connect wallet to view activity</strong><small>Your confirmed NAVAA transactions will appear here.</small></div></div>';
+    $("dashboardNetworkStatus")?.classList.remove("is-connected");
     setText("earnWalletBalance", "—");
     setAmountHint("");
     setText("earnPositionCount", "0");
@@ -1182,6 +1190,9 @@ function getReferralLink() {
       const rootReferrer = getValue(11);
 
       canGenerateReferralLink = alreadyStaked === true;
+      setText("dashboardWalletStatus", "Wallet connected · " + (account ? account.slice(0,6) + "…" + account.slice(-4) : ""));
+      $("dashboardNetworkStatus")?.classList.add("is-connected");
+      setText("dashboardReferralRewards", referralAmount === null ? "Reward balance unavailable" : formatAmount(referralAmount) + " NAVAA available");
 
 /* Sync live blockchain values */
 walletBalanceRaw = walletBalance ?? 0n;
@@ -1524,10 +1535,15 @@ if (referralInput) {
       );
 
        setText("earnAccruedRewards", "0 NAVAA");
+      setText("dashboardTotalStaked", "0");
+      setText("dashboardPendingRewards", "0");
+      setText("dashboardActivePositions", "0");
       return;
     }
 
      let totalPreview = 0n;
+    let totalPrincipal = 0n;
+    let activePositions = 0n;
     const now = currentTime();
     const canClaim = nextClaim <= now;
 
@@ -1556,6 +1572,8 @@ if (referralInput) {
       const principal = position.principal ?? position[0];
       const started = position.started ?? position[2];
       const unlocksAt = position.unlocksAt ?? position[3];
+      const withdrawn = position.principalWithdrawn ?? position[5] ?? false;
+      if (!withdrawn) { totalPrincipal += principal; activePositions++; }
       totalPreview += reward;
 
       const unlocked = now >= unlocksAt;
@@ -1665,6 +1683,9 @@ if (referralInput) {
       "earnAccruedRewards",
       formatAmount(totalPreview) + " NAVAA"
     );
+    setText("dashboardTotalStaked", formatAmount(totalPrincipal));
+    setText("dashboardPendingRewards", formatAmount(totalPreview));
+    setText("dashboardActivePositions", activePositions.toString());
   }
 
   /* =========================================
@@ -2029,6 +2050,7 @@ if (referralInput) {
 
   async function loadHistory() {
     const box = $("earnHistoryList");
+    const dashboardBox = $("dashboardRecentActivity");
 
     if (!box || !account || !staking || !provider) return;
 
@@ -2075,7 +2097,9 @@ if (referralInput) {
 
       box.replaceChildren();
 
+      if (dashboardBox) dashboardBox.replaceChildren();
       if (!events.length) {
+        if (dashboardBox) dashboardBox.innerHTML = '<div class="dashboard-empty-state"><span class="dashboard-empty-icon">↗</span><div><strong>No recent transactions</strong><small>Your confirmed NAVAA activity will appear here.</small></div></div>';
         box.appendChild(
           emptyState(
             "No recent transactions",
@@ -2126,6 +2150,18 @@ if (referralInput) {
           " · " + shorten(event.transactionHash);
 
         box.append(row, details);
+        if (dashboardBox && dashboardBox.children.length < 3) {
+          const preview = createElement("article", "dashboard-activity-item");
+          const icon = createElement("span", "dashboard-activity-type", name === "Staked" ? "↗" : name === "RewardClaimed" ? "✦" : "↓");
+          const copy = createElement("div", "dashboard-activity-copy");
+          copy.append(createElement("strong", "", label), createElement("small", "", "Block " + event.blockNumber + " · Confirmed"));
+          const value = createElement("div", "dashboard-activity-amount");
+          value.appendChild(createElement("strong", "", amount));
+          const link = createElement("a", "", "View");
+          link.href = "https://polygonscan.com/tx/" + event.transactionHash;
+          link.target = "_blank"; link.rel = "noopener noreferrer"; value.appendChild(link);
+          preview.append(icon, copy, value); dashboardBox.appendChild(preview);
+        }
       }
 
       const note = createElement(
@@ -2139,6 +2175,7 @@ if (referralInput) {
     } catch (error) {
       console.warn("NAVAA history unavailable:", error);
 
+      if (dashboardBox) dashboardBox.innerHTML = '<div class="dashboard-empty-state"><span class="dashboard-empty-icon">!</span><div><strong>Activity temporarily unavailable</strong><small>Polygon RPC could not load recent events. Try again later.</small></div></div>';
       box.replaceChildren(
         emptyState(
           "History temporarily unavailable",
