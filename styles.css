@@ -5826,3 +5826,18 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  .position-card-actions{gap:8px}
  .position-action-btn{min-height:40px;font-size:11px}
 }
+
+/* All Positions: Binance Earn-style minimal back control */
+.all-positions-heading{gap:12px}
+.positions-back-btn{
+  display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;
+  padding:0;border:0;border-radius:50%;background:transparent;color:var(--text);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:background .18s ease,transform .18s ease;
+}
+.positions-back-btn svg{
+  width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.15;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.positions-back-btn:active{background:rgba(127,140,160,.14);transform:scale(.92)}
+.positions-back-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
