@@ -1546,7 +1546,6 @@ if (referralInput) {
       }
       const now = currentTime();
       let principalTotal = 0n;
-      let pendingTotal = 0n;
       let activeTotal = 0n;
       const assetHoldings = [];
       box.replaceChildren();
@@ -1567,11 +1566,7 @@ if (referralInput) {
         const withdrawn = position.principalWithdrawn ?? position[5];
         const claimed = claimedByPosition.get(String(i)) || 0n;
         const remaining = unlocksAt > now ? unlocksAt - now : 0n;
-        const daysLeft = remaining / 86400n;
-        const hoursLeft = (remaining % 86400n) / 3600n;
-        const progress = Math.min(100, Math.max(0, Number(now - started) / Number(LOCK_SECONDS) * 100));
         if (!withdrawn) { principalTotal += principal; activeTotal++; }
-        pendingTotal += reward;
         assetHoldings.push({
           number: (i + 1n).toString(),
           principal: formatAmount(principal),
