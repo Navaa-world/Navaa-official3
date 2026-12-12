@@ -3813,7 +3813,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   bottom:0;
   z-index:2000;
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:stretch;
   gap:0;
   width:100%;
