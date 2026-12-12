@@ -1430,19 +1430,47 @@ if (referralInput) {
     });
   }
 
+  let selectedPositionHolding = null;
+
   function showPositionBalance(holding) {
     const overview = $("positionsOverviewContent");
     const balanceView = $("positionBalanceView");
     const balanceAmount = $("positionBalanceAmount");
+    const redeemButton = $("positionBalanceRedeemBtn");
+    const status = $("positionBalanceStatus");
     if (!overview || !balanceView || !balanceAmount) return;
+
+    selectedPositionHolding = holding;
     balanceAmount.textContent = holding.principal;
+    if (redeemButton) {
+      const unlocked = !holding.withdrawn && currentTime() >= BigInt(holding.unlocksAt);
+      redeemButton.disabled = !unlocked || busy;
+      redeemButton.textContent = holding.withdrawn ? "Redeemed" : "Redeem";
+      redeemButton.title = holding.withdrawn
+        ? "This position has already been redeemed."
+        : unlocked
+          ? "Redeem this unlocked position"
+          : "Available after the 1,825-day lock period.";
+    }
+    if (status) {
+      status.textContent = holding.withdrawn
+        ? "This position has already been redeemed."
+        : currentTime() >= BigInt(holding.unlocksAt)
+          ? "Your position is unlocked and ready to redeem."
+          : "Your NAVAA remains locked until the 1,825-day period is complete.";
+    }
+
     overview.hidden = false;
     balanceView.hidden = false;
-    overview.classList.remove("is-balance-entering");
-    balanceView.classList.remove("is-balance-entering");
+    overview.classList.remove("is-balance-entering", "is-balance-leaving");
+    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
     void balanceView.offsetWidth;
-    overview.classList.add("is-balance-entering");
+    overview.classList.add("is-balance-leaving");
     balanceView.classList.add("is-balance-entering");
+    window.setTimeout(() => {
+      overview.hidden = true;
+      overview.classList.remove("is-balance-leaving");
+    }, 500);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1451,17 +1479,37 @@ if (referralInput) {
     const balanceView = $("positionBalanceView");
     if (!overview || !balanceView) return;
     overview.hidden = false;
-    balanceView.classList.remove("is-balance-entering");
-    overview.classList.remove("is-balance-entering");
+    overview.classList.remove("is-balance-entering", "is-balance-leaving");
+    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
     void overview.offsetWidth;
     overview.classList.add("is-balance-entering");
-    balanceView.classList.add("is-balance-entering");
+    balanceView.classList.add("is-balance-leaving");
     window.setTimeout(() => {
       balanceView.hidden = true;
-      balanceView.classList.remove("is-balance-entering");
+      balanceView.classList.remove("is-balance-leaving");
       overview.classList.remove("is-balance-entering");
+      selectedPositionHolding = null;
     }, 500);
     window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  $("positionBalanceRedeemBtn")?.addEventListener("click", async () => {
+    if (!selectedPositionHolding || busy) return;
+    if (selectedPositionHolding.withdrawn) return;
+    if (currentTime() < BigInt(selectedPositionHolding.unlocksAt)) {
+      setStatus("Your 1,825-day lock period is not complete.", true);
+      return;
+    }
+    await withdrawPrincipal(BigInt(selectedPositionHolding.number) - 1n);
+    if (selectedPositionHolding && !busy) {
+      selectedPositionHolding = null;
+      $("positionBalanceBackBtn")?.click();
+    }
+  });
+
+  $("positionBalanceSubscribeBtn")?.addEventListener("click", () => {
+    const earnNav = document.querySelector('[data-page-target="earn"]');
+    if (earnNav) earnNav.click();
   });
 
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
