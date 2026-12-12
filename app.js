@@ -1415,17 +1415,17 @@ if (referralInput) {
   function updatePositionsHoldingUsdtValues() {
     document.querySelectorAll("#positionsHoldingStatus .positions-holding-usdt").forEach(value => {
       if (positionsPolPerNavaa === null || positionsPolUsd === null) {
-        value.textContent = "≈ — USDT";
+        value.textContent = "— USDT";
         return;
       }
       try {
         const principal = Number(ethers.formatUnits(BigInt(value.dataset.principalRaw || "0"), 18));
         const usdt = principal * positionsPolPerNavaa * positionsPolUsd;
         value.textContent = Number.isFinite(usdt)
-          ? "≈ " + formatPositionsValue(usdt, "USDT") + " USDT"
-          : "≈ — USDT";
+          ? formatPositionsValue(usdt, "USDT") + " USDT"
+          : "— USDT";
       } catch (_) {
-        value.textContent = "≈ — USDT";
+        value.textContent = "— USDT";
       }
     });
   }
@@ -1693,7 +1693,7 @@ if (referralInput) {
       identity.append(logo, name);
       const amountWrap = createElement("span", "positions-holding-amount-wrap");
       const amount = createElement("strong", "positions-asset-total", holding.principal);
-      const usdtValue = createElement("small", "positions-holding-usdt", "≈ — USDT");
+      const usdtValue = createElement("small", "positions-holding-usdt", "— USDT");
       usdtValue.dataset.principalRaw = holding.principalRaw;
       amountWrap.append(amount, usdtValue);
       const chevron = createElement("span", "positions-asset-chevron");
