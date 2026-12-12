@@ -2831,7 +2831,7 @@ function bindWalletEvents() {
       canRefer=hasStaked===true;
       updateLink();
       setText("referAvailable",format(balance));
-      setText("referClaimable",format(balance)+" NAVAA");
+      setText("referClaimable",format(balance));
       const input=$("referWithdrawAmount"),max=$("referMaxBtn"),btn=$("referWithdrawBtn");
       if(input)input.disabled=balance===0n||busy;
       if(max)max.disabled=balance===0n||busy;
