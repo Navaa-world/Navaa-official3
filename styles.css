@@ -6282,3 +6282,26 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pagePositions .position-balance-card{padding:17px 14px}
  #pagePositions .position-balance-card strong{font-size:24px}
 }
+
+
+/* 2026-12-12: Smooth 500ms right-to-left Position Balance transition */
+#pagePositions #positionsOverviewContent,
+#pagePositions #positionBalanceView{will-change:transform,opacity}
+#pagePositions #positionBalanceView.is-balance-entering{
+  animation:positionBalanceSlideIn .5s cubic-bezier(.22,.61,.36,1) both;
+}
+#pagePositions #positionsOverviewContent.is-balance-entering{
+  animation:positionOverviewSlideOut .5s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes positionBalanceSlideIn{
+  from{transform:translateX(32px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes positionOverviewSlideOut{
+  from{transform:translateX(0);opacity:1}
+  to{transform:translateX(-32px);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #pagePositions #positionBalanceView.is-balance-entering,
+  #pagePositions #positionsOverviewContent.is-balance-entering{animation-duration:.01ms}
+}
