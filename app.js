@@ -423,13 +423,6 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
         // Keep mobile browser Back navigation in sync with the visible app page.
         history.replaceState({ navaaPage: 'dashboard' }, '', location.href);
         window.addEventListener('popstate', event => {
-          // A Balance panel has its own history entry. Browser/device Back
-          // closes that panel first and leaves the user on All Positions.
-          const balanceView = document.getElementById('positionBalanceView');
-          if (balanceView && !balanceView.hidden && !event.state?.navaaBalance) {
-            closePositionBalanceView();
-          }
-
           // Only switch pages when the history entry represents a different
           // NAVAA page. This preserves the current All Positions scroll spot.
           const pageName = event.state?.navaaPage;
@@ -1563,147 +1556,6 @@ if (referralInput) {
     });
   }
 
-  let selectedPositionHolding = null;
-  let positionBalanceCloseTimer = null;
-
-  let positionBalanceLiveTimer = null;
-
-  function formatPositionDate(timestamp) {
-    const date = new Date(Number(timestamp) * 1000);
-    if (!Number.isFinite(date.getTime())) return "—";
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "2-digit", month: "short", year: "numeric",
-      hour: "2-digit", minute: "2-digit", hour12: true
-    }).format(date);
-  }
-
-  function updatePositionBalanceLive() {
-    const holding = selectedPositionHolding;
-    if (!holding) return;
-    const now = Math.floor(Date.now() / 1000);
-    const started = Number(holding.startedAt);
-    const unlocksAt = Number(holding.unlocksAt);
-    const end = Math.min(now, unlocksAt);
-    const elapsed = Math.max(0, end - started);
-    const elapsedDays = Math.min(1825, Math.floor(Math.max(0, now - started) / 86400) + 1);
-    const progress = Math.max(0, Math.min(100, ((end - started) / (1825 * 86400)) * 100));
-    try {
-      const principal = BigInt(holding.principalRaw || "0");
-      const baseReward = BigInt(holding.cumulativeRaw || "0");
-      const baseTime = Number(holding.liveBaseTime || now);
-      const rewardElapsed = BigInt(Math.max(0, Math.min(end, now) - baseTime));
-      const rewardGrowth = principal * DAILY_RATE * rewardElapsed / (10n ** 18n * 86400n);
-      const rewardText = formatAmount(baseReward + rewardGrowth, 10);
-      const rewardNode = $("positionBalanceRewardAmount");
-      if (rewardNode) rewardNode.textContent = rewardText + " NAVAA";
-    } catch (error) {
-      console.warn("NAVAA position reward display failed:", error);
-    }
-    const period = $("positionBalancePeriod");
-    if (period) period.textContent = "Day " + elapsedDays + " of 1825";
-    const fill = $("positionBalanceTimelineFill");
-    if (fill) fill.style.width = progress.toFixed(4) + "%";
-    const timeline = $("positionBalanceTimeline");
-    if (timeline) timeline.setAttribute("aria-valuenow", String(Math.round(progress)));
-  }
-
-  function closePositionBalanceView() {
-    const balanceView = $("positionBalanceView");
-    if (!balanceView || balanceView.hidden) return;
-    if (positionBalanceCloseTimer) window.clearTimeout(positionBalanceCloseTimer);
-    if (positionBalanceLiveTimer) {
-      window.clearInterval(positionBalanceLiveTimer);
-      positionBalanceLiveTimer = null;
-    }
-    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
-    void balanceView.offsetWidth;
-    balanceView.classList.add("is-balance-leaving");
-    positionBalanceCloseTimer = window.setTimeout(() => {
-      balanceView.hidden = true;
-      balanceView.classList.remove("is-balance-leaving");
-      selectedPositionHolding = null;
-      positionBalanceCloseTimer = null;
-    }, 500);
-  }
-
-  function showPositionBalance(holding) {
-    const balanceView = $("positionBalanceView");
-    const balanceAmount = $("positionBalanceAmount");
-    const redeemButton = $("positionBalanceRedeemBtn");
-    const status = $("positionBalanceStatus");
-    if (!balanceView || !balanceAmount || !holding) return;
-
-    selectedPositionHolding = holding;
-    balanceAmount.textContent = holding.principal + " NAVAA";
-    const startDate = $("positionBalanceStartDate");
-    const endDate = $("positionBalanceEndDate");
-    if (startDate) startDate.textContent = formatPositionDate(holding.startedAt);
-    if (endDate) endDate.textContent = formatPositionDate(holding.unlocksAt);
-    if (redeemButton) {
-      const unlocked = !holding.withdrawn && currentTime() >= BigInt(holding.unlocksAt);
-      redeemButton.disabled = !unlocked || busy;
-      redeemButton.textContent = holding.withdrawn ? "Redeemed" : "Redeem";
-      redeemButton.title = holding.withdrawn
-        ? "This position has already been redeemed."
-        : unlocked
-          ? "Redeem this unlocked position"
-          : "Available after the 1,825-day lock period.";
-    }
-    if (status) {
-      status.textContent = holding.withdrawn
-        ? "This position has already been redeemed."
-        : currentTime() >= BigInt(holding.unlocksAt)
-          ? "Your position is unlocked and ready to redeem."
-          : "Your NAVAA remains locked until the 1,825-day period is complete.";
-    }
-
-    if (positionBalanceCloseTimer) {
-      window.clearTimeout(positionBalanceCloseTimer);
-      positionBalanceCloseTimer = null;
-    }
-    if (positionBalanceLiveTimer) window.clearInterval(positionBalanceLiveTimer);
-    updatePositionBalanceLive();
-    positionBalanceLiveTimer = window.setInterval(updatePositionBalanceLive, 1000);
-    if (balanceView.hidden) {
-      history.pushState(
-        { ...(history.state || {}), navaaPage: "positions", navaaBalance: true },
-        "",
-        location.href
-      );
-      balanceView.hidden = false;
-    }
-    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
-    void balanceView.offsetWidth;
-    balanceView.classList.add("is-balance-entering");
-  }
-
-  $("positionBalanceBackBtn")?.addEventListener("click", () => {
-    if (history.state?.navaaBalance) {
-      history.back();
-    } else {
-      closePositionBalanceView();
-    }
-  });
-
-  $("positionBalanceRedeemBtn")?.addEventListener("click", async () => {
-    if (!selectedPositionHolding || busy) return;
-    if (selectedPositionHolding.withdrawn) return;
-    if (currentTime() < BigInt(selectedPositionHolding.unlocksAt)) {
-      setStatus("Your 1,825-day lock period is not complete.", true);
-      return;
-    }
-    await withdrawPrincipal(BigInt(selectedPositionHolding.number) - 1n);
-    if (selectedPositionHolding && !busy) {
-      selectedPositionHolding = null;
-      $("positionBalanceBackBtn")?.click();
-    }
-  });
-
-  $("positionBalanceSubscribeBtn")?.addEventListener("click", () => {
-    const earnNav = document.querySelector('[data-page-target="earn"]');
-    if (earnNav) earnNav.click();
-  });
-
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
     if (positionsAssetLiveTimer) {
       clearInterval(positionsAssetLiveTimer);
@@ -1757,28 +1609,8 @@ if (referralInput) {
       const details = createElement("div", "positions-asset-details positions-holding-details");
       details.id = detailsId;
       details.hidden = true;
-      const item = createElement("article", "positions-asset-detail is-clickable");
-      const openBalance = () => showPositionBalance(holding);
-      item.setAttribute("role", "button");
-      item.setAttribute("tabindex", "0");
-      item.setAttribute("aria-label", "Open balance for NAVAA position " + holding.number);
-      item.addEventListener("click", openBalance);
-      item.addEventListener("keydown", event => {
-        if (event.target === item && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          openBalance();
-        }
-      });
-      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row is-clickable");
-      lockedRow.setAttribute("role", "button");
-      lockedRow.setAttribute("tabindex", "0");
-      lockedRow.setAttribute("aria-label", "Open position balance");
-      lockedRow.addEventListener("click", event => { event.stopPropagation(); openBalance(); });
-      lockedRow.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault(); event.stopPropagation(); openBalance();
-        }
-      });
+      const item = createElement("article", "positions-asset-detail");
+      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row");
       const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
       lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
       const lockedDays = createElement("small", "positions-asset-locked-days", "0/1825 Days");
