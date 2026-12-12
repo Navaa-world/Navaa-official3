@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=34">
+  <link rel="stylesheet" href="./styles.css?v=35">
   </head>
   <body>
     <main>
@@ -553,7 +553,22 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
-              <div class="positions-balance-value"><span id="allPositionsTotalStaked">—</span><small>NAVAA</small></div>
+              <div class="positions-balance-value">
+                <span id="allPositionsTotalStaked">—</span>
+                <div class="positions-currency-picker">
+                  <button type="button" class="positions-currency-button" id="positionsCurrencyButton" aria-label="Choose balance currency" aria-haspopup="true" aria-expanded="false">
+                    <span id="positionsCurrencyLabel">NAVAA</span>
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="positions-currency-menu" id="positionsCurrencyMenu" role="radiogroup" aria-label="Balance currency" hidden>
+                    <button type="button" role="radio" aria-checked="true" data-position-currency="NAVAA" class="is-selected"><span>NAVAA</span><span class="positions-currency-tick">✓</span></button>
+                    <button type="button" role="radio" aria-checked="false" data-position-currency="USDT"><span>USDT</span><span class="positions-currency-tick"></span></button>
+                    <button type="button" role="radio" aria-checked="false" data-position-currency="POL"><span>POL</span><span class="positions-currency-tick"></span></button>
+                    <button type="button" role="radio" aria-checked="false" data-position-currency="INR"><span>INR</span><span class="positions-currency-tick"></span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="positions-balance-approx" id="allPositionsApproxInr">≈ ₹—</div>
             </div>
           </section>
 
@@ -639,7 +654,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=28"></script>
+  <script src="app.js?v=29"></script>
   <script src="exchange.js?v=3"></script>
 </body>
 </html>
