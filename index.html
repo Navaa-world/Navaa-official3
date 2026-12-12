@@ -347,26 +347,6 @@
       <!-- 07. REFER & EARN PAGE -->
   <section class="app-page" id="pageRefer">
         <div class="refer-page">
-          <section class="refer-panel refer-link-panel">
-            <div class="refer-panel-heading">
-              <div>
-                <h2>Invite Friends</h2>
-                <p>Share your personal referral link with friends.</p>
-              </div>
-              <span class="refer-panel-icon">⌁</span>
-            </div>
-            <label class="refer-field-label" for="referLinkInput">Your referral link</label>
-            <div class="refer-link-row">
-              <input id="referLinkInput" type="text" readonly placeholder="Connect your wallet to generate a link">
-              <button id="referCopyBtn" type="button" disabled>Copy link</button>
-            </div>
-            <div class="refer-share-row">
-              <button id="referShareBtn" type="button" disabled>Share link</button>
-              <span id="referLinkStatus" role="status">Connect wallet to get your referral link.</span>
-            </div>
-            <p class="refer-note">Your friend must use this link and complete their first eligible NAVAA stake for the referral to be recorded on-chain.</p>
-          </section>
-
           <section class="refer-panel refer-reward-panel">
             <div class="refer-panel-heading">
               <div>
@@ -392,6 +372,28 @@
             <p class="refer-status" id="referStatus" role="status">Connect your wallet to view referral rewards.</p>
             <p class="refer-note">The existing staking contract applies its withdrawal rules and fee. Confirm the final amount in your wallet before signing.</p>
           </section>
+
+          <section class="refer-panel refer-link-panel">
+            <div class="refer-panel-heading">
+              <div>
+                <h2>Invite Friends</h2>
+                <p>Share your personal referral link with friends.</p>
+              </div>
+              <span class="refer-panel-icon">⌁</span>
+            </div>
+            <label class="refer-field-label" for="referLinkInput">Your referral link</label>
+            <div class="refer-link-row">
+              <input id="referLinkInput" type="text" readonly placeholder="Connect your wallet to generate a link">
+              <button id="referCopyBtn" type="button" disabled>Copy link</button>
+            </div>
+            <div class="refer-share-row">
+              <button id="referShareBtn" type="button" disabled>Share link</button>
+              <span id="referLinkStatus" role="status">Connect wallet to get your referral link.</span>
+            </div>
+            <p class="refer-note">Your friend must use this link and complete their first eligible NAVAA stake for the referral to be recorded on-chain.</p>
+          </section>
+
+
 
         </div>
       </section>
