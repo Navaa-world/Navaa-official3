@@ -1389,6 +1389,7 @@ if (referralInput) {
 
   let allPositionsBalanceHidden = false;
   let positionsTotalNavaa = 0;
+  let positionsTotalAvailable = false;
   let positionsBalanceCurrency = "NAVAA";
   let positionsPolPerNavaa = null;
   let positionsPolUsd = null;
@@ -1418,7 +1419,7 @@ if (referralInput) {
     if (amount) {
       amount.textContent = allPositionsBalanceHidden
         ? "••••••••"
-        : currencyValue === null ? "—" : formatPositionsValue(currencyValue, positionsBalanceCurrency);
+        : !positionsTotalAvailable || currencyValue === null ? "—" : formatPositionsValue(currencyValue, positionsBalanceCurrency);
     }
     if (inr) {
       const inrValue = positionsPolPerNavaa !== null && positionsPolUsd !== null && positionsUsdInr !== null
@@ -1733,6 +1734,8 @@ if (referralInput) {
     const box = $("allPositionsList");
     if (!box) return;
     if (!account || !staking || !provider) {
+      positionsTotalAvailable = false;
+      positionsTotalNavaa = 0;
       box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
       setText("allPositionsCount", "—");
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "—";
@@ -1744,6 +1747,8 @@ if (referralInput) {
     try {
       const total = count ?? await staking.positionCount(account);
       if (total === 0n) {
+        positionsTotalAvailable = true;
+        positionsTotalNavaa = 0;
         box.replaceChildren(emptyState("No staking positions yet", "Once you stake at least 1,000 NAVAA, each position will appear here separately."));
         setText("allPositionsCount", "0");
         if (positionsEyeButton) positionsEyeButton.dataset.actualValue = "0";
@@ -1805,6 +1810,7 @@ if (referralInput) {
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
       positionsTotalNavaa = Number(ethers.formatUnits(principalTotal, decimals));
+      positionsTotalAvailable = true;
       updatePositionsTotal();
       renderPositionsAssetAccordion(assetHoldings, totalStakedText);
     } catch (error) {
