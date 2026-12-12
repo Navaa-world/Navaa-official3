@@ -6564,3 +6564,13 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(max-width:380px){
   #pageEarn .earn-plan-tab{margin-left:2px}
 }
+
+
+/* 2026-12-12: Earn form — tighten internal side padding without touching page gutters */
+#pageEarn .earn-stake-panel{padding:12px 8px 16px}
+@media(max-width:700px){
+  #pageEarn .earn-stake-panel{padding:11px 6px 15px}
+}
+@media(max-width:380px){
+  #pageEarn .earn-stake-panel{padding:10px 5px 14px}
+}
