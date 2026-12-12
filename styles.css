@@ -6816,3 +6816,11 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   #pageExchange .ex-token-symbol-pol svg{width:18px;height:18px}
   #pageExchange #exMaxBtn{font-size:12px}
 }
+
+/* 2026-12-12: Refer — remove only the Referral Rewards outer card treatment */
+#pageRefer .refer-reward-panel{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
