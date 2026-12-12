@@ -544,6 +544,7 @@
       <section class="app-page" id="pagePositions">
         <div class="account-page positions-page">
           <!-- All Positions: total staked balance -->
+          <div id="positionsOverviewContent">
           <section class="positions-balance-card" aria-label="Total staked NAVAA balance">
             <div class="positions-balance-info">
               <div class="positions-balance-heading">
@@ -574,6 +575,21 @@
           <section class="positions-assets-section" aria-labelledby="positionsAssetsTitle">
             <h2 id="positionsAssetsTitle">By assets</h2>
             <div id="positionsAssetAccordion"><div class="positions-assets-empty">Connect wallet to view staked assets.</div></div>
+          </section>
+          </div>
+
+          <section class="position-balance-view" id="positionBalanceView" hidden aria-label="Position balance">
+            <header class="position-balance-header">
+              <button type="button" class="position-balance-back" id="positionBalanceBackBtn" aria-label="Back to all positions">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>
+              </button>
+              <h2>Balance</h2>
+            </header>
+            <div class="position-balance-card">
+              <span>Position Balance</span>
+              <strong id="positionBalanceAmount">—</strong>
+              <small>NAVAA</small>
+            </div>
           </section>
 
           <div id="allPositionsList" hidden aria-hidden="true"></div>
