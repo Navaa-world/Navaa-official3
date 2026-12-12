@@ -7010,3 +7010,184 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
 @media(max-width:560px){
   #pageRefer .refer-claim-row .refer-withdraw-btn{font-size:14px;font-weight:500}
 }
+
+
+/* 2026-12-12: Refer page — responsive invite banner and live referral summary */
+#pageRefer .refer-invite-hero{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:clamp(10px,2.2vw,28px);
+  min-height:210px;
+  margin:0 0 20px;
+  padding:18px clamp(14px,2.2vw,28px);
+  overflow:hidden;
+  border:1px solid rgba(24,214,225,.48);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 20% 55%,rgba(0,202,230,.24),transparent 44%),
+    linear-gradient(112deg,#061c35 0%,#07182f 55%,#06152a 100%);
+  box-shadow:inset 0 0 22px rgba(0,196,225,.08),0 8px 24px rgba(0,0,0,.12);
+}
+#pageRefer .refer-invite-hero::before,
+#pageRefer .refer-invite-hero::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border:1px solid rgba(27,205,226,.2);
+  transform:skewX(-38deg);
+}
+#pageRefer .refer-invite-hero::before{width:35%;height:150%;right:3%;top:-28%;opacity:.45}
+#pageRefer .refer-invite-hero::after{width:22%;height:130%;right:16%;top:4%;opacity:.28}
+#pageRefer .refer-gift-art{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 40%;
+  min-width:0;
+}
+#pageRefer .refer-gift-art svg{display:block;width:100%;max-width:340px;height:auto;max-height:190px;overflow:visible}
+#pageRefer .refer-invite-copy{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:4px 0;
+  color:#f5fbff;
+}
+#pageRefer .refer-invite-copy h1{
+  margin:0;
+  color:#f5fbff;
+  font-size:clamp(19px,2.55vw,30px);
+  font-weight:750;
+  line-height:1.2;
+  letter-spacing:-.55px;
+}
+#pageRefer .refer-invite-copy p{
+  max-width:470px;
+  margin:10px 0 17px;
+  color:#d5e4f3;
+  font-size:clamp(12px,1.35vw,16px);
+  line-height:1.55;
+}
+#pageRefer .refer-how-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-width:190px;
+  min-height:44px;
+  margin-left:auto;
+  padding:0 18px;
+  border:1.5px solid #e8bd3f;
+  border-radius:999px;
+  background:rgba(4,15,31,.45);
+  box-shadow:0 0 12px rgba(240,185,11,.13),inset 0 0 8px rgba(240,185,11,.08);
+  color:#f8d44b;
+  font-size:14px;
+  font-weight:750;
+  text-decoration:none;
+  transition:background .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+#pageRefer .refer-how-link span{font-size:20px;line-height:1}
+#pageRefer .refer-how-link:hover{background:rgba(240,185,11,.12);box-shadow:0 0 17px rgba(240,185,11,.24);transform:translateY(-1px)}
+#pageRefer .refer-summary-section{margin:0 0 18px}
+#pageRefer .refer-summary-section h2{
+  margin:0 0 12px 4px;
+  color:var(--text,#f4f7fb);
+  font-size:clamp(18px,2vw,23px);
+  font-weight:650;
+  line-height:1.25;
+}
+#pageRefer .refer-summary-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  overflow:hidden;
+  border:1px solid var(--rf-line);
+  border-radius:16px;
+  background:var(--rf-card);
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+}
+#pageRefer .refer-summary-card{
+  display:flex;
+  min-width:0;
+  min-height:130px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:12px 8px;
+  text-align:center;
+  background:linear-gradient(155deg,rgba(24,214,197,.035),transparent 70%);
+}
+#pageRefer .refer-summary-card+ .refer-summary-card{border-left:1px solid var(--rf-line)}
+#pageRefer .refer-summary-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:2px}
+#pageRefer .refer-summary-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#pageRefer .refer-summary-users,#pageRefer .refer-summary-wallet{color:#18d6d0}
+#pageRefer .refer-summary-gift{color:#f4c62e}
+#pageRefer .refer-summary-label{
+  display:block;
+  color:var(--text,#f4f7fb);
+  font-size:clamp(11px,1.15vw,14px);
+  font-weight:500;
+  line-height:1.3;
+}
+#pageRefer .refer-summary-card strong{
+  display:block;
+  max-width:100%;
+  color:var(--text,#f4f7fb);
+  font-size:clamp(15px,1.8vw,22px);
+  font-weight:700;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+#pageRefer .refer-summary-card strong small{
+  color:var(--rf-muted);
+  font-size:.62em;
+  font-weight:600;
+}
+#pageRefer .refer-reward-panel{margin-top:0}
+@media(max-width:700px){
+  #pageRefer .refer-invite-hero{
+    min-height:168px;
+    gap:7px;
+    margin-bottom:17px;
+    padding:12px 11px;
+    border-radius:15px;
+  }
+  #pageRefer .refer-gift-art{flex-basis:36%}
+  #pageRefer .refer-gift-art svg{max-height:145px}
+  #pageRefer .refer-invite-copy h1{font-size:clamp(16px,4.1vw,22px);letter-spacing:-.3px}
+  #pageRefer .refer-invite-copy p{margin:7px 0 11px;font-size:clamp(11px,2.8vw,13px);line-height:1.42}
+  #pageRefer .refer-how-link{min-width:0;min-height:36px;gap:7px;padding:0 12px;font-size:12px}
+  #pageRefer .refer-how-link span{font-size:17px}
+  #pageRefer .refer-summary-section{margin-bottom:15px}
+  #pageRefer .refer-summary-section h2{margin:0 0 9px 3px;font-size:18px}
+  #pageRefer .refer-summary-grid{border-radius:13px}
+  #pageRefer .refer-summary-card{min-height:105px;padding:9px 5px;gap:4px}
+  #pageRefer .refer-summary-icon{width:31px;height:31px}
+  #pageRefer .refer-summary-label{font-size:clamp(10px,2.7vw,12px)}
+  #pageRefer .refer-summary-card strong{font-size:clamp(13px,3.4vw,17px)}
+}
+@media(max-width:380px){
+  #pageRefer .refer-invite-hero{min-height:154px;padding:9px 8px;gap:5px}
+  #pageRefer .refer-gift-art{flex-basis:33%}
+  #pageRefer .refer-gift-art svg{max-height:128px}
+  #pageRefer .refer-invite-copy h1{font-size:15px}
+  #pageRefer .refer-invite-copy p{font-size:10px;margin:6px 0 8px}
+  #pageRefer .refer-how-link{min-height:32px;padding:0 9px;font-size:11px}
+  #pageRefer .refer-summary-card{min-height:98px;padding:8px 3px}
+  #pageRefer .refer-summary-icon{width:27px;height:27px}
+  #pageRefer .refer-summary-label{font-size:10px}
+  #pageRefer .refer-summary-card strong{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pageRefer .refer-how-link{transition:none}
+}
