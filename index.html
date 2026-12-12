@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=31">
+  <link rel="stylesheet" href="./styles.css?v=32">
   </head>
   <body>
     <main>
@@ -590,6 +590,11 @@
               <strong id="positionBalanceAmount">—</strong>
               <small>NAVAA</small>
             </div>
+            <p class="position-balance-status" id="positionBalanceStatus" aria-live="polite">Your NAVAA position balance.</p>
+            <div class="position-balance-actions">
+              <button type="button" class="position-balance-action position-balance-redeem" id="positionBalanceRedeemBtn" disabled>Redeem</button>
+              <button type="button" class="position-balance-action position-balance-subscribe" id="positionBalanceSubscribeBtn">Subscribe</button>
+            </div>
           </section>
 
           <div id="allPositionsList" hidden aria-hidden="true"></div>
@@ -634,7 +639,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
   <script src="exchange.js?v=3"></script>
 </body>
 </html>
