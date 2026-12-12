@@ -2887,10 +2887,31 @@ function bindWalletEvents() {
     }
   }
 
+  async function handleReferralWalletChange(){
+    account=null;signer=null;readContract=null;writeContract=null;
+    cacheLoadedFor=null;lastScannedBlock=null;cachedStakes=[];cachedWithdrawals=[];
+    eventProviders=[];eventProvider=null;deploymentBlock=null;historyStart=null;deploymentBlockKnown=false;
+    reset();
+    try{
+      if(await connectWallet()){
+        updateLink();
+        await refresh();
+      }
+    }catch(error){
+      status(error.message||"Referral dashboard could not connect to Polygon.",true);
+    }
+  }
+
   async function init(){
     bind();reset();
     try{if(await connectWallet()){updateLink();await refresh();}}
     catch(error){status(error.message||"Referral dashboard could not connect to Polygon.",true);}
+    if(window.ethereum?.on){
+      window.ethereum.removeListener?.("accountsChanged",handleReferralWalletChange);
+      window.ethereum.on("accountsChanged",handleReferralWalletChange);
+      window.ethereum.removeListener?.("chainChanged",()=>{});
+      window.ethereum.on("chainChanged",()=>window.location.reload());
+    }
     if(refreshTimer)clearInterval(refreshTimer);
     refreshTimer=setInterval(()=>{
       if(account&&!busy&&$("pageRefer")?.classList.contains("active")&&Date.now()-lastRefreshAt>25000)refresh();
