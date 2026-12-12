@@ -6554,3 +6554,13 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
     padding-left: 14px;
   }
 }
+
+
+/* 2026-12-12: Earn plan tile — reduce excess left inset while retaining a clear wall gap */
+#pageEarn .earn-plan-tab{margin-left:4px}
+@media(max-width:700px){
+  #pageEarn .earn-plan-tab{margin-left:3px}
+}
+@media(max-width:380px){
+  #pageEarn .earn-plan-tab{margin-left:2px}
+}
