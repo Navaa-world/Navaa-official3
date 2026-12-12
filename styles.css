@@ -6657,3 +6657,23 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
 @media(prefers-reduced-motion:reduce){
   #pageEarn .earn-info-tab-indicator{transition:none}
 }
+
+
+/* 2026-12-12: Earn action bar — shorter buttons and flush to navigation */
+#pageEarn .earn-stake-panel .earn-action-buttons{
+  bottom:calc(66px + max(8px,env(safe-area-inset-bottom)));
+}
+#pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{
+  min-height:42px;padding:8px 12px;
+}
+@media(max-width:700px){
+  #pageEarn .earn-stake-panel .earn-action-buttons{
+    bottom:calc(66px + max(8px,env(safe-area-inset-bottom)));
+  }
+  #pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{
+    min-height:41px;padding:7px 10px;
+  }
+}
+@media(max-width:380px){
+  #pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{min-height:39px;padding:6px 8px}
+}
