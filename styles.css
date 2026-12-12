@@ -6694,3 +6694,47 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
 body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   bottom:calc(var(--earn-keyboard-inset,0px) + max(8px,env(safe-area-inset-bottom)));
 }
+
+
+/* 2026-12-12: Earn standalone header and bottom transaction actions */
+#pageEarn .earn-section-header{
+  position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;width:100%;min-height:48px;margin:0 0 12px;
+}
+#pageEarn .earn-section-header h1{
+  margin:0;text-align:center;color:var(--text);font-size:17px;
+  line-height:1.2;font-weight:650;letter-spacing:.1px;
+}
+#pageEarn .earn-back-button{
+  display:grid;place-items:center;width:40px;height:40px;padding:0;
+  border:0;border-radius:50%;background:transparent;color:var(--text);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#pageEarn .earn-back-button svg{
+  width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#pageEarn .earn-back-button:active{background:rgba(130,150,180,.12);transform:scale(.96)}
+#pageEarn .earn-back-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pageEarn.active ~ .bottom-nav{display:none!important}
+#pageEarn .earn-stake-panel .earn-action-buttons{
+  left:0;right:0;bottom:0;width:100%;margin:0;padding:9px 12px max(9px,env(safe-area-inset-bottom));
+  border:0;border-radius:0;background:var(--bg);box-shadow:0 -6px 22px rgba(0,0,0,.12);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+#pageEarn .earn-page{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media(min-width:700px){
+  #pageEarn .earn-stake-panel .earn-action-buttons{padding-left:20px;padding-right:20px}
+  #pageEarn .earn-section-header{min-height:52px;margin-bottom:14px}
+  #pageEarn .earn-section-header h1{font-size:18px}
+}
+@media(max-width:700px){
+  #pageEarn .earn-section-header{min-height:44px;margin-bottom:10px}
+  #pageEarn .earn-section-header h1{font-size:16px}
+  #pageEarn .earn-back-button{width:38px;height:38px}
+  #pageEarn .earn-stake-panel .earn-action-buttons{padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+  #pageEarn .earn-page{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  #pageEarn .earn-stake-panel .earn-action-buttons{padding-left:8px;padding-right:8px}
+}
