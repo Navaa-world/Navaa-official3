@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
   
 <!-- 01. STYLES: consolidated responsive stylesheet -->
-  <link rel="stylesheet" href="./styles.css?v=49">
+  <link rel="stylesheet" href="./styles.css?v=50">
   </head>
   <body>
     <main>
@@ -218,8 +218,14 @@
       <section class="app-page" id="pageEarn">
         <div class="earn-page">
 
+          <header class="earn-section-header" aria-label="Earn section navigation">
+            <button class="earn-back-button" type="button" onclick="history.back()" aria-label="Go back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h1>Earn</h1>
+            <span class="earn-header-spacer" aria-hidden="true"></span>
+          </header>
 
-        
         <!-- NAVAA STAKING PLAN HIGHLIGHT -->
           <div class="earn-plan-tab" aria-label="1825 day staking plan with 25.55 percent APY">
             <div class="earn-plan-duration">1825 <small>D</small></div>
