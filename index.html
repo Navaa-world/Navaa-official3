@@ -384,22 +384,44 @@
 
 
           <section class="refer-panel refer-reward-panel">
-            <div class="refer-reward-balance">
-              <div>
-                <span>Available to withdraw</span>
-                <strong id="referClaimable">— <small>NAVAA</small></strong>
+            <div class="refer-withdraw-layout">
+              <div class="refer-reward-balance">
+                <div>
+                  <span>Available to withdraw</span>
+                  <strong id="referClaimable">— <small>NAVAA</small></strong>
+                </div>
+                <div class="refer-token-mark"><img src="https://navaa-world.github.io/Navaa-official3/input-logo.png" alt="NAVAA logo" width="44" height="44"></div>
               </div>
-              <div class="refer-token-mark"><img src="https://navaa-world.github.io/Navaa-official3/input-logo.png" alt="NAVAA logo" width="44" height="44"></div>
-            </div>
-            <label class="refer-field-label refer-amount-label" for="referWithdrawAmount">Amount (NAVAA)</label>
-            <div class="refer-claim-row">
-              <div class="refer-amount-row">
-                <input id="referWithdrawAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" autocomplete="off" disabled>
-                <button id="referMaxBtn" type="button" disabled>MAX</button>
+              <div class="refer-withdraw-controls">
+                <label class="refer-field-label refer-amount-label" for="referWithdrawAmount">Amount (NAVAA)</label>
+                <div class="refer-claim-row">
+                  <div class="refer-amount-row">
+                    <input id="referWithdrawAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" autocomplete="off" disabled>
+                    <button id="referMaxBtn" type="button" disabled>MAX</button>
+                  </div>
+                  <button class="refer-withdraw-btn" id="referWithdrawBtn" type="button" disabled>Claim</button>
+                </div>
+                <p class="refer-amount-hint" id="referAmountHint">Enter an amount or choose MAX to withdraw your full available balance.</p>
               </div>
-              <button class="refer-withdraw-btn" id="referWithdrawBtn" type="button" disabled>Claim</button>
             </div>
-            <p class="refer-amount-hint" id="referAmountHint">Enter an amount or choose MAX to withdraw your full available balance.</p>
+          </section>
+
+          <!-- REFERRAL OVERVIEW: LIVE CONTRACT-EVENT TOTALS -->
+          <section class="refer-overview-grid" aria-label="Referral overview">
+            <article class="refer-overview-card">
+              <span class="refer-overview-icon refer-icon-people" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="18" cy="15" r="7"/><path d="M5 39v-4a13 13 0 0 1 26 0v4M33 10a7 7 0 0 1 0 14M36 29a10 10 0 0 1 7 9v1"/></svg>
+              </span>
+              <span class="refer-overview-label">Referral</span>
+              <strong class="refer-overview-value" id="referTotalCount">—</strong>
+            </article>
+            <article class="refer-overview-card">
+              <span class="refer-overview-icon refer-icon-reward" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M31 16c-1.7-2-4.1-3-7-3-4 0-6.5 2-6.5 5s2.5 5 6.5 5 6.5 1.8 6.5 5-2.5 5-6.5 5c-3 0-5.4-1-7-3M24 9v30"/></svg>
+              </span>
+              <span class="refer-overview-label">Total Reward</span>
+              <strong class="refer-overview-value" id="referLifetimeEarned">—</strong>
+            </article>
           </section>
 
           <section class="refer-panel refer-link-panel" id="referLinkPanel">
