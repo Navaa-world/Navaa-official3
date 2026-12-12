@@ -2640,6 +2640,7 @@ function bindWalletEvents() {
     if(input)input.value=url;
     if(copy)copy.disabled=!url;
     if(share)share.disabled=!url;
+    document.querySelectorAll("[data-refer-social]").forEach(button=>{button.disabled=!url;});
     setText("referLinkStatus",!account
       ?"Connect your Polygon wallet to generate a link."
       :canRefer
