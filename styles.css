@@ -5504,3 +5504,100 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   transform:none;
   filter:none;
 }
+
+
+/* NAVAA Refer — aligned withdrawal row + compact overview tiles */
+.refer-withdraw-layout {
+  display:grid;
+  grid-template-columns:minmax(190px,.78fr) minmax(0,1.6fr);
+  align-items:center;
+  gap:22px;
+}
+.refer-withdraw-controls { min-width:0; }
+.refer-withdraw-controls .refer-amount-label { margin:0 0 7px; }
+.refer-claim-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(92px,.34fr);
+  align-items:center;
+  gap:10px;
+}
+.refer-claim-row .refer-amount-row { min-width:0; }
+.refer-claim-row .refer-withdraw-btn {
+  min-height:46px;
+  height:46px;
+  margin:0;
+  white-space:nowrap;
+}
+.refer-withdraw-controls .refer-amount-hint {
+  min-height:15px;
+  margin:7px 0 0;
+}
+.refer-overview-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin:15px 0 0;
+}
+.refer-overview-card {
+  display:flex;
+  min-width:0;
+  min-height:142px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:17px 12px;
+  border:1px solid var(--rf-line);
+  border-radius:16px;
+  background:var(--rf-card);
+  text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.07);
+}
+.refer-overview-icon {
+  display:grid;
+  width:54px;
+  height:54px;
+  place-items:center;
+  border-radius:16px;
+  background:rgba(24,214,197,.11);
+  color:var(--rf-accent);
+}
+.refer-overview-icon svg {
+  width:35px;
+  height:35px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.refer-icon-reward {
+  color:#d6a82c;
+  background:rgba(214,168,44,.13);
+}
+.refer-overview-label {
+  color:var(--rf-muted);
+  font-size:12px;
+  font-weight:550;
+}
+.refer-overview-value {
+  max-width:100%;
+  color:var(--rf-text);
+  font-size:clamp(16px,2.2vw,20px);
+  font-weight:650;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:700px) {
+  .refer-withdraw-layout { grid-template-columns:1fr; gap:15px; }
+  .refer-reward-panel { padding:16px 14px; }
+}
+@media(max-width:420px) {
+  .refer-claim-row { grid-template-columns:minmax(0,1fr) 88px; gap:7px; }
+  .refer-amount-row { gap:6px; }
+  .refer-amount-row button { min-width:56px; padding:0 8px; }
+  .refer-claim-row .refer-withdraw-btn { font-size:12px; }
+  .refer-overview-grid { gap:10px; }
+  .refer-overview-card { min-height:132px; padding:14px 8px; }
+  .refer-overview-icon { width:50px; height:50px; }
+}
