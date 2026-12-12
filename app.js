@@ -1413,7 +1413,13 @@ if (referralInput) {
   }
 
   function updatePositionsHoldingUsdtValues() {
+    const showUsdt = positionsBalanceCurrency === "USDT";
     document.querySelectorAll("#positionsHoldingStatus .positions-holding-usdt").forEach(value => {
+      value.style.display = showUsdt ? "block" : "none";
+      if (!showUsdt) {
+        value.textContent = "";
+        return;
+      }
       if (positionsPolPerNavaa === null || positionsPolUsd === null) {
         value.textContent = "— USDT";
         return;
@@ -1693,7 +1699,8 @@ if (referralInput) {
       identity.append(logo, name);
       const amountWrap = createElement("span", "positions-holding-amount-wrap");
       const amount = createElement("strong", "positions-asset-total", holding.principal);
-      const usdtValue = createElement("small", "positions-holding-usdt", "— USDT");
+      const usdtValue = createElement("small", "positions-holding-usdt", "");
+      usdtValue.style.display = "none";
       usdtValue.dataset.principalRaw = holding.principalRaw;
       amountWrap.append(amount, usdtValue);
       const chevron = createElement("span", "positions-asset-chevron");
@@ -1784,17 +1791,30 @@ if (referralInput) {
         return;
       }
       const claimedByPosition = new Map();
-      try {
-        const latestBlock = await provider.getBlockNumber();
-        const fromBlock = Math.max(0, latestBlock - HISTORY_BLOCK_WINDOW);
-        const claimedEvents = await staking.queryFilter(staking.filters.RewardClaimed(account), fromBlock, latestBlock);
-        for (const event of claimedEvents) {
-          const id = String(event.args.positionId ?? event.args[1]);
-          const net = event.args.net ?? event.args[4] ?? 0n;
-          claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
+      const positionCount = Number(total);
+      if (!Number.isSafeInteger(positionCount) || positionCount < 0) throw new Error("Invalid staking position count");
+      const claimedEventsPromise = (async () => {
+        try {
+          const latestBlock = await provider.getBlockNumber();
+          const fromBlock = Math.max(0, latestBlock - HISTORY_BLOCK_WINDOW);
+          return await staking.queryFilter(staking.filters.RewardClaimed(account), fromBlock, latestBlock);
+        } catch (eventError) {
+          console.warn("NAVAA claimed reward index unavailable:", eventError);
+          return [];
         }
-      } catch (eventError) {
-        console.warn("NAVAA claimed reward index unavailable:", eventError);
+      })();
+      const positionReadsPromise = Promise.all(Array.from({ length: positionCount }, (_, index) => {
+        const positionId = BigInt(index);
+        return Promise.allSettled([
+          staking.getPosition(account, positionId),
+          staking.previewReward(account, positionId)
+        ]);
+      }));
+      const [claimedEvents, positionReads] = await Promise.all([claimedEventsPromise, positionReadsPromise]);
+      for (const event of claimedEvents) {
+        const id = String(event.args.positionId ?? event.args[1]);
+        const net = event.args.net ?? event.args[4] ?? 0n;
+        claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
       }
       const now = currentTime();
       let principalTotal = 0n;
@@ -1802,10 +1822,7 @@ if (referralInput) {
       const assetHoldings = [];
       box.replaceChildren();
       for (let i = 0n; i < total; i++) {
-        const [positionResult, rewardResult] = await Promise.allSettled([
-          staking.getPosition(account, i),
-          staking.previewReward(account, i)
-        ]);
+        const [positionResult, rewardResult] = positionReads[Number(i)];
         if (positionResult.status !== "fulfilled" || rewardResult.status !== "fulfilled") {
           box.appendChild(emptyState("Position #" + (i + 1n) + " unavailable", "The contract read failed for this position. Refresh and try again."));
           continue;
@@ -1840,6 +1857,7 @@ if (referralInput) {
       positionsTotalAvailable = true;
       updatePositionsTotal();
       renderPositionsAssetAccordion(assetHoldings, totalStakedText);
+      updatePositionsHoldingUsdtValues();
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
       box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
