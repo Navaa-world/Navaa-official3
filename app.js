@@ -2445,7 +2445,7 @@ function bindWalletEvents() {
   const STAKE_ADDRESS = "0xE46E8b1AC4CDFAE9CF9d1D9B0BD6D1705CB5B8C9";
   const CHAIN_ID = 137n;
   const RECENT_FALLBACK_BLOCKS = 500000;
-  const LOG_CHUNK = 10000;
+  const LOG_CHUNK = 2000;
   const RPC_URLS = [
     "https://polygon.drpc.org",
     "https://polygon-bor-rpc.publicnode.com"
@@ -2469,7 +2469,7 @@ function bindWalletEvents() {
   let busy=false, refreshRunning=false, refreshTimer=null, lastRefreshAt=0;
   let canRefer=false;
 
-  function cacheKey(){return 'navaa_ref_history_v3_'+String(account||'').toLowerCase();}
+  function cacheKey(){return 'navaa_ref_history_v4_'+String(account||'').toLowerCase();}
   function persistHistoryCache(){
     if(!account||lastScannedBlock===null)return;
     try{
@@ -2608,10 +2608,15 @@ function bindWalletEvents() {
         return deploymentBlock;
       }catch(error){lastError=error;console.warn("Deployment-block lookup failed on a Polygon RPC; trying another.",error);}
     }
-    // Never silently skip older referrals: if historical code lookup is unavailable,
-    // scan from genesis and let the adaptive log scanner find every matching event.
-    console.warn("Using a full-chain referral event scan because deployment lookup failed.",lastError);
-    deploymentBlock=0;historyStart=0;deploymentBlockKnown=false;
+    // Historical eth_getCode lookups are not supported by many public Polygon RPCs.
+    // A genesis-to-tip eth_getLogs scan can then become impractically large and never finish.
+    // Use a bounded recent window as a reliable fallback; successful deployment lookup
+    // still enables the complete lifetime scan from the exact deployment block.
+    const fallbackLatest=await getLatestEventBlock();
+    deploymentBlock=Math.max(0,fallbackLatest-RECENT_FALLBACK_BLOCKS);
+    historyStart=deploymentBlock;
+    deploymentBlockKnown=false;
+    console.warn("Deployment block lookup unavailable; scanning the recent Polygon history window.",lastError);
     return deploymentBlock;
   }
 
