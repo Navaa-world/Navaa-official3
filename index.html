@@ -270,40 +270,6 @@
                   spellcheck="false">
               </div>
 
-              <div class="earn-rules-wrap">
-                <button
-                  type="button"
-                  class="earn-rules-tab"
-                  id="earnRulesToggle"
-                  aria-expanded="false"
-                  aria-controls="earnRulesPanel">
-                  <span>Rules</span>
-                  <svg class="earn-rules-chevron" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="m3.5 6 4.5 4 4.5-4"></path>
-                  </svg>
-                </button>
-                <div class="earn-rules-panel" id="earnRulesPanel" hidden>
-                  <div class="earn-stake-summary">
-                    <div>
-                      <span>Minimum Stake</span>
-                      <strong>1,000 NAVAA</strong>
-                    </div>
-                    <div>
-                      <span>Daily Reward Rate</span>
-                      <strong>0.07%</strong>
-                    </div>
-                    <div>
-                      <span>Lock Period</span>
-                      <strong>1,825 Days</strong>
-                    </div>
-                    <div>
-                      <span>Claim Rewards</span>
-                      <strong>30 Days</strong>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               <div class="earn-action-buttons">
                 <button
                   type="button"
@@ -320,6 +286,43 @@
                   disabled>
                   Stake
                 </button>
+              </div>
+              
+              <!-- NAVAA EARN: BINANCE-INSPIRED SUMMARY & RULES -->
+              <div class="earn-info-accordions" aria-label="Staking information">
+                <details class="earn-info-item">
+                  <summary>
+                    <span>Summary</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+                  </summary>
+                  <div class="earn-info-content">
+                    <ul>
+                      <li><strong>Earn NAVAA rewards:</strong> eligible staked principal accrues rewards at the contract rate of <em>0.07% per day</em> (25.55% simple annualised rate, not compounded).</li>
+                      <li><strong>Long-term staking:</strong> each position has a <em>1,825-day lock period</em>. Principal can be withdrawn only after that position unlocks.</li>
+                      <li><strong>Check before staking:</strong> reward payments depend on available on-chain contract reserves. Review every condition below before confirming a transaction.</li>
+                    </ul>
+                  </div>
+                </details>
+
+                <details class="earn-info-item">
+                  <summary>
+                    <span>Rules</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+                  </summary>
+                  <div class="earn-info-content">
+                    <ul>
+                      <li><strong>Minimum stake:</strong> 1,000 NAVAA per staking transaction.</li>
+                      <li><strong>Reward rate:</strong> 0.07% daily on eligible principal. The displayed 25.55% is a simple annualised figure; rewards are not represented as compounded APY.</li>
+                      <li><strong>Principal lock:</strong> 1,825 days from the position start. Early principal withdrawal is not available through the contract.</li>
+                      <li><strong>Reward claim:</strong> a wallet-wide 30-day cooldown applies between reward claims. Claimable amount is subject to contract accounting and available reserves.</li>
+                      <li><strong>Withdrawal fee:</strong> the contract deducts a 0.5% fee from gross staking-reward claims, unlocked-principal withdrawals and referral-reward withdrawals. The remaining 99.5% is the net amount before any wallet/network costs.</li>
+                      <li><strong>Referral:</strong> referral reward applies only to the user's first stake with a valid referrer. The referrer reward rate is 12%; self-referrals are not allowed. It is not a recurring reward on every later stake.</li>
+                      <li><strong>Network gas:</strong> wallet transactions (including approval, staking, claiming and withdrawal) require POL for Polygon gas. Gas is charged by the network and varies; it is separate from the contract's 0.5% withdrawal fee.</li>
+                      <li><strong>Reserve &amp; risk:</strong> staking capacity and reward payouts are limited by the contract's available reserves. Rewards are not guaranteed; blockchain transactions may be irreversible once confirmed.</li>
+                    </ul>
+                    <p class="earn-info-note">Always verify the amount, wallet address, network and transaction details in your wallet before signing.</p>
+                  </div>
+                </details>
               </div>
 
 
