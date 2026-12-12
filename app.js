@@ -423,11 +423,20 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
         // Keep mobile browser Back navigation in sync with the visible app page.
         history.replaceState({ navaaPage: 'dashboard' }, '', location.href);
         window.addEventListener('popstate', event => {
-          // Only handle a real NAVAA in-app history entry. If the browser
-          // returns to an external/previous page (state is null), let it leave
-          // this site instead of forcing the Dashboard and trapping Back.
+          // A Balance panel has its own history entry. Browser/device Back
+          // closes that panel first and leaves the user on All Positions.
+          const balanceView = document.getElementById('positionBalanceView');
+          if (balanceView && !balanceView.hidden && !event.state?.navaaBalance) {
+            closePositionBalanceView();
+          }
+
+          // Only switch pages when the history entry represents a different
+          // NAVAA page. This preserves the current All Positions scroll spot.
           const pageName = event.state?.navaaPage;
-          if (pageName && ['dashboard','earn','refer','exchange','positions','claim','history'].includes(pageName)) {
+          const currentPage = document.querySelector('.app-page.active')?.id
+            ?.replace('page', '').toLowerCase();
+          if (pageName && ['dashboard','earn','refer','exchange','positions','claim','history'].includes(pageName)
+              && pageName !== currentPage) {
             showPage(pageName, true);
           }
         });
@@ -1431,14 +1440,29 @@ if (referralInput) {
   }
 
   let selectedPositionHolding = null;
+  let positionBalanceCloseTimer = null;
+
+  function closePositionBalanceView() {
+    const balanceView = $("positionBalanceView");
+    if (!balanceView || balanceView.hidden) return;
+    if (positionBalanceCloseTimer) window.clearTimeout(positionBalanceCloseTimer);
+    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
+    void balanceView.offsetWidth;
+    balanceView.classList.add("is-balance-leaving");
+    positionBalanceCloseTimer = window.setTimeout(() => {
+      balanceView.hidden = true;
+      balanceView.classList.remove("is-balance-leaving");
+      selectedPositionHolding = null;
+      positionBalanceCloseTimer = null;
+    }, 500);
+  }
 
   function showPositionBalance(holding) {
-    const overview = $("positionsOverviewContent");
     const balanceView = $("positionBalanceView");
     const balanceAmount = $("positionBalanceAmount");
     const redeemButton = $("positionBalanceRedeemBtn");
     const status = $("positionBalanceStatus");
-    if (!overview || !balanceView || !balanceAmount) return;
+    if (!balanceView || !balanceAmount || !holding) return;
 
     selectedPositionHolding = holding;
     balanceAmount.textContent = holding.principal;
@@ -1460,26 +1484,29 @@ if (referralInput) {
           : "Your NAVAA remains locked until the 1,825-day period is complete.";
     }
 
-    balanceView.hidden = false;
+    if (positionBalanceCloseTimer) {
+      window.clearTimeout(positionBalanceCloseTimer);
+      positionBalanceCloseTimer = null;
+    }
+    if (balanceView.hidden) {
+      history.pushState(
+        { ...(history.state || {}), navaaPage: "positions", navaaBalance: true },
+        "",
+        location.href
+      );
+      balanceView.hidden = false;
+    }
     balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
     void balanceView.offsetWidth;
     balanceView.classList.add("is-balance-entering");
-    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   $("positionBalanceBackBtn")?.addEventListener("click", () => {
-    const overview = $("positionsOverviewContent");
-    const balanceView = $("positionBalanceView");
-    if (!overview || !balanceView) return;
-    balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
-    void balanceView.offsetWidth;
-    balanceView.classList.add("is-balance-leaving");
-    window.setTimeout(() => {
-      balanceView.hidden = true;
-      balanceView.classList.remove("is-balance-leaving");
-      selectedPositionHolding = null;
-    }, 500);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (history.state?.navaaBalance) {
+      history.back();
+    } else {
+      closePositionBalanceView();
+    }
   });
 
   $("positionBalanceRedeemBtn")?.addEventListener("click", async () => {
