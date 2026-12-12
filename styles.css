@@ -6418,3 +6418,36 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pagePositions .positions-holding-details{animation:none}
  #pagePositions .positions-holding-card{transition:none}
 }
+
+
+/* 2026-12-12: All Positions balance spacing and holding-card value hierarchy */
+#pagePositions .positions-balance-card{
+  padding-left:clamp(16px,2.2vw,22px);
+  padding-right:clamp(16px,2.2vw,22px);
+}
+#pagePositions .positions-holding-toggle .positions-asset-name strong{
+  font-weight:500;
+}
+#pagePositions .positions-holding-amount-wrap{
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  gap:3px;min-width:0;max-width:100%;text-align:right;
+}
+#pagePositions .positions-holding-toggle .positions-asset-total{
+  font-size:16px;font-weight:450;line-height:1.2;letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+#pagePositions .positions-holding-usdt{
+  display:block;color:var(--muted);font-size:11px;font-weight:400;
+  line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+[data-theme="light"] #pagePositions .positions-holding-usdt{color:#788596}
+@media(max-width:600px){
+  #pagePositions .positions-balance-card{padding-left:14px;padding-right:14px}
+  #pagePositions .positions-holding-toggle .positions-asset-total{font-size:15px;font-weight:450}
+  #pagePositions .positions-holding-usdt{font-size:10px}
+}
+@media(max-width:360px){
+  #pagePositions .positions-balance-card{padding-left:12px;padding-right:12px}
+  #pagePositions .positions-holding-toggle .positions-asset-total{font-size:14px}
+  #pagePositions .positions-holding-usdt{font-size:9px}
+}
