@@ -2445,7 +2445,7 @@ function bindWalletEvents() {
   const STAKE_ADDRESS = "0xE46E8b1AC4CDFAE9CF9d1D9B0BD6D1705CB5B8C9";
   const CHAIN_ID = 137n;
   const RECENT_FALLBACK_BLOCKS = 500000;
-  const LOG_CHUNK = 2000;
+  const LOG_CHUNK = 10000;
   const RPC_URLS = [
     "https://polygon.drpc.org",
     "https://polygon-bor-rpc.publicnode.com"
@@ -2469,7 +2469,7 @@ function bindWalletEvents() {
   let busy=false, refreshRunning=false, refreshTimer=null, lastRefreshAt=0;
   let canRefer=false;
 
-  function cacheKey(){return 'navaa_ref_history_v4_'+String(account||'').toLowerCase();}
+  function cacheKey(){return 'navaa_ref_history_v5_'+String(account||'').toLowerCase();}
   function persistHistoryCache(){
     if(!account||lastScannedBlock===null)return;
     try{
@@ -2675,7 +2675,12 @@ function bindWalletEvents() {
         const index=cursor++,[start,end]=ranges[index];
         const events=await scanRange(start,end);
         newStakes.push(...events.stakes);newWithdrawals.push(...events.withdrawals);
-        setText("referScanNote","Loading complete referral history… scanned through block "+end.toLocaleString()+".");
+        // Publish the results as each chunk completes; never leave the overview
+        // showing placeholder dashes while a full-history scan is still running.
+        const visibleStakes=cachedStakes.concat(newStakes);
+        const visibleWithdrawals=cachedWithdrawals.concat(newWithdrawals);
+        renderDashboardEvents(visibleStakes,visibleWithdrawals);
+        setText("referScanNote","Loading referral history… scanned through block "+end.toLocaleString()+".");
       }
     });
     await Promise.all(workers);
@@ -2763,13 +2768,13 @@ function bindWalletEvents() {
         status("Referral dashboard updated from Polygon Mainnet.");
       }catch(error){
         console.error("NAVAA referral history scan failed:",error);
-        setText("referLifetimeEarned","History unavailable");
-        setText("referTotalCount","—");
-        setText("referWithdrawn","History unavailable");
-        emptyTable("Referral event history could not be loaded. Available rewards above are still read from the contract.");
+        // Keep any verified events already retrieved visible. A failed RPC
+        // must not reset the overview back to placeholder dashes.
+        renderDashboardEvents(cachedStakes,cachedWithdrawals);
+        emptyTable("Some referral history could not be loaded. The totals shown may be incomplete until the next successful scan.");
         const box=$("referHistoryList");if(box)box.replaceChildren(make("div","refer-empty","Referral history is temporarily unavailable. Please retry."));
-        setText("referScanNote","Polygon RPC failed to return referral event history. The claimable balance is independently read from the staking contract.");
-        status("Available balance loaded, but referral history needs another RPC attempt.",true);
+        setText("referScanNote","Referral history scan was interrupted by the Polygon RPC. Showing verified events retrieved so far; totals may be incomplete.");
+        status("Referral history scan interrupted. Displaying retrieved events; retrying on next refresh.",true);
       }
       lastRefreshAt=Date.now();
     }catch(error){
