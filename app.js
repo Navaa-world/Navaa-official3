@@ -2469,7 +2469,7 @@ function bindWalletEvents() {
   let busy=false, refreshRunning=false, refreshTimer=null, lastRefreshAt=0;
   let canRefer=false;
 
-  function cacheKey(){return 'navaa_ref_history_v2_'+String(account||'').toLowerCase();}
+  function cacheKey(){return 'navaa_ref_history_v3_'+String(account||'').toLowerCase();}
   function persistHistoryCache(){
     if(!account||lastScannedBlock===null)return;
     try{
@@ -2592,26 +2592,26 @@ function bindWalletEvents() {
 
   async function findDeploymentBlock(){
     if(deploymentBlock!==null)return deploymentBlock;
-    const latest=await eventProvider.getBlockNumber();
-    let low=0,high=latest;
-    try{
-      // Binary-search the first block containing the deployed contract.
-      const latestCode=await eventProvider.getCode(STAKE_ADDRESS,latest);
-      if(!latestCode||latestCode==="0x")throw new Error("Staking contract code was not found.");
-      while(low<high){
-        const mid=Math.floor((low+high)/2);
-        const code=await eventProvider.getCode(STAKE_ADDRESS,mid);
-        if(code&&code!=="0x")high=mid;else low=mid+1;
-      }
-      deploymentBlock=low;
-      historyStart=low;
-      deploymentBlockKnown=true;
-    }catch(error){
-      console.warn("Could not determine contract deployment block; using recent history window.",error);
-      deploymentBlock=Math.max(0,latest-RECENT_FALLBACK_BLOCKS);
-      historyStart=deploymentBlock;
-      deploymentBlockKnown=false;
+    let lastError=null;
+    for(const p of eventProviders){
+      try{
+        const latest=await p.getBlockNumber();
+        const latestCode=await p.getCode(STAKE_ADDRESS,latest);
+        if(!latestCode||latestCode==="0x")throw new Error("Staking contract code was not found.");
+        let low=0,high=latest;
+        while(low<high){
+          const mid=Math.floor((low+high)/2);
+          const code=await p.getCode(STAKE_ADDRESS,mid);
+          if(code&&code!=="0x")high=mid;else low=mid+1;
+        }
+        deploymentBlock=low;historyStart=low;deploymentBlockKnown=true;eventProvider=p;
+        return deploymentBlock;
+      }catch(error){lastError=error;console.warn("Deployment-block lookup failed on a Polygon RPC; trying another.",error);}
     }
+    // Never silently skip older referrals: if historical code lookup is unavailable,
+    // scan from genesis and let the adaptive log scanner find every matching event.
+    console.warn("Using a full-chain referral event scan because deployment lookup failed.",lastError);
+    deploymentBlock=0;historyStart=0;deploymentBlockKnown=false;
     return deploymentBlock;
   }
 
@@ -2626,13 +2626,22 @@ function bindWalletEvents() {
 
   async function scanRange(from,to){
     const accountTopic=ethers.zeroPadValue(account,32).toLowerCase();
-    const [stakeLogs,withdrawLogs]=await Promise.all([
-      queryLogs({address:STAKE_ADDRESS,fromBlock:from,toBlock:to,topics:[STAKED_TOPIC,null,null,accountTopic]}),
-      queryLogs({address:STAKE_ADDRESS,fromBlock:from,toBlock:to,topics:[WITHDRAW_TOPIC,accountTopic]})
-    ]);
-    const stakes=stakeLogs.map(log=>({parsed:iface.parseLog(log),blockNumber:log.blockNumber,transactionHash:log.transactionHash,logIndex:log.index??log.logIndex}));
-    const withdrawals=withdrawLogs.map(log=>({parsed:iface.parseLog(log),blockNumber:log.blockNumber,transactionHash:log.transactionHash,logIndex:log.index??log.logIndex}));
-    return {stakes,withdrawals};
+    try{
+      const [stakeLogs,withdrawLogs]=await Promise.all([
+        queryLogs({address:STAKE_ADDRESS,fromBlock:from,toBlock:to,topics:[STAKED_TOPIC,null,null,accountTopic]}),
+        queryLogs({address:STAKE_ADDRESS,fromBlock:from,toBlock:to,topics:[WITHDRAW_TOPIC,accountTopic]})
+      ]);
+      const stakes=stakeLogs.map(log=>({parsed:iface.parseLog(log),blockNumber:log.blockNumber,transactionHash:log.transactionHash,logIndex:log.index??log.logIndex}));
+      const withdrawals=withdrawLogs.map(log=>({parsed:iface.parseLog(log),blockNumber:log.blockNumber,transactionHash:log.transactionHash,logIndex:log.index??log.logIndex}));
+      return {stakes,withdrawals};
+    }catch(error){
+      if(from>=to)throw error;
+      // RPC providers often cap eth_getLogs range or response size. Split and retry
+      // instead of abandoning the entire referral history scan.
+      const mid=Math.floor((from+to)/2);
+      const left=await scanRange(from,mid),right=await scanRange(mid+1,to);
+      return {stakes:left.stakes.concat(right.stakes),withdrawals:left.withdrawals.concat(right.withdrawals)};
+    }
   }
 
   async function loadAllReferralEvents(){
@@ -2647,12 +2656,12 @@ function bindWalletEvents() {
     for(let start=from;start<=latest;start+=LOG_CHUNK)ranges.push([start,Math.min(start+LOG_CHUNK-1,latest)]);
     let cursor=0;
     const newStakes=[],newWithdrawals=[];
-    const workers=Array.from({length:6},async()=>{
+    const workers=Array.from({length:3},async()=>{
       while(cursor<ranges.length){
         const index=cursor++,[start,end]=ranges[index];
         const events=await scanRange(start,end);
         newStakes.push(...events.stakes);newWithdrawals.push(...events.withdrawals);
-        setText("referScanNote","Loading full referral history… scanned through block "+end.toLocaleString()+".");
+        setText("referScanNote","Loading complete referral history… scanned through block "+end.toLocaleString()+".");
       }
     });
     await Promise.all(workers);
@@ -2875,16 +2884,7 @@ function bindWalletEvents() {
     document.querySelectorAll('[data-page-target="refer"]').forEach(button=>{
       button.addEventListener("click",()=>setTimeout(()=>{if(account)refresh();},350));
     });
-    if(window.ethereum?.on){
-      window.ethereum.on("accountsChanged",async()=>{
-        account=null;signer=null;readContract=null;writeContract=null;canRefer=false;
-        eventProviders=[];eventProvider=null;deploymentBlock=null;historyStart=null;deploymentBlockKnown=false;
-        lastScannedBlock=null;cachedStakes=[];cachedWithdrawals=[];
-        try{if(await connectWallet()){updateLink();await refresh();}else reset();}
-        catch(error){reset();status(error.message||"Wallet account changed.",true);}
-      });
-      window.ethereum.on("chainChanged",()=>location.reload());
-    }
+    // Wallet lifecycle listeners are registered once in init().
   }
 
   async function handleReferralWalletChange(){
