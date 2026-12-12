@@ -6284,24 +6284,39 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 }
 
 
-/* 2026-12-12: Smooth 500ms right-to-left Position Balance transition */
+/* 2026-12-12: Binance-style full-width Balance panel, 500ms right-side transition */
 #pagePositions #positionsOverviewContent,
 #pagePositions #positionBalanceView{will-change:transform,opacity}
 #pagePositions #positionBalanceView.is-balance-entering{
   animation:positionBalanceSlideIn .5s cubic-bezier(.22,.61,.36,1) both;
 }
-#pagePositions #positionsOverviewContent.is-balance-entering{
+#pagePositions #positionBalanceView.is-balance-leaving{
+  animation:positionBalanceSlideOut .5s cubic-bezier(.22,.61,.36,1) both;
+}
+#pagePositions #positionsOverviewContent.is-balance-leaving{
   animation:positionOverviewSlideOut .5s cubic-bezier(.22,.61,.36,1) both;
 }
-@keyframes positionBalanceSlideIn{
-  from{transform:translateX(32px);opacity:0}
-  to{transform:translateX(0);opacity:1}
+#pagePositions #positionsOverviewContent.is-balance-entering{
+  animation:positionOverviewSlideIn .5s cubic-bezier(.22,.61,.36,1) both;
 }
-@keyframes positionOverviewSlideOut{
-  from{transform:translateX(0);opacity:1}
-  to{transform:translateX(-32px);opacity:0}
+#pagePositions .position-balance-status{margin:14px 2px 22px;color:var(--muted);font-size:13px;line-height:1.5}
+#pagePositions .position-balance-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+#pagePositions .position-balance-action{min-height:48px;padding:12px 18px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-weight:600;transition:background .2s ease,border-color .2s ease,opacity .2s ease}
+#pagePositions .position-balance-redeem{background:var(--surface2);color:var(--text)}
+#pagePositions .position-balance-subscribe{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+#pagePositions .position-balance-action:disabled{opacity:.42;cursor:not-allowed}
+#pagePositions .position-balance-action:not(:disabled):active{transform:scale(.985)}
+@keyframes positionBalanceSlideIn{from{transform:translateX(100%);opacity:.75}to{transform:translateX(0);opacity:1}}
+@keyframes positionBalanceSlideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:.75}}
+@keyframes positionOverviewSlideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(-18%);opacity:0}}
+@keyframes positionOverviewSlideIn{from{transform:translateX(-18%);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(max-width:600px){
+ #pagePositions .position-balance-actions{gap:9px}
+ #pagePositions .position-balance-action{min-height:46px;padding:11px 10px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  #pagePositions #positionBalanceView.is-balance-entering,
-  #pagePositions #positionsOverviewContent.is-balance-entering{animation-duration:.01ms}
+ #pagePositions #positionBalanceView.is-balance-entering,
+ #pagePositions #positionBalanceView.is-balance-leaving,
+ #pagePositions #positionsOverviewContent.is-balance-entering,
+ #pagePositions #positionsOverviewContent.is-balance-leaving{animation-duration:.01ms}
 }
