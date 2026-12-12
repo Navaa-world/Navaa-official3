@@ -1468,10 +1468,6 @@ if (referralInput) {
     details.hidden = true;
     for (const holding of holdings) {
       const item = createElement("article", "positions-asset-detail");
-      const top = createElement("div", "positions-asset-detail-top");
-      top.append(createElement("strong", "", "Position #" + holding.number),
-        createElement("span", "positions-asset-status " + holding.statusClass, holding.status));
-
       const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row");
       const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
       lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
@@ -1494,7 +1490,7 @@ if (referralInput) {
       cumulative.dataset.withdrawn = String(holding.withdrawn);
       interestRow.append(createElement("span", "positions-asset-metric-label", "Cumulative Interest"), cumulative);
 
-      item.append(top, lockedRow, aprRow, interestRow);
+      item.append(lockedRow, aprRow, interestRow);
       details.appendChild(item);
     }
     toggle.addEventListener("click", () => {
