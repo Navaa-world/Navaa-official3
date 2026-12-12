@@ -6766,3 +6766,53 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   #pageEarn .earn-page{padding-top:3px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   #pageEarn .earn-section-header{min-height:36px;margin-bottom:4px}
 }
+
+
+/* 2026-12-12: Exchange — premium Trade Terminal heading and clearer token controls */
+#pageExchange .ex-card-heading > div{
+  display:flex;
+  min-width:0;
+}
+#pageExchange .ex-card-heading .ex-section-kicker{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  color:var(--text);
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:1.45px;
+  line-height:1.25;
+}
+#pageExchange .ex-card-heading .ex-section-kicker::after{
+  content:"";
+  display:block;
+  width:100%;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg,#8b6415 0%,#f0b90b 38%,#ffe18a 68%,#b78318 100%);
+  box-shadow:0 1px 7px rgba(240,185,11,.28);
+}
+#pageExchange .ex-token-choice,
+#pageExchange .ex-token-choice strong{
+  font-size:16px;
+}
+#pageExchange .ex-token-symbol,
+#pageExchange img.ex-token-symbol-navaa{
+  width:27px;
+  height:27px;
+  flex-basis:27px;
+}
+#pageExchange .ex-token-symbol-pol svg{width:19px;height:19px}
+#pageExchange #exMaxBtn{font-size:13px}
+@media(max-width:520px){
+  #pageExchange .ex-card-heading .ex-section-kicker{font-size:12px}
+  #pageExchange .ex-token-choice,
+  #pageExchange .ex-token-choice strong{font-size:15px}
+  #pageExchange .ex-token-symbol,
+  #pageExchange img.ex-token-symbol-navaa{
+    width:25px;height:25px;flex-basis:25px;
+  }
+  #pageExchange .ex-token-symbol-pol svg{width:18px;height:18px}
+  #pageExchange #exMaxBtn{font-size:12px}
+}
