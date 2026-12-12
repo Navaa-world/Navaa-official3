@@ -2937,6 +2937,26 @@ function bindWalletEvents() {
     setText("referLinkStatus","Opening WhatsApp. Select a contact or group.");
   }
 
+  function shareToPlatform(platform){
+    const url=linkValue();
+    if(!url){setText("referLinkStatus",account?"Complete your first NAVAA stake to unlock your referral link.":"Connect your wallet first.");return;}
+    const message="Join me on NAVAA and use my referral link: "+url;
+    const encodedUrl=encodeURIComponent(url),encodedText=encodeURIComponent(message);
+    const destinations={
+      telegram:"https://t.me/share/url?url="+encodedUrl+"&text="+encodedText,
+      whatsapp:"https://wa.me/?text="+encodedText,
+      x:"https://twitter.com/intent/tweet?text="+encodedText,
+      facebook:"https://www.facebook.com/sharer/sharer.php?u="+encodedUrl
+    };
+    if(platform==="instagram"){
+      openShare("https://www.instagram.com/");
+      copyLink();
+      setText("referLinkStatus","Referral link copied. Paste it into your Instagram post, story or message.");
+      return;
+    }
+    if(destinations[platform])openShare(destinations[platform]);
+  }
+
   async function waitForMainWallet(){
     for(let i=0;i<40;i++){
       try{if(await connectWallet()){updateLink();await refresh();return true;}}
@@ -2949,6 +2969,9 @@ function bindWalletEvents() {
   function bind(){
     $("referCopyBtn")?.addEventListener("click",copyLink);
     $("referShareBtn")?.addEventListener("click",shareLink);
+    document.querySelectorAll("[data-refer-social]").forEach(button=>{
+      button.addEventListener("click",()=>shareToPlatform(button.dataset.referSocial));
+    });
     $("referWithdrawBtn")?.addEventListener("click",withdraw);
     $("referMaxBtn")?.addEventListener("click",setMax);
     $("referWithdrawAmount")?.addEventListener("input",()=>{
