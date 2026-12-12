@@ -6574,3 +6574,86 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(max-width:380px){
   #pageEarn .earn-stake-panel{padding:10px 5px 14px}
 }
+
+
+/* 2026-12-12: Earn information tabs and persistent transaction actions */
+#pageEarn .earn-info-accordions{
+  display:flex;flex-direction:column;min-width:0;width:100%;
+  margin:18px 0 0;border:0;gap:0;
+}
+#pageEarn .earn-info-radio{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+#pageEarn .earn-info-tabs{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;min-height:45px;border-bottom:1px solid var(--line);
+}
+#pageEarn .earn-info-tab{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:45px;padding:0 10px;color:var(--muted);
+  font-size:13px;font-weight:600;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:color .2s ease;
+}
+#pageEarn .earn-info-tab-indicator{
+  position:absolute;left:0;bottom:-1px;width:50%;height:3px;
+  border-radius:3px 3px 0 0;background:var(--accent);
+  transform:translateX(0);transition:transform .28s cubic-bezier(.2,.75,.25,1);
+  box-shadow:0 0 10px rgba(24,214,197,.28);
+}
+#pageEarn #earnInfoRules:checked ~ .earn-info-tabs .earn-info-tab-indicator{transform:translateX(100%)}
+#pageEarn #earnInfoSummary:checked ~ .earn-info-tabs label[for="earnInfoSummary"],
+#pageEarn #earnInfoRules:checked ~ .earn-info-tabs label[for="earnInfoRules"]{color:var(--text);font-weight:750}
+#pageEarn .earn-info-content{
+  display:none;min-width:0;max-height:clamp(145px,calc(100dvh - 405px),520px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:14px 3px 18px;color:var(--muted);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+#pageEarn #earnInfoSummary:checked ~ .earn-info-summary-content,
+#pageEarn #earnInfoRules:checked ~ .earn-info-rules-content{display:block}
+#pageEarn .earn-info-content ul{display:grid;gap:10px;margin:0;padding:0 0 0 18px}
+#pageEarn .earn-info-content li{padding-left:2px;overflow-wrap:anywhere}
+#pageEarn .earn-info-content li::marker{color:var(--accent)}
+#pageEarn .earn-info-content strong{color:var(--text);font-weight:700}
+#pageEarn .earn-info-content em{color:var(--accent);font-style:normal;font-weight:700}
+#pageEarn .earn-info-note{margin:12px 0 0;padding:9px 11px;border-left:2px solid var(--accent);background:rgba(24,214,197,.055);color:var(--muted);font-size:10px;line-height:1.5}
+#pageEarn .earn-stake-panel .earn-action-buttons{
+  position:fixed;left:12px;right:12px;
+  bottom:calc(74px + max(8px,env(safe-area-inset-bottom)));
+  z-index:2050;width:auto;margin:0;padding:9px;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  border:1px solid var(--line);border-radius:13px;
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+#pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{
+  min-height:50px;padding:10px 12px;font-size:15px;font-weight:750;
+}
+#pageEarn .earn-page{padding-bottom:calc(155px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+  #pageEarn .earn-info-accordions{margin-top:14px}
+  #pageEarn .earn-info-tab{min-height:43px;font-size:13px}
+  #pageEarn .earn-info-content{max-height:clamp(135px,calc(100dvh - 385px),430px);padding-top:12px}
+  #pageEarn .earn-info-content ul{gap:8px}
+  #pageEarn .earn-stake-panel .earn-action-buttons{
+    left:10px;right:10px;bottom:calc(74px + max(6px,env(safe-area-inset-bottom)));
+    gap:8px;padding:8px;
+  }
+  #pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{min-height:48px;font-size:14px}
+}
+@media(max-width:380px){
+  #pageEarn .earn-stake-panel .earn-action-buttons{left:8px;right:8px;gap:7px;padding:7px}
+  #pageEarn .earn-stake-panel .earn-action-buttons .earn-btn{font-size:13px}
+  #pageEarn .earn-info-content{max-height:clamp(125px,calc(100dvh - 365px),390px)}
+}
+body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
+  bottom:calc(var(--earn-keyboard-inset,0px) + max(8px,env(safe-area-inset-bottom)));
+}
+[data-theme="light"] #pageEarn .earn-stake-panel .earn-action-buttons{
+  box-shadow:0 8px 28px rgba(20,33,58,.14);
+}
+@media(prefers-reduced-motion:reduce){
+  #pageEarn .earn-info-tab-indicator{transition:none}
+}
