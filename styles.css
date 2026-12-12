@@ -6927,3 +6927,66 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   #pageRefer .refer-token-mark{width:34px;height:34px;flex-basis:34px}
   #pageRefer .refer-token-mark img{width:26px;height:26px}
 }
+
+
+/* 2026-12-12: Refer — Binance-style MAX inside amount field and Claim beside it */
+#pageRefer .refer-reward-balance span{
+  font-size:15px;
+  font-weight:450;
+}
+#pageRefer .refer-claim-row{
+  display:flex;
+  align-items:stretch;
+  gap:10px;
+  min-width:0;
+}
+#pageRefer .refer-claim-row .refer-amount-row{
+  flex:1 1 auto;
+  min-width:0;
+  position:relative;
+}
+#pageRefer .refer-claim-row .refer-amount-row input{
+  width:100%;
+  padding-right:68px;
+}
+#pageRefer .refer-claim-row .refer-amount-row button{
+  position:absolute;
+  top:50%;
+  right:9px;
+  transform:translateY(-50%);
+  min-width:0;
+  height:30px;
+  padding:0 9px;
+  border:0;
+  border-radius:6px;
+  background:rgba(24,214,197,.13);
+  color:var(--rf-accent);
+  font-size:11px;
+  font-weight:800;
+}
+#pageRefer .refer-claim-row .refer-withdraw-btn{
+  flex:0 0 112px;
+  width:112px;
+  min-height:46px;
+  height:46px;
+  margin:0;
+  border-radius:10px;
+  white-space:nowrap;
+}
+@media(max-width:560px){
+  #pageRefer .refer-claim-row{gap:8px}
+  #pageRefer .refer-claim-row .refer-withdraw-btn{
+    flex-basis:96px;
+    width:96px;
+    min-height:45px;
+    height:45px;
+  }
+}
+@media(max-width:360px){
+  #pageRefer .refer-claim-row .refer-withdraw-btn{
+    flex-basis:82px;
+    width:82px;
+  }
+  #pageRefer .refer-claim-row .refer-amount-row input{padding-right:62px}
+  #pageRefer .refer-claim-row .refer-amount-row button{right:7px;padding:0 7px}
+}
