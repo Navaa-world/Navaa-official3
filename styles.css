@@ -7319,3 +7319,10 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
 @media(prefers-reduced-motion:reduce){
   #pageRefer .refer-action-row button,#pageRefer .refer-social-btn{transition:none}
 }
+
+#pageRefer .refer-social-btn:disabled{
+  opacity:.38;
+  cursor:not-allowed;
+  transform:none;
+  filter:none;
+}
