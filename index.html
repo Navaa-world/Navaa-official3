@@ -587,6 +587,29 @@
             </button>
           </section>
 
+          <section class="positions-reward-summary" aria-label="Staking reward summary">
+            <article class="positions-reward-stat positions-reward-generated">
+              <div class="positions-reward-stat-heading">
+                <span class="positions-reward-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+                </span>
+                <span>Total Generated Reward</span>
+              </div>
+              <strong id="positionsTotalGeneratedReward">— NAVAA</strong>
+              <small>Unclaimed rewards across all positions</small>
+            </article>
+            <article class="positions-reward-stat positions-reward-claimed">
+              <div class="positions-reward-stat-heading">
+                <span class="positions-reward-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 6.5h13.5A2.5 2.5 0 0 1 20 9v9H6.5A2.5 2.5 0 0 1 4 15.5v-9Z"/><path d="M4 8.5h13.5M15.5 13h.01M8 3h10a2 2 0 0 1 2 2v4"/><path d="m9 14 2 2 4-4"/></svg>
+                </span>
+                <span>Total Claimed Reward</span>
+              </div>
+              <strong id="positionsTotalClaimedReward">— NAVAA</strong>
+              <small>Net NAVAA rewards received</small>
+            </article>
+          </section>
+
           <section class="positions-holding-section" aria-labelledby="positionsHoldingTitle">
             <h2 id="positionsHoldingTitle">My Holding Status</h2>
             <div id="positionsHoldingStatus"><div class="positions-assets-empty">Connect wallet to view your holdings.</div></div>
@@ -635,7 +658,7 @@
           JAVASCRIPT : Wallet Balance 
     ===============================================--->
     <!-- Application logic moved to app.js -->
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=36"></script>
   <script src="exchange.js?v=3"></script>
 </body>
 </html>
