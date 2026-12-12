@@ -1566,10 +1566,55 @@ if (referralInput) {
   let selectedPositionHolding = null;
   let positionBalanceCloseTimer = null;
 
+  let positionBalanceLiveTimer = null;
+
+  function formatPositionDate(timestamp) {
+    const date = new Date(Number(timestamp) * 1000);
+    if (!Number.isFinite(date.getTime())) return "—";
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "2-digit", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", hour12: true
+    }).format(date);
+  }
+
+  function updatePositionBalanceLive() {
+    const holding = selectedPositionHolding;
+    if (!holding) return;
+    const now = Math.floor(Date.now() / 1000);
+    const started = Number(holding.startedAt);
+    const unlocksAt = Number(holding.unlocksAt);
+    const end = Math.min(now, unlocksAt);
+    const elapsed = Math.max(0, end - started);
+    const elapsedDays = Math.min(1825, Math.floor(Math.max(0, now - started) / 86400) + 1);
+    const progress = Math.max(0, Math.min(100, ((end - started) / (1825 * 86400)) * 100));
+    try {
+      const principal = BigInt(holding.principalRaw || "0");
+      const baseReward = BigInt(holding.cumulativeRaw || "0");
+      const baseTime = Number(holding.liveBaseTime || now);
+      const rewardElapsed = BigInt(Math.max(0, Math.min(end, now) - baseTime));
+      const rewardGrowth = principal * DAILY_RATE * rewardElapsed / (10n ** 18n * 86400n);
+      const rewardText = formatAmount(baseReward + rewardGrowth, 10);
+      const rewardNode = $("positionBalanceRewardAmount");
+      if (rewardNode) rewardNode.textContent = rewardText + " NAVAA";
+    } catch (error) {
+      console.warn("NAVAA position reward display failed:", error);
+    }
+    const period = $("positionBalancePeriod");
+    if (period) period.textContent = "Day " + elapsedDays + " of 1825";
+    const fill = $("positionBalanceTimelineFill");
+    if (fill) fill.style.width = progress.toFixed(4) + "%";
+    const timeline = $("positionBalanceTimeline");
+    if (timeline) timeline.setAttribute("aria-valuenow", String(Math.round(progress)));
+  }
+
   function closePositionBalanceView() {
     const balanceView = $("positionBalanceView");
     if (!balanceView || balanceView.hidden) return;
     if (positionBalanceCloseTimer) window.clearTimeout(positionBalanceCloseTimer);
+    if (positionBalanceLiveTimer) {
+      window.clearInterval(positionBalanceLiveTimer);
+      positionBalanceLiveTimer = null;
+    }
     balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
     void balanceView.offsetWidth;
     balanceView.classList.add("is-balance-leaving");
@@ -1589,7 +1634,11 @@ if (referralInput) {
     if (!balanceView || !balanceAmount || !holding) return;
 
     selectedPositionHolding = holding;
-    balanceAmount.textContent = holding.principal;
+    balanceAmount.textContent = holding.principal + " NAVAA";
+    const startDate = $("positionBalanceStartDate");
+    const endDate = $("positionBalanceEndDate");
+    if (startDate) startDate.textContent = formatPositionDate(holding.startedAt);
+    if (endDate) endDate.textContent = formatPositionDate(holding.unlocksAt);
     if (redeemButton) {
       const unlocked = !holding.withdrawn && currentTime() >= BigInt(holding.unlocksAt);
       redeemButton.disabled = !unlocked || busy;
@@ -1612,6 +1661,9 @@ if (referralInput) {
       window.clearTimeout(positionBalanceCloseTimer);
       positionBalanceCloseTimer = null;
     }
+    if (positionBalanceLiveTimer) window.clearInterval(positionBalanceLiveTimer);
+    updatePositionBalanceLive();
+    positionBalanceLiveTimer = window.setInterval(updatePositionBalanceLive, 1000);
     if (balanceView.hidden) {
       history.pushState(
         { ...(history.state || {}), navaaPage: "positions", navaaBalance: true },
