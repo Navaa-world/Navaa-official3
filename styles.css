@@ -6323,3 +6323,21 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pagePositions #positionBalanceView.is-balance-entering,
  #pagePositions #positionBalanceView.is-balance-leaving{animation-duration:.01ms}
 }
+
+
+/* 2026-12-12: All Positions currency selector and approximate INR value */
+#pagePositions .positions-balance-label{font-size:15px;font-weight:400;color:#dce4f2}
+[data-theme="light"] #pagePositions .positions-balance-label{color:#526174}
+#pagePositions .positions-balance-value{display:flex;align-items:flex-end;gap:9px;min-width:0}
+#pagePositions #allPositionsTotalStaked{min-width:0;overflow-wrap:anywhere}
+#pagePositions .positions-currency-picker{position:relative;flex:0 0 auto;margin-bottom:4px}
+#pagePositions .positions-currency-button{display:inline-flex;align-items:center;gap:5px;padding:3px 2px;border:0;background:transparent;color:var(--text);font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;white-space:nowrap}
+#pagePositions .positions-currency-button svg{width:9px;height:6px;transition:transform .2s ease}
+#pagePositions .positions-currency-button[aria-expanded="true"] svg{transform:rotate(180deg)}
+#pagePositions .positions-currency-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;min-width:112px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.24)}
+#pagePositions .positions-currency-menu[hidden]{display:none!important}
+#pagePositions .positions-currency-menu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--text);font-size:12px;text-align:left;cursor:pointer}
+#pagePositions .positions-currency-menu button:hover,#pagePositions .positions-currency-menu button.is-selected{background:var(--surface2)}
+#pagePositions .positions-currency-tick{min-width:12px;color:var(--accent);font-weight:700;text-align:right}
+#pagePositions .positions-balance-approx{margin-top:3px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.4;font-variant-numeric:tabular-nums}
+@media(max-width:600px){#pagePositions .positions-balance-label{font-size:13px}#pagePositions .positions-currency-button{font-size:12px}#pagePositions .positions-balance-approx{font-size:11px}}
