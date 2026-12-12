@@ -6990,3 +6990,23 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
   #pageRefer .refer-claim-row .refer-amount-row input{padding-right:62px}
   #pageRefer .refer-claim-row .refer-amount-row button{right:7px;padding:0 7px}
 }
+
+
+/* 2026-12-12: Refer Claim — match Binance Add Funds gold styling */
+#pageRefer .refer-claim-row .refer-withdraw-btn{
+  background:#FCD535;
+  color:#1E2329;
+  font-size:14px;
+  font-weight:500;
+}
+#pageRefer .refer-claim-row .refer-withdraw-btn:hover:not(:disabled){
+  background:#F0B90B;
+}
+#pageRefer .refer-claim-row .refer-withdraw-btn:disabled{
+  background:#FCD535;
+  color:#1E2329;
+  opacity:.48;
+}
+@media(max-width:560px){
+  #pageRefer .refer-claim-row .refer-withdraw-btn{font-size:14px;font-weight:500}
+}
