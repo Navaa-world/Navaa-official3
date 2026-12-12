@@ -1436,18 +1436,32 @@ if (referralInput) {
     const balanceAmount = $("positionBalanceAmount");
     if (!overview || !balanceView || !balanceAmount) return;
     balanceAmount.textContent = holding.principal;
-    overview.hidden = true;
+    overview.hidden = false;
     balanceView.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    overview.classList.remove("is-balance-entering");
+    balanceView.classList.remove("is-balance-entering");
+    void balanceView.offsetWidth;
+    overview.classList.add("is-balance-entering");
+    balanceView.classList.add("is-balance-entering");
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   $("positionBalanceBackBtn")?.addEventListener("click", () => {
     const overview = $("positionsOverviewContent");
     const balanceView = $("positionBalanceView");
     if (!overview || !balanceView) return;
-    balanceView.hidden = true;
     overview.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    balanceView.classList.remove("is-balance-entering");
+    overview.classList.remove("is-balance-entering");
+    void overview.offsetWidth;
+    overview.classList.add("is-balance-entering");
+    balanceView.classList.add("is-balance-entering");
+    window.setTimeout(() => {
+      balanceView.hidden = true;
+      balanceView.classList.remove("is-balance-entering");
+      overview.classList.remove("is-balance-entering");
+    }, 500);
+    window.scrollTo({ top: 0, behavior: "instant" });
   });
 
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
