@@ -1396,7 +1396,7 @@ if (referralInput) {
     });
   }
   $("positionsRedeemBtn")?.addEventListener("click", () => {
-    $("allPositionsList")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("positionsAssetAccordion")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("positionsBorrowBtn")?.addEventListener("click", () => {
     setText("allPositionsNote", "Borrow is coming soon. Your existing staking positions and contract functions are unchanged.");
@@ -1532,7 +1532,6 @@ if (referralInput) {
         return;
       }
       const claimedByPosition = new Map();
-      let historyNote = "Reward received totals use confirmed RewardClaimed events from the recent 500,000-block scan.";
       try {
         const latestBlock = await provider.getBlockNumber();
         const fromBlock = Math.max(0, latestBlock - HISTORY_BLOCK_WINDOW);
@@ -1543,7 +1542,6 @@ if (referralInput) {
           claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
         }
       } catch (eventError) {
-        historyNote = "Reward received totals could not be indexed by this RPC. Current reward previews are still read directly from the contract.";
         console.warn("NAVAA claimed reward index unavailable:", eventError);
       }
       const now = currentTime();
@@ -1587,96 +1585,12 @@ if (referralInput) {
           statusClass: withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-active"
         });
 
-        const card = createElement("article", "account-position-card navaa-position-card");
-        const cardMain = createElement("div", "navaa-position-main");
-        const leftColumn = createElement("div", "navaa-position-left");
-        const identity = createElement("div", "account-position-identity navaa-position-identity");
-        const number = createElement("span", "position-number-badge", "#" + (i + 1n));
-        const logo = createElement("img", "position-token-logo");
-        logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
-        logo.alt = "NAVAA";
-        identity.append(number, logo);
-        const principalInfo = createElement("div", "position-principal-info");
-        principalInfo.append(createElement("span", "account-position-kicker", "PRINCIPAL STAKED"),
-          createElement("strong", "position-principal-value", formatAmount(principal) + " NAVAA"));
-        const dates = createElement("div", "position-date-lines");
-        dates.append(createElement("span", "", "▦  Staked on: " + formatDate(started)),
-          createElement("span", "", "◷  Unlock on: " + formatDate(unlocksAt)));
-        principalInfo.appendChild(dates);
-        const status = createElement("span", "account-position-status " + (withdrawn ? "is-complete" : remaining === 0n ? "is-unlocked" : "is-locked"),
-          withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : "Active");
-        leftColumn.append(identity, principalInfo, status);
-
-        const timeBlock = createElement("div", "position-time-block");
-        timeBlock.append(createElement("span", "position-detail-label", "◷  TIME REMAINING"),
-          createElement("strong", "position-time-value", withdrawn ? "Withdrawn" : remaining === 0n ? "Unlocked" : daysLeft + " Days"),
-          createElement("span", "position-time-sub", remaining > 0n ? hoursLeft + " hours remaining" : "Lock period completed"));
-
-        const rewardBlock = createElement("div", "position-reward-block");
-        const pending = createElement("div", "position-reward-item");
-        pending.append(createElement("span", "position-detail-label", "🎁  PENDING REWARD"),
-          createElement("strong", "", formatAmount(reward)),
-          createElement("small", "", "NAVAA"));
-        const claimedItem = createElement("div", "position-reward-item position-claimed-item");
-        claimedItem.append(createElement("span", "position-detail-label", "✓  CLAIMED REWARD"),
-          createElement("strong", "", formatAmount(claimed)),
-          createElement("small", "", "NAVAA"));
-        rewardBlock.append(pending, claimedItem);
-        cardMain.append(leftColumn, timeBlock, rewardBlock);
-        card.appendChild(cardMain);
-
-        const progressWrap = createElement("div", "account-lock-progress position-progress");
-        const progressMeta = createElement("div", "account-lock-progress-meta");
-        progressMeta.append(createElement("span", "", "1825-day lock progress"), createElement("strong", "", Math.round(progress) + "%"));
-        const track = createElement("div", "account-lock-track");
-        const fill = createElement("span");
-        fill.style.width = progress + "%";
-        track.appendChild(fill);
-        progressWrap.append(progressMeta, track);
-        card.appendChild(progressWrap);
-
-        const actions = createElement("div", "position-card-actions");
-        const withdrawBtn = createElement("button", "position-action-btn position-withdraw-btn", "Withdrawal");
-        withdrawBtn.type = "button";
-        const canWithdraw = !withdrawn && remaining === 0n;
-        withdrawBtn.dataset.contractReady = String(canWithdraw);
-        withdrawBtn.disabled = !canWithdraw || busy;
-        withdrawBtn.title = withdrawn
-          ? "Principal has already been withdrawn"
-          : canWithdraw
-            ? "Withdraw principal from this unlocked position"
-            : "Available after the 1,825-day lock period";
-        withdrawBtn.addEventListener("click", () => withdrawPrincipal(i));
-
-        const claimBtn = createElement("button", "position-action-btn position-claim-btn", "Claim");
-        claimBtn.type = "button";
-        const claimAvailableAt = nextClaim === null ? null : BigInt(nextClaim);
-        const cooldownComplete = claimAvailableAt !== null && claimAvailableAt <= now;
-        const canClaim = reward > 0n && cooldownComplete;
-        claimBtn.dataset.contractReady = String(canClaim);
-        claimBtn.disabled = !canClaim || busy;
-        claimBtn.title = reward === 0n
-          ? "No staking reward is currently available"
-          : claimAvailableAt === null
-            ? "Unable to read the reward claim cooldown"
-            : !cooldownComplete
-              ? "Available after the 30-day claim cooldown"
-              : "Claim the available staking reward";
-        claimBtn.addEventListener("click", () => claimReward(i));
-
-        actions.append(withdrawBtn, claimBtn);
-        card.appendChild(actions);
-        box.appendChild(card);
       }
       setText("allPositionsCount", activeTotal.toString());
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
       updatePositionsTotal(totalStakedText);
       renderPositionsAssetAccordion(assetHoldings, totalStakedText);
-      const claimCooldownNote = nextClaim !== null && BigInt(nextClaim) > now
-        ? " Reward claims have one account-wide 30-day cooldown. You have already claimed once; the next claim is available after " + formatDate(nextClaim) + "."
-        : " Reward claims have one account-wide 30-day cooldown, shared by all your positions.";
-      setText("allPositionsNote", historyNote + claimCooldownNote);
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
       box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
