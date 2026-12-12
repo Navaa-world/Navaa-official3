@@ -1389,10 +1389,7 @@ if (referralInput) {
   let positionsUsdInr = null;
   const positionsEyeOpenIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
-  function updatePositionsClaimedReward(claimedRaw) {
-    const claimed = $("positionsTotalClaimedReward");
-    if (claimed) claimed.textContent = claimedRaw === null ? "— NAVAA" : formatAmount(claimedRaw) + " NAVAA";
-  }
+
 
   const positionsEyeClosedIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3-.5"/></svg>';
 
@@ -1652,7 +1649,6 @@ if (referralInput) {
     const box = $("allPositionsList");
     if (!box) return;
     if (!account || !staking || !provider) {
-      updatePositionsClaimedReward(null);
       positionsTotalAvailable = false;
       positionsTotalNavaa = 0;
       box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
@@ -1666,7 +1662,6 @@ if (referralInput) {
     try {
       const total = count ?? await staking.positionCount(account);
       if (total === 0n) {
-        updatePositionsClaimedReward(0n);
         positionsTotalAvailable = true;
         positionsTotalNavaa = 0;
         box.replaceChildren(emptyState("No staking positions yet", "Once you stake at least 1,000 NAVAA, each position will appear here separately."));
@@ -1710,11 +1705,9 @@ if (referralInput) {
         ]);
       }));
       const [claimedEventResult, positionReads] = await Promise.all([claimedEventsPromise, positionReadsPromise]);
-      let totalClaimedReward = 0n;
       for (const event of claimedEventResult.events) {
         const id = String(event.args.positionId ?? event.args[1]);
         const net = event.args.net ?? event.args[4] ?? 0n;
-        totalClaimedReward += net;
         claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
       }
       const now = currentTime();
@@ -1755,9 +1748,6 @@ if (referralInput) {
         });
 
       }
-      updatePositionsClaimedReward(
-        claimedEventResult.available ? totalClaimedReward : null
-      );
             setText("allPositionsCount", activeTotal.toString());
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
@@ -1768,7 +1758,6 @@ if (referralInput) {
       updatePositionsHoldingUsdtValues();
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
-      updatePositionsClaimedReward(null);
       box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
     }
   }
