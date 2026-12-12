@@ -6244,3 +6244,16 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pagePositions .positions-asset-locked-days{font-size:9px}
  #pagePositions .positions-asset-metric-value{font-size:12px}
 }
+
+
+/* 2026-12-12: All Positions expanded holding metrics — clearer Locked row */
+#pagePositions .positions-asset-locked-row .positions-asset-metric-label{
+  color:var(--text);font-size:15px;font-weight:650;
+}
+#pagePositions .positions-asset-locked-row .positions-asset-metric-value{
+  color:var(--text);font-size:17px;font-weight:750;
+}
+@media(max-width:600px){
+  #pagePositions .positions-asset-locked-row .positions-asset-metric-label{font-size:14px}
+  #pagePositions .positions-asset-locked-row .positions-asset-metric-value{font-size:16px}
+}
