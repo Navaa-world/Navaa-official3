@@ -930,16 +930,6 @@ button:focus-visible {
   margin-bottom: 25px;
 }
 
-.earn-page .earn-eyebrow,
-.earn-page .earn-info-eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--ec-accent);
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 1.5px;
-}
-
 .earn-page .earn-header h1 {
   margin: 0;
   color: var(--ec-text);
@@ -953,118 +943,6 @@ button:focus-visible {
   margin-top: 9px;
   color: var(--ec-muted);
   font-size: 13px;
-  line-height: 1.6;
-}
-
-.earn-page .earn-network {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  flex-shrink: 0;
-  padding: 10px 15px;
-  border: 1px solid var(--ec-border);
-  border-radius: 30px;
-  background: var(--ec-card);
-  color: var(--ec-text);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.earn-page .earn-network-dot,
-.earn-page .earn-network::before {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ec-green);
-  box-shadow: 0 0 9px rgba(14,203,129,.5);
-}
-
-.earn-page .earn-network::before {
-  content: "";
-}
-
-.earn-page .earn-network-dot {
-  display: none;
-}
-
-/* =================================
-   STATISTICS CARDS
-================================= */
-
-.earn-page .earn-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 32px;
-}
-
-.earn-page .earn-stat-card {
-  min-width: 0;
-  min-height: 116px;
-  padding: 19px;
-  border: 1px solid var(--ec-border);
-  border-radius: var(--ec-radius);
-  background:
-    linear-gradient(145deg, rgba(24,214,197,.055), transparent 75%),
-    var(--ec-card);
-  transition: border-color .2s ease, transform .2s ease;
-}
-
-.earn-page .earn-stat-card:hover {
-  border-color: var(--ec-accent);
-  transform: translateY(-2px);
-}
-
-.earn-page .earn-stat-card > span {
-  display: block;
-  margin-bottom: 13px;
-  color: var(--ec-muted);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.earn-page .earn-stat-card strong {
-  display: block;
-  overflow-wrap: anywhere;
-  color: var(--ec-text);
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 750;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-}
-
-.earn-page .earn-stat-card small {
-  display: block;
-  margin-top: 5px;
-  color: var(--ec-muted);
-  font-size: 10px;
-}
-
-/* =================================
-   SECTION HEADINGS
-================================= */
-
-.earn-page .earn-section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 30px 0 15px;
-}
-
-.earn-page .earn-section-heading h2 {
-  margin: 0;
-  color: var(--ec-text);
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: -.3px;
-}
-
-.earn-page .earn-section-heading p {
-  margin-top: 5px;
-  color: var(--ec-muted);
-  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1086,43 +964,6 @@ button:focus-visible {
   border-radius: var(--ec-radius);
   background: var(--ec-card);
   box-shadow: 0 5px 22px rgba(0,0,0,.07);
-}
-
-/* =================================
-   PANEL HEADINGS
-================================= */
-
-.earn-page .earn-panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.earn-page .earn-panel-heading h3 {
-  margin: 0;
-  color: var(--ec-text);
-  font-size: 16px;
-  font-weight: 750;
-}
-
-.earn-page .earn-panel-heading p {
-  margin-top: 5px;
-  color: var(--ec-muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.earn-page .earn-token-badge {
-  flex-shrink: 0;
-  padding: 7px 11px;
-  border: 1px solid rgba(24,214,197,.25);
-  border-radius: 8px;
-  background: rgba(24,214,197,.08);
-  color: var(--ec-accent);
-  font-size: 11px;
-  font-weight: 750;
 }
 
 /* =================================
@@ -1248,40 +1089,6 @@ button:focus-visible {
 }
 
 /* =================================
-   STAKING SUMMARY
-================================= */
-
-.earn-page .earn-stake-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  margin-top: 22px;
-  padding: 14px 0;
-  border-top: 1px solid var(--ec-border);
-  border-bottom: 1px solid var(--ec-border);
-}
-
-.earn-page .earn-stake-summary > div {
-  min-width: 0;
-}
-
-.earn-page .earn-stake-summary span {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--ec-muted);
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-.earn-page .earn-stake-summary strong {
-  display: block;
-  color: var(--ec-text);
-  font-size: 12px;
-  font-weight: 750;
-  overflow-wrap: anywhere;
-}
-
-/* =================================
    ACTION BUTTONS
 ================================= */
 
@@ -1329,97 +1136,6 @@ button:focus-visible {
   color: var(--ec-text);
 }
 
-.earn-page .earn-btn-full {
-  width: 100%;
-  margin-top: 12px;
-}
-
-.earn-page .earn-form-status {
-  min-height: 20px;
-  margin-top: 13px;
-  color: var(--ec-muted);
-  font-size: 11px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-/* =================================
-   STAKING INFORMATION PANEL
-================================= */
-
-.earn-page .earn-info-panel {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(24,214,197,.13), transparent 55%),
-    var(--ec-card);
-}
-
-.earn-page .earn-info-panel h3 {
-  margin: 0;
-  color: var(--ec-text);
-  font-size: 22px;
-  font-weight: 750;
-}
-
-.earn-page .earn-info-panel > p {
-  margin-top: 9px;
-  color: var(--ec-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.earn-page .earn-rate-display {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin: 23px 0 17px;
-  padding: 19px;
-  border: 1px solid rgba(24,214,197,.22);
-  border-radius: 12px;
-  background: rgba(24,214,197,.07);
-}
-
-.earn-page .earn-rate-display strong {
-  color: var(--ec-accent);
-  font-size: clamp(32px, 4vw, 42px);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.earn-page .earn-rate-display span {
-  color: var(--ec-muted);
-  font-size: 11px;
-}
-
-.earn-page .earn-info-list {
-  display: grid;
-}
-
-.earn-page .earn-info-list > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--ec-border);
-}
-
-.earn-page .earn-info-list > div:last-child {
-  border-bottom: 0;
-}
-
-.earn-page .earn-info-list span {
-  color: var(--ec-muted);
-  font-size: 11px;
-}
-
-.earn-page .earn-info-list strong {
-  color: var(--ec-text);
-  font-size: 12px;
-  text-align: right;
-}
-
 .earn-page .earn-info-note {
   margin-top: 13px;
   padding: 12px;
@@ -1428,16 +1144,6 @@ button:focus-visible {
   color: var(--ec-muted);
   font-size: 11px;
   line-height: 1.7;
-}
-
-/* =================================
-   POSITIONS PANEL
-================================= */
-
-.earn-page .earn-positions-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
 
 .earn-page .earn-empty-state {
@@ -1451,12 +1157,6 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-.earn-page .earn-empty-icon {
-  margin-bottom: 10px;
-  color: var(--ec-accent);
-  font-size: 27px;
-}
-
 .earn-page .earn-empty-state strong {
   display: block;
   color: var(--ec-text);
@@ -1468,204 +1168,6 @@ button:focus-visible {
   color: var(--ec-muted);
 }
 
-.earn-page .earn-count {
-  flex-shrink: 0;
-  padding: 6px 11px;
-  border: 1px solid var(--ec-border);
-  border-radius: 20px;
-  color: var(--ec-muted);
-  font-size: 11px;
-}
-
-/* Dynamic cards created by earn.js */
-
-.earn-page .earn-position-item,
-.earn-page .earn-reward-item {
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid var(--ec-border);
-  border-radius: 12px;
-  background: var(--ec-inner);
-}
-
-.earn-page .earn-item-top {
-  margin-bottom: 13px;
-  color: var(--ec-text);
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.earn-page .earn-item-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  color: var(--ec-muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.earn-page .earn-item-bottom strong {
-  color: var(--ec-text);
-  text-align: right;
-}
-
-.earn-page .earn-progress {
-  width: 100%;
-  height: 6px;
-  margin: 13px 0;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--ec-border);
-}
-
-.earn-page .earn-progress span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--ec-accent);
-}
-
-/* =================================
-   REWARD CENTER
-================================= */
-
-.earn-page .earn-reward-overview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-bottom: 18px;
-}
-
-.earn-page .earn-reward-overview > div {
-  min-width: 0;
-  padding: 17px;
-  border: 1px solid var(--ec-border);
-  border-radius: 11px;
-  background: var(--ec-inner);
-}
-
-.earn-page .earn-reward-overview span {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--ec-muted);
-  font-size: 11px;
-}
-
-.earn-page .earn-reward-overview strong {
-  display: block;
-  color: var(--ec-text);
-  font-size: 15px;
-  font-weight: 750;
-  overflow-wrap: anywhere;
-}
-
-.earn-page .earn-reward-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.earn-page .earn-reward-list > p {
-  grid-column: 1 / -1;
-  padding: 20px;
-  color: var(--ec-muted);
-  text-align: center;
-  font-size: 12px;
-}
-
-/* =================================
-   REFERRAL PANEL
-================================= */
-
-.earn-page .earn-referral-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-bottom: 20px;
-}
-
-.earn-page .earn-referral-top > div {
-  min-width: 0;
-  padding: 17px;
-  border: 1px solid var(--ec-border);
-  border-radius: 11px;
-  background: var(--ec-inner);
-}
-
-.earn-page .earn-referral-top span,
-.earn-page .earn-referral-address > span {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--ec-muted);
-  font-size: 11px;
-}
-
-.earn-page .earn-referral-top strong {
-  color: var(--ec-accent);
-  font-size: 20px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-
-.earn-page .earn-referral-address {
-  margin-bottom: 15px;
-}
-
-.earn-page .earn-referral-address > div {
-  display: flex;
-  align-items: stretch;
-  gap: 9px;
-}
-
-.earn-page .earn-referral-address input {
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--ec-border);
-  border-radius: 8px;
-  outline: none;
-  background: var(--ec-inner);
-  color: var(--ec-text);
-  font-size: 12px;
-}
-
-.earn-page .earn-referral-address button {
-  flex-shrink: 0;
-  min-width: 65px;
-  padding: 0 14px;
-  border: 1px solid var(--ec-border);
-  border-radius: 8px;
-  background: var(--ec-inner);
-  color: var(--ec-accent);
-  font-size: 12px;
-  font-weight: 750;
-}
-
-.earn-page .earn-referral-address button:disabled {
-  opacity: .4;
-}
-
-/* =================================
-   TRANSACTION HISTORY
-================================= */
-
-.earn-page .earn-history-header {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr .7fr;
-  gap: 10px;
-  padding: 13px 15px;
-  border-bottom: 1px solid var(--ec-border);
-  color: var(--ec-muted);
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.earn-page .earn-history-panel .earn-empty-state {
-  margin-top: 13px;
-}
-
 /* =================================
    TABLET RESPONSIVE
 ================================= */
@@ -1673,10 +1175,6 @@ button:focus-visible {
 @media (max-width: 1023px) {
   .earn-page {
     padding: 25px 18px 110px;
-  }
-
-  .earn-page .earn-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .earn-page .earn-main-grid {
@@ -1708,15 +1206,6 @@ button:focus-visible {
   .earn-page .earn-panel {
     padding: 19px;
   }
-
-  .earn-page .earn-section-heading {
-    margin-top: 25px;
-  }
-
-  .earn-page .earn-positions-list,
-  .earn-page .earn-reward-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* =================================
@@ -1734,68 +1223,12 @@ button:focus-visible {
     gap: 13px;
   }
 
-  .earn-page .earn-network {
-    padding: 8px 11px;
-  }
-
-  .earn-page .earn-stats {
-    gap: 9px;
-  }
-
-  .earn-page .earn-stat-card {
-    min-height: 105px;
-    padding: 13px;
-  }
-
-  .earn-page .earn-stat-card > span {
-    font-size: 10px;
-  }
-
-  .earn-page .earn-stat-card strong {
-    font-size: 17px;
-  }
-
   .earn-page .earn-panel {
     padding: 15px;
   }
 
-  .earn-page .earn-stake-summary {
-    gap: 6px;
-  }
-
-  .earn-page .earn-stake-summary span {
-    font-size: 9px;
-  }
-
-  .earn-page .earn-stake-summary strong {
-    font-size: 10px;
-  }
-
   .earn-page .earn-action-buttons {
     grid-template-columns: 1fr;
-  }
-
-  .earn-page .earn-referral-top,
-  .earn-page .earn-reward-overview {
-    grid-template-columns: 1fr;
-  }
-
-  .earn-page .earn-referral-address > div {
-    flex-wrap: wrap;
-  }
-
-  .earn-page .earn-referral-address input {
-    flex: 1 1 100%;
-  }
-
-  .earn-page .earn-referral-address button {
-    width: 100%;
-    min-height: 42px;
-  }
-
-  .earn-page .earn-history-header {
-    font-size: 10px;
-    padding: 11px 8px;
   }
 }
 
@@ -2440,17 +1873,14 @@ button:focus-visible {
   box-sizing: border-box;
   font-family: inherit;
 }
-.refer-page *, .refer-page *::before, .refer-page *::after { box-sizing: border-box; }
-.refer-header p, .refer-panel-heading p { color:var(--rf-muted); font-size:13px; margin:8px 0 0; line-height:1.55; }
-.refer-stat-card, .refer-panel { min-width:0; border:1px solid var(--rf-line); border-radius:16px; background:var(--rf-card); }
+.refer-page *, .refer-page *::before, .refer-page *::after { box-sizing: border-box; }.refer-panel-heading p{ color:var(--rf-muted); font-size:13px; margin:8px 0 0; line-height:1.55; }.refer-panel{ min-width:0; border:1px solid var(--rf-line); border-radius:16px; background:var(--rf-card); }
 .refer-panel { padding:22px; margin-top:15px; }
 .refer-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:19px; }
 .refer-panel-heading h2 { margin:0; font-size:17px; font-weight:650; }
 .refer-field-label { display:block; margin-bottom:8px; color:var(--rf-muted); font-size:12px; }
 .refer-link-row { display:flex; gap:9px; }
 .refer-link-row input { width:100%; min-width:0; height:46px; padding:0 13px; border:1px solid var(--rf-line); border-radius:10px; outline:none; background:var(--rf-bg); color:var(--rf-text); font:inherit; font-size:12px; }
-.refer-link-row input:focus { border-color:var(--rf-accent); }
-.refer-link-row button, .refer-share-row button { min-height:44px; padding:0 18px; border:0; border-radius:10px; background:var(--rf-accent); color:#07151a; font:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.refer-link-row input:focus { border-color:var(--rf-accent); }.refer-link-row button{ min-height:44px; padding:0 18px; border:0; border-radius:10px; background:var(--rf-accent); color:#07151a; font:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
 .refer-page button:disabled { opacity:.42; cursor:not-allowed; }
 .refer-reward-balance { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:18px; border:1px solid var(--rf-line); border-radius:12px; background:var(--rf-bg); }
 .refer-reward-balance span { display:block; color:var(--rf-muted); font-size:11px; }
@@ -2464,7 +1894,7 @@ button:focus-visible {
 .refer-history-item strong { display:block; font-size:12px; font-weight:600; }
 .refer-history-item small { display:block; margin-top:5px; color:var(--rf-muted); font-size:10px; }
 .refer-history-amount { text-align:right; font-size:12px; font-weight:650; white-space:nowrap; }
-@media(max-width:850px) { }
+
 @media(max-width:560px) {
  .refer-page { padding:22px 14px 112px; }
  .refer-panel { padding:17px 14px; border-radius:14px; }
@@ -2504,9 +1934,7 @@ button:focus-visible {
 .refer-page { max-width:1180px; padding-top:clamp(18px,3vw,34px); }
 .refer-panel { box-shadow:0 8px 28px rgba(0,0,0,.08); }
 .refer-panel-heading h2 { letter-spacing:-.25px; }
-.refer-link-row input { overflow:hidden; text-overflow:ellipsis; }
-.refer-link-row button,.refer-share-row button,.refer-withdraw-btn,.refer-amount-row button { transition:filter .18s ease,transform .18s ease; }
-.refer-link-row button:hover:not(:disabled),.refer-share-row button:hover:not(:disabled),.refer-withdraw-btn:hover:not(:disabled),.refer-amount-row button:hover:not(:disabled) { filter:brightness(1.08); transform:translateY(-1px); }
+.refer-link-row input { overflow:hidden; text-overflow:ellipsis; }.refer-link-row button, .refer-withdraw-btn, .refer-amount-row button{ transition:filter .18s ease,transform .18s ease; }.refer-link-row button:hover:not(:disabled), .refer-withdraw-btn:hover:not(:disabled), .refer-amount-row button:hover:not(:disabled){ filter:brightness(1.08); transform:translateY(-1px); }
 .refer-history-item { gap:16px; }
 .refer-history-amount { min-width:115px; }
 .refer-history-amount a { display:inline-block; margin-top:6px; font-size:10px; }
@@ -2520,10 +1948,8 @@ button:focus-visible {
  .refer-history-item { align-items:flex-start; }
  .refer-history-amount { min-width:100px; }
 }
-@media(max-width:360px) {
-}
-@media(prefers-reduced-motion:reduce) {
- .refer-stat-card,.refer-link-row button,.refer-share-row button,.refer-withdraw-btn,.refer-amount-row button { transition:none; }
+
+@media(prefers-reduced-motion:reduce) {.refer-link-row button, .refer-withdraw-btn, .refer-amount-row button{ transition:none; }
 }
 
 
@@ -2691,25 +2117,6 @@ button:focus-visible {
 }
 
 
-/* NAVAA Earn: compact separation below plan tile */
-.earn-page .earn-plan-divider {
-  width: 100%;
-  height: 1px;
-  margin: 0 0 18px;
-  background: linear-gradient(90deg,
-    transparent,
-    color-mix(in srgb, var(--plan-accent, #18d6c5) 28%, var(--ec-border)) 12%,
-    var(--ec-border) 50%,
-    color-mix(in srgb, var(--plan-accent, #18d6c5) 28%, var(--ec-border)) 88%,
-    transparent);
-  opacity: .9;
-}
-
-@media (max-width: 700px) {
-  .earn-page .earn-plan-divider {
-    margin-bottom: 14px;
-  }
-}
 
 
 /* Earn page: stake form is the only remaining main panel */
@@ -2751,16 +2158,8 @@ button:focus-visible {
   margin-top: 0;
 }
 
-#pageEarn .earn-stake-panel .earn-stake-summary {
-  margin-top: 14px;
-}
-
 #pageEarn .earn-stake-panel .earn-action-buttons {
   margin-top: 16px;
-}
-
-#pageEarn .earn-stake-panel .earn-form-status {
-  margin-bottom: 0;
 }
 
 @media (max-width: 700px) {
@@ -3162,9 +2561,7 @@ main {
   margin: 0 auto;
   padding: 20px 20px calc(92px + env(safe-area-inset-bottom));
   font-family: 'BinancePlex', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-}
-#pageExchange .ex-eyebrow,
-#pageExchange .ex-section-kicker {
+}#pageExchange .ex-section-kicker{
   display: flex;
   align-items: center;
   gap: 8px;
@@ -3181,18 +2578,14 @@ main {
   grid-template-columns: minmax(0, 1.18fr) minmax(260px, .82fr);
   align-items: start;
   gap: 14px;
-}
-#pageExchange .ex-trade-card,
-#pageExchange .ex-info-card {
+}#pageExchange .ex-trade-card{
   min-width: 0;
   border: 1px solid var(--line);
   border-radius: 17px;
   background: var(--surface);
   box-shadow: 0 12px 34px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.035);
 }
-#pageExchange .ex-trade-card { padding: 21px; }
-#pageExchange .ex-card-heading,
-#pageExchange .ex-side-heading {
+#pageExchange .ex-trade-card { padding: 21px; }#pageExchange .ex-card-heading{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3204,11 +2597,6 @@ main {
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -.35px;
-}
-#pageExchange .ex-mode-switch button.active {
-  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), color-mix(in srgb, var(--accent) 9%, var(--surface)));
-  color: var(--text);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 3px 12px rgba(0,0,0,.08);
 }
 #pageExchange .ex-amount-panel {
   padding: 13px 14px 12px;
@@ -3369,9 +2757,7 @@ main {
   display: grid;
   gap: 10px;
   margin: 16px 1px 14px;
-}
-#pageExchange .ex-quote-details > div,
-#pageExchange .ex-balance-row {
+}#pageExchange .ex-quote-details > div{
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3438,7 +2824,6 @@ main {
   transition: transform .25s ease, border-color .2s ease;
 }
 #pageExchange #exRefreshBtn:hover { transform: rotate(45deg); border-color: var(--accent); }
-#pageExchange .ex-balance-dot.navaa { background: #20d6c3; box-shadow: 0 0 8px rgba(32,214,195,.45); }
 
 @media (max-width: 760px) {
   #pageExchange .exchange-page { padding: 14px 14px calc(88px + env(safe-area-inset-bottom)); }
@@ -3454,13 +2839,9 @@ main {
   #pageExchange .ex-amount-panel { padding-inline: 10px; }
   #pageExchange .ex-token-choice { gap: 5px; font-size: 11px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #pageExchange .ex-market-card,
-  #pageExchange .ex-mode-switch button,
-  #pageExchange .ex-trade-button { transition: none; }
+@media (prefers-reduced-motion: reduce) {#pageExchange .ex-trade-button{ transition: none; }
 }
-@media (max-width: 520px) {
-}
+
 
 #pageExchange .ex-token-symbol-pol {
   color: #8247e5;
@@ -4325,10 +3706,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 .account-page-header { margin:4px 0 22px; }
 .account-eyebrow { display:block; margin-bottom:7px; color:var(--accent); font-size:10px; font-weight:800; letter-spacing:1.35px; }
 .account-page-header h1 { margin:0; color:var(--text); font-size:clamp(24px,4vw,31px); font-weight:700; letter-spacing:-.5px; }
-.account-page-header p { max-width:620px; margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
-.account-position-card,.account-history-panel,.account-placeholder-panel { min-width:0; padding:19px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--accent) 12%)); box-shadow:0 9px 28px rgba(0,0,0,.10); }
-.account-position-status,.account-status-pill { display:inline-flex; align-items:center; justify-content:center; min-height:25px; padding:5px 10px; border:1px solid rgba(24,214,197,.22); border-radius:20px; background:rgba(24,214,197,.08); color:var(--accent); font-size:10px; font-weight:700; white-space:nowrap; }
-.account-position-status.is-complete { color:var(--muted); border-color:var(--line); background:var(--surface2); }
+.account-page-header p { max-width:620px; margin:7px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }.account-history-panel, .account-placeholder-panel{ min-width:0; padding:19px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 88%,var(--accent) 12%)); box-shadow:0 9px 28px rgba(0,0,0,.10); }.account-status-pill{ display:inline-flex; align-items:center; justify-content:center; min-height:25px; padding:5px 10px; border:1px solid rgba(24,214,197,.22); border-radius:20px; background:rgba(24,214,197,.08); color:var(--accent); font-size:10px; font-weight:700; white-space:nowrap; }
 .account-data-note { margin:13px 2px 0; color:var(--muted); font-size:10px; line-height:1.55; }
 .account-empty-state,.account-loading { padding:28px 18px; border:1px dashed var(--line); border-radius:15px; color:var(--muted); text-align:center; background:color-mix(in srgb,var(--surface) 65%,transparent); }
 .account-empty-state strong { display:block; color:var(--text); font-size:14px; }
@@ -4345,8 +3723,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 .account-history-list { display:grid; gap:9px; }
 .account-history-list .earn-history-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:12px; border:1px solid var(--line); border-radius:11px; background:var(--surface2); color:var(--muted); font-size:11px; }
 .account-history-list .earn-history-item strong { color:var(--text); }
-.account-history-list .earn-history-note { color:var(--muted); font-size:10px; line-height:1.5; }
-[data-theme=light] .account-position-card,[data-theme=light] .account-history-panel,[data-theme=light] .account-placeholder-panel { box-shadow:0 8px 24px rgba(20,33,58,.055); }
+.account-history-list .earn-history-note { color:var(--muted); font-size:10px; line-height:1.5; }[data-theme=light] .account-history-panel, [data-theme=light] .account-placeholder-panel{ box-shadow:0 8px 24px rgba(20,33,58,.055); }
 .bottom-nav { min-height:76px; padding:7px 10px max(8px,env(safe-area-inset-bottom)); border-top:1px solid rgba(24,214,197,.16); background:rgba(8,13,28,.82); box-shadow:0 -8px 32px rgba(0,0,0,.22),0 -1px 16px rgba(24,214,197,.045); backdrop-filter:blur(24px) saturate(155%); -webkit-backdrop-filter:blur(24px) saturate(155%); }
 [data-theme=light] .bottom-nav { background:rgba(248,251,255,.84); border-top-color:rgba(24,160,150,.16); box-shadow:0 -8px 28px rgba(20,33,58,.09); }
 .bottom-nav-item { gap:5px; min-height:60px; border-radius:13px; font-size:10px; font-weight:650; letter-spacing:.05px; }
@@ -4639,14 +4016,9 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 }
 @media(prefers-reduced-motion:reduce) {
   .claim-coin-particle { animation:none; display:none; }
-}
-
-/* NAVAA Dashboard additions — overview cards and section shortcuts. */
-.dashboard-section,.dashboard-network-strip{width:100%;margin:22px 0 0}
-.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
-.dashboard-section-title-wrap h2,.dashboard-referral-copy h2{margin:0;color:var(--text);font-size:15px;line-height:1.3;font-weight:650;letter-spacing:-.2px}
-.dashboard-section-title-wrap p,.dashboard-referral-copy p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
-.dashboard-section-symbol svg,.dashboard-metric-icon svg,.dashboard-referral-icon svg,.dashboard-network-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}/* NAVAA Dashboard additions — overview cards and section shortcuts. */
+.dashboard-section{width:100%;margin:22px 0 0}
+.dashboard-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}.dashboard-referral-copy h2{margin:0;color:var(--text);font-size:15px;line-height:1.3;font-weight:650;letter-spacing:-.2px}.dashboard-referral-copy p{margin:3px 0 0;color:var(--muted);font-size:11px;line-height:1.45}.dashboard-metric-icon svg, .dashboard-referral-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dashboard-view-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;padding:7px 0 7px 8px;border:0;background:transparent;color:var(--accent);font:600 11px/1.2 'BinancePlex',sans-serif;cursor:pointer;white-space:nowrap}
 .dashboard-view-link span{font-size:18px;line-height:10px}
 .dashboard-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
@@ -4662,7 +4034,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 .dashboard-referral-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;color:var(--accent);background:rgba(24,214,197,.11)}
 .dashboard-referral-copy{display:flex;flex:1;flex-direction:column;min-width:0}
 .dashboard-referral-copy strong{margin-top:7px;color:var(--accent);font-size:10px;font-weight:650}
-@media(max-width:560px){.dashboard-section{margin-top:19px}.dashboard-section-heading{gap:6px;margin-bottom:11px}.dashboard-section-title-wrap h2,.dashboard-referral-copy h2{font-size:13px}.dashboard-section-title-wrap p,.dashboard-referral-copy p{font-size:10px}.dashboard-metric-grid{gap:7px}.dashboard-metric-card{min-height:112px;padding:10px 9px;border-radius:12px}.dashboard-metric-icon{width:26px;height:26px;margin-bottom:8px}.dashboard-metric-label{font-size:9px}.dashboard-metric-card>strong{font-size:clamp(10px,2.7vw,14px)}.dashboard-earn-plan{grid-template-columns:84px 1px minmax(0,1fr);gap:11px;padding:13px 11px}.dashboard-referral-card{gap:9px;padding:12px 10px}.dashboard-referral-icon{flex-basis:34px;width:34px;height:34px}.dashboard-referral-card .dashboard-view-link{font-size:10px;padding-left:2px}}
+@media(max-width:560px){.dashboard-section{margin-top:19px}.dashboard-section-heading{gap:6px;margin-bottom:11px}.dashboard-referral-copy h2{font-size:13px}.dashboard-referral-copy p{font-size:10px}.dashboard-metric-grid{gap:7px}.dashboard-metric-card{min-height:112px;padding:10px 9px;border-radius:12px}.dashboard-metric-icon{width:26px;height:26px;margin-bottom:8px}.dashboard-metric-label{font-size:9px}.dashboard-metric-card>strong{font-size:clamp(10px,2.7vw,14px)}.dashboard-earn-plan{grid-template-columns:84px 1px minmax(0,1fr);gap:11px;padding:13px 11px}.dashboard-referral-card{gap:9px;padding:12px 10px}.dashboard-referral-icon{flex-basis:34px;width:34px;height:34px}.dashboard-referral-card .dashboard-view-link{font-size:10px;padding-left:2px}}
 @media(max-width:360px){.dashboard-metric-card{padding:9px 7px}.dashboard-metric-card>strong{font-size:10px}.dashboard-earn-plan{grid-template-columns:74px 1px minmax(0,1fr);gap:8px}.dashboard-referral-card{flex-wrap:wrap}.dashboard-referral-copy{flex-basis:calc(100% - 55px)}.dashboard-referral-card .dashboard-view-link{margin-left:auto}}
 
 .dashboard-section-trigger{appearance:none;-webkit-appearance:none;padding:0;cursor:pointer;font:inherit;transition:transform .16s ease,filter .16s ease}.dashboard-section-trigger:active{transform:scale(.94)}.dashboard-section-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -5053,19 +4425,10 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(max-width:560px){
  .position-card-actions{gap:8px}
 }
-.navaa-position-card .position-card-actions{
-  margin-top:15px;
-}
-@media(max-width:560px){
-}
-@media(max-width:360px){
-}
-.navaa-position-card .position-card-actions{margin-top:13px}
-@media(max-width:560px){
- .navaa-position-card .position-card-actions{gap:8px}
-}
-@media(max-width:360px){
-}
+
+
+
+
 
 
 /* 2026-12-12: All Positions balance card and three quick actions */
@@ -5179,9 +4542,6 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 #pagePositions .positions-asset-details{padding:0 13px 12px;border-top:1px solid var(--line)}
 #pagePositions .positions-asset-detail{padding:12px 2px;border-bottom:1px solid var(--line)}
 #pagePositions .positions-asset-detail:last-child{border-bottom:0;padding-bottom:2px}
-#pagePositions .positions-asset-status.is-active{color:var(--accent)}
-#pagePositions .positions-asset-status.is-unlocked{color:#18a979}
-#pagePositions .positions-asset-status.is-complete{color:var(--muted)}
 #pagePositions .positions-asset-metric-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:6px 0}
 #pagePositions .positions-asset-metric-label-group{display:flex;align-items:baseline;gap:8px;min-width:0}
 #pagePositions .positions-asset-metric-label{color:var(--muted);font-size:12px;font-weight:500;line-height:1.4}
@@ -5342,15 +4702,13 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 }
 @keyframes earnHeroFloat{0%,100%{transform:translateY(0) rotateY(-17deg) rotateX(9deg)}50%{transform:translateY(-9px) rotateY(-9deg) rotateX(12deg)}}
 @keyframes earnHeroPulse{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
-@media(max-width:680px){}
-@media(max-width:360px){}
-@media(prefers-reduced-motion:reduce){}
+
+
+
 
 /* Mobile Earn hero: keep copy and NAVAA 3D coin side by side */
-@media(max-width:680px){
-}
-@media(max-width:380px){
-}
+
+
 
 
 /* NAVAA Earn — tighter, balanced page gutters across desktop and mobile */
