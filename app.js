@@ -1516,28 +1516,30 @@ if (referralInput) {
   let positionsAssetLiveTimer = null;
 
   function updatePositionsAssetLiveValues() {
-    const root = $("positionsAssetAccordion");
-    if (!root) return;
+    const roots = document.querySelectorAll("#positionsAssetAccordion, #positionsHoldingStatus");
+    if (!roots.length) return;
     const now = Math.floor(Date.now() / 1000);
-    root.querySelectorAll(".positions-asset-cumulative").forEach(value => {
-      try {
-        const principal = BigInt(value.dataset.principalRaw || "0");
-        const baseReward = BigInt(value.dataset.baseRewardRaw || "0");
-        const baseTime = Number(value.dataset.baseTime || now);
-        const unlockTime = Number(value.dataset.unlockTime || now);
-        const withdrawn = value.dataset.withdrawn === "true";
-        const accrualEnd = withdrawn ? baseTime : Math.min(now, unlockTime);
-        const elapsed = BigInt(Math.max(0, accrualEnd - baseTime));
-        const growth = principal * DAILY_RATE * elapsed / (10n ** 18n * 86400n);
-        value.textContent = formatAmount(baseReward + growth, 10);
-      } catch (error) {
-        console.warn("NAVAA live cumulative interest update failed:", error);
-      }
-    });
-    root.querySelectorAll(".positions-asset-locked-days").forEach(value => {
-      const started = Number(value.dataset.started || now);
-      const elapsedDays = Math.min(1825, Math.max(0, Math.floor((now - started) / 86400)));
-      value.textContent = elapsedDays + "/1825 Days";
+    roots.forEach(root => {
+      root.querySelectorAll(".positions-asset-cumulative").forEach(value => {
+        try {
+          const principal = BigInt(value.dataset.principalRaw || "0");
+          const baseReward = BigInt(value.dataset.baseRewardRaw || "0");
+          const baseTime = Number(value.dataset.baseTime || now);
+          const unlockTime = Number(value.dataset.unlockTime || now);
+          const withdrawn = value.dataset.withdrawn === "true";
+          const accrualEnd = withdrawn ? baseTime : Math.min(now, unlockTime);
+          const elapsed = BigInt(Math.max(0, accrualEnd - baseTime));
+          const growth = principal * DAILY_RATE * elapsed / (10n ** 18n * 86400n);
+          value.textContent = formatAmount(baseReward + growth, 10);
+        } catch (error) {
+          console.warn("NAVAA live cumulative interest update failed:", error);
+        }
+      });
+      root.querySelectorAll(".positions-asset-locked-days").forEach(value => {
+        const started = Number(value.dataset.started || now);
+        const elapsedDays = Math.min(1825, Math.max(0, Math.floor((now - started) / 86400)));
+        value.textContent = elapsedDays + "/1825 Days";
+      });
     });
   }
 
@@ -1638,6 +1640,7 @@ if (referralInput) {
       positionsAssetLiveTimer = null;
     }
     root.replaceChildren();
+    renderMyHoldingStatus(holdings);
     if (!account) {
       root.appendChild(createElement("div", "positions-assets-empty", "Connect wallet to view staked assets."));
       return;
@@ -1728,6 +1731,96 @@ if (referralInput) {
     root.appendChild(group);
     updatePositionsAssetLiveValues();
     positionsAssetLiveTimer = window.setInterval(updatePositionsAssetLiveValues, 1000);
+  }
+
+  function renderMyHoldingStatus(holdings) {
+    const root = $("positionsHoldingStatus");
+    if (!root) return;
+    root.replaceChildren();
+    if (!account) {
+      root.appendChild(createElement("div", "positions-assets-empty", "Connect wallet to view your holdings."));
+      return;
+    }
+    if (!holdings.length) {
+      root.appendChild(createElement("div", "positions-assets-empty", "No NAVAA holdings yet."));
+      return;
+    }
+    for (const holding of holdings) {
+      const group = createElement("section", "positions-asset-group positions-holding-card");
+      const toggle = createElement("button", "positions-asset-toggle positions-holding-toggle");
+      const detailsId = "positionsHoldingDetails" + holding.number;
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", detailsId);
+      const identity = createElement("span", "positions-asset-identity");
+      const logo = createElement("img", "positions-asset-logo");
+      logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
+      logo.alt = "NAVAA";
+      logo.loading = "lazy";
+      const name = createElement("span", "positions-asset-name");
+      name.append(createElement("strong", "", "NAVAA"),
+        createElement("small", "", "Position #" + holding.number + " · 1 holding"));
+      identity.append(logo, name);
+      const amount = createElement("strong", "positions-asset-total", holding.principal + " NAVAA");
+      const chevron = createElement("span", "positions-asset-chevron");
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+      toggle.append(identity, amount, chevron);
+
+      const details = createElement("div", "positions-asset-details positions-holding-details");
+      details.id = detailsId;
+      details.hidden = true;
+      const item = createElement("article", "positions-asset-detail is-clickable");
+      const openBalance = () => showPositionBalance(holding);
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("aria-label", "Open balance for NAVAA position " + holding.number);
+      item.addEventListener("click", openBalance);
+      item.addEventListener("keydown", event => {
+        if (event.target === item && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openBalance();
+        }
+      });
+      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row is-clickable");
+      lockedRow.setAttribute("role", "button");
+      lockedRow.setAttribute("tabindex", "0");
+      lockedRow.setAttribute("aria-label", "Open position balance");
+      lockedRow.addEventListener("click", event => { event.stopPropagation(); openBalance(); });
+      lockedRow.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault(); event.stopPropagation(); openBalance();
+        }
+      });
+      const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
+      lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
+      const lockedDays = createElement("small", "positions-asset-locked-days", "0/1825 Days");
+      lockedDays.dataset.started = holding.startedAt;
+      lockedLabelGroup.append(lockedDays);
+      lockedRow.append(lockedLabelGroup, createElement("strong", "positions-asset-metric-value", holding.principal));
+      const aprRow = createElement("div", "positions-asset-metric-row");
+      aprRow.append(createElement("span", "positions-asset-metric-label", "APR"),
+        createElement("strong", "positions-asset-metric-value", "≈25.55%"));
+      const interestRow = createElement("div", "positions-asset-metric-row");
+      const cumulative = createElement("strong", "positions-asset-metric-value positions-asset-cumulative", "0");
+      cumulative.dataset.principalRaw = holding.principalRaw;
+      cumulative.dataset.baseRewardRaw = holding.cumulativeRaw;
+      cumulative.dataset.baseTime = holding.liveBaseTime;
+      cumulative.dataset.unlockTime = holding.unlocksAt;
+      cumulative.dataset.withdrawn = String(holding.withdrawn);
+      interestRow.append(createElement("span", "positions-asset-metric-label", "Cumulative Interest"), cumulative);
+      item.append(lockedRow, aprRow, interestRow);
+      details.appendChild(item);
+
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        details.hidden = expanded;
+        group.classList.toggle("is-expanded", !expanded);
+      });
+      group.append(toggle, details);
+      root.appendChild(group);
+    }
   }
 
   async function renderAllPositions(count, nextClaim) {
