@@ -6738,3 +6738,31 @@ body.earn-keyboard-open #pageEarn .earn-stake-panel .earn-action-buttons{
 @media(max-width:380px){
   #pageEarn .earn-stake-panel .earn-action-buttons{padding-left:8px;padding-right:8px}
 }
+
+
+/* 2026-12-12: Earn — tighter top header spacing and full-page content scrolling */
+#pageEarn .earn-page{
+  padding-top:5px;
+  padding-bottom:calc(90px + env(safe-area-inset-bottom));
+}
+#pageEarn .earn-section-header{
+  min-height:40px;
+  margin-bottom:6px;
+}
+/* Let the active Summary / Rules panel expand naturally so the main page
+   scrolls as one surface; keep the fixed Approve / Stake bar independent. */
+#pageEarn .earn-info-content{
+  max-height:none;
+  overflow:visible;
+  overscroll-behavior: auto;
+  -webkit-overflow-scrolling:auto;
+  scrollbar-width:auto;
+}
+@media(max-width:700px){
+  #pageEarn .earn-page{padding-top:4px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  #pageEarn .earn-section-header{min-height:38px;margin-bottom:5px}
+}
+@media(max-width:380px){
+  #pageEarn .earn-page{padding-top:3px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  #pageEarn .earn-section-header{min-height:36px;margin-bottom:4px}
+}
