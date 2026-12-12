@@ -6420,3 +6420,35 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 @media(max-width:680px){#pageEarn .earn-hero{grid-template-columns:minmax(0,1fr);gap:2px;min-height:0;margin-bottom:20px;padding:21px 17px 14px;border-radius:17px}#pageEarn .earn-hero-art{min-height:190px;margin-top:0}#pageEarn .earn-hero h1{font-size:clamp(27px,7.5vw,36px)}#pageEarn .earn-hero-description{margin:10px 0 15px;font-size:12px;line-height:1.65}#pageEarn .earn-hero-facts{gap:6px}#pageEarn .earn-hero-fact{padding:9px 8px}#pageEarn .earn-hero-fact strong{font-size:16px}#pageEarn .earn-hero-fact span{font-size:9px}#pageEarn .earn-hero-disclaimer{font-size:8px;margin-top:10px}#pageEarn .earn-hero-coin{width:142px}#pageEarn .earn-hero-art-caption{bottom:0}}
 @media(max-width:360px){#pageEarn .earn-hero{padding:18px 12px 12px}#pageEarn .earn-hero-fact{padding:8px 6px}#pageEarn .earn-hero-fact strong{font-size:14px}#pageEarn .earn-hero-fact span{font-size:8px}#pageEarn .earn-hero-art{min-height:170px}#pageEarn .earn-hero-coin{width:128px}}
 @media(prefers-reduced-motion:reduce){#pageEarn .earn-hero-coin,#pageEarn .earn-hero-aura{animation:none}}
+
+/* Mobile Earn hero: keep copy and NAVAA 3D coin side by side */
+@media(max-width:680px){
+ #pageEarn .earn-hero{
+  grid-template-columns:minmax(0,1.28fr) minmax(104px,.72fr);
+  align-items:center;gap:4px;padding:16px 12px 13px;min-height:0;
+ }
+ #pageEarn .earn-hero-copy{grid-column:1;grid-row:1}
+ #pageEarn .earn-hero-art{grid-column:2;grid-row:1;min-height:178px;height:100%;margin:0}
+ #pageEarn .earn-hero-eyebrow{font-size:8px;letter-spacing:.8px;gap:5px;margin-bottom:9px}
+ #pageEarn .earn-hero-eyebrow i{width:6px;height:6px;flex:0 0 6px}
+ #pageEarn .earn-hero h1{font-size:clamp(20px,5.6vw,27px);line-height:1.12;letter-spacing:-.55px}
+ #pageEarn .earn-hero-description{font-size:10px;line-height:1.48;margin:8px 0 10px}
+ #pageEarn .earn-hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #pageEarn .earn-hero-fact{padding:6px 4px;gap:3px;border-radius:7px}
+ #pageEarn .earn-hero-fact strong{font-size:clamp(11px,3.4vw,14px)}
+ #pageEarn .earn-hero-fact span{font-size:7px;line-height:1.25}
+ #pageEarn .earn-hero-disclaimer{font-size:7px;line-height:1.35;margin-top:8px}
+ #pageEarn .earn-hero-coin{width:clamp(88px,25vw,124px);padding:6px}
+ #pageEarn .earn-hero-art-caption{font-size:7px;letter-spacing:1.3px;bottom:1px;white-space:nowrap}
+ #pageEarn .earn-hero-orbit{width:112%;max-width:160px}
+ #pageEarn .earn-hero-orbit-two{width:90%;max-width:132px}
+}
+@media(max-width:380px){
+ #pageEarn .earn-hero{grid-template-columns:minmax(0,1.3fr) minmax(94px,.7fr);padding:13px 9px 11px;gap:2px}
+ #pageEarn .earn-hero-art{min-height:158px}
+ #pageEarn .earn-hero-description{font-size:9px}
+ #pageEarn .earn-hero-fact{padding:5px 3px}
+ #pageEarn .earn-hero-fact span{font-size:6.5px}
+ #pageEarn .earn-hero-disclaimer{font-size:6.5px}
+ #pageEarn .earn-hero-coin{width:clamp(84px,24vw,104px)}
+}
