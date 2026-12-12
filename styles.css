@@ -6385,70 +6385,14 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   #pagePositions .positions-holding-toggle .positions-asset-total{font-size:14px}
   #pagePositions .positions-holding-usdt{font-size:9px}
 }
-
-/* NAVAA Earn futuristic responsive hero */
-#pageEarn .earn-hero{isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);align-items:center;gap:clamp(12px,3vw,42px);min-height:310px;margin:0 0 24px;padding:clamp(22px,3.3vw,38px);overflow:hidden;border:1px solid rgba(24,214,197,.2);border-radius:22px;background:radial-gradient(ellipse at 78% 48%,rgba(24,214,197,.2),transparent 38%),radial-gradient(ellipse at 5% 0%,rgba(59,104,190,.17),transparent 45%),linear-gradient(116deg,#0b1428,#0d1b31 54%,#0a1729);box-shadow:0 18px 48px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.05)}
-#pageEarn .earn-hero-copy{position:relative;z-index:3;min-width:0}
-#pageEarn .earn-hero-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:13px;color:#8debe1;font-size:10px;font-weight:750;letter-spacing:1.4px}
-#pageEarn .earn-hero-eyebrow i{width:7px;height:7px;border-radius:50%;background:#18d6c5;box-shadow:0 0 12px #18d6c5}
-#pageEarn .earn-hero h1{margin:0;color:#f4fbff;font-size:clamp(27px,3.6vw,43px);font-weight:750;line-height:1.12;letter-spacing:-1px}
-#pageEarn .earn-hero h1 span{color:#25d8c6;text-shadow:0 0 24px rgba(24,214,197,.22)}
-#pageEarn .earn-hero-description{max-width:540px;margin:13px 0 19px;color:#b8c7d9;font-size:clamp(12px,1.25vw,14px);line-height:1.75}
-#pageEarn .earn-hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:550px}
-#pageEarn .earn-hero-fact{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 11px;border:1px solid rgba(144,190,209,.14);border-radius:11px;background:rgba(255,255,255,.045);backdrop-filter:blur(8px)}
-#pageEarn .earn-hero-fact strong{color:#f3ffff;font-size:clamp(15px,1.7vw,20px);font-weight:750;line-height:1.1}
-#pageEarn .earn-hero-fact span{color:#a8bacb;font-size:10px;line-height:1.35}
-#pageEarn .earn-hero-disclaimer{max-width:550px;margin:12px 0 0;color:#8295aa;font-size:9px;line-height:1.55}
-#pageEarn .earn-hero-art{position:relative;display:grid;place-items:center;align-self:stretch;min-height:250px;min-width:0;overflow:hidden;perspective:900px}
-#pageEarn .earn-hero-grid{position:absolute;inset:0;opacity:.3;background-image:linear-gradient(rgba(75,203,198,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(75,203,198,.13) 1px,transparent 1px);background-size:27px 27px;mask-image:radial-gradient(ellipse,#000 12%,transparent 72%)}
-#pageEarn .earn-hero-aura{position:absolute;width:min(76%,270px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(24,214,197,.25),rgba(24,214,197,.08) 45%,transparent 72%);filter:blur(9px);animation:earnHeroPulse 4.8s ease-in-out infinite}
-#pageEarn .earn-hero-orbit{position:absolute;width:min(88%,310px);aspect-ratio:1;border:1px solid rgba(95,228,215,.23);border-radius:50%;transform:rotateX(67deg) rotateZ(-22deg);box-shadow:0 0 24px rgba(24,214,197,.08)}
-#pageEarn .earn-hero-orbit-two{width:min(72%,250px);border-color:rgba(118,151,255,.24);transform:rotateX(67deg) rotateZ(48deg)}
-#pageEarn .earn-hero-coin{position:relative;z-index:2;display:grid;place-items:center;width:clamp(142px,17vw,190px);aspect-ratio:1;border-radius:50%;padding:8px;background:linear-gradient(140deg,#b6fff4,#20d9c7 19%,#087f83 48%,#073d59 72%,#75f5e5);transform:rotateY(-17deg) rotateX(9deg);box-shadow:0 22px 38px rgba(0,0,0,.43),0 0 35px rgba(24,214,197,.27),inset 0 2px 3px rgba(255,255,255,.8),inset 0 -5px 9px rgba(0,0,0,.45);animation:earnHeroFloat 5s ease-in-out infinite}
-#pageEarn .earn-hero-coin:before{content:"";position:absolute;inset:5px;border:1px solid rgba(226,255,251,.7);border-radius:50%;box-shadow:inset 0 0 0 3px rgba(3,61,77,.3)}
-#pageEarn .earn-hero-coin-inner{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 35% 25%,#183d54,#071729 72%);box-shadow:inset 0 5px 14px rgba(0,0,0,.65)}
-#pageEarn .earn-hero-coin-inner img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 5px 9px rgba(0,0,0,.55))}
-#pageEarn .earn-hero-art-caption{position:absolute;z-index:3;bottom:8px;color:#8bbdbb;font-size:9px;font-weight:750;letter-spacing:2.4px}
-#pageEarn .earn-hero-art-caption i{padding:0 5px;color:#20d9c7;font-style:normal}
-#pageEarn .earn-hero-particle{position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;background:#6fffee;box-shadow:0 0 13px 3px rgba(24,214,197,.55)}
-#pageEarn .earn-hero-particle.p1{top:19%;left:20%}#pageEarn .earn-hero-particle.p2{top:30%;right:13%;width:4px;height:4px}#pageEarn .earn-hero-particle.p3{bottom:21%;left:16%;width:3px;height:3px}
 @keyframes earnHeroFloat{0%,100%{transform:translateY(0) rotateY(-17deg) rotateX(9deg)}50%{transform:translateY(-9px) rotateY(-9deg) rotateX(12deg)}}
 @keyframes earnHeroPulse{0%,100%{opacity:.72;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
-[data-theme="light"] #pageEarn .earn-hero{border-color:rgba(13,147,143,.18);background:radial-gradient(ellipse at 78% 48%,rgba(24,214,197,.19),transparent 38%),linear-gradient(116deg,#eaf7f8,#f2f7fc 55%,#e7f3f7);box-shadow:0 14px 36px rgba(35,76,93,.09)}
-[data-theme="light"] #pageEarn .earn-hero-eyebrow{color:#087f7b}[data-theme="light"] #pageEarn .earn-hero h1{color:#12283a}[data-theme="light"] #pageEarn .earn-hero-description{color:#52677a}
-[data-theme="light"] #pageEarn .earn-hero-fact{border-color:rgba(30,91,111,.13);background:rgba(255,255,255,.64)}[data-theme="light"] #pageEarn .earn-hero-fact strong{color:#15364a}[data-theme="light"] #pageEarn .earn-hero-fact span{color:#5b7181}[data-theme="light"] #pageEarn .earn-hero-disclaimer{color:#687d8d}[data-theme="light"] #pageEarn .earn-hero-grid{opacity:.24}[data-theme="light"] #pageEarn .earn-hero-art-caption{color:#477d7b}
-@media(max-width:680px){#pageEarn .earn-hero{grid-template-columns:minmax(0,1fr);gap:2px;min-height:0;margin-bottom:20px;padding:21px 17px 14px;border-radius:17px}#pageEarn .earn-hero-art{min-height:190px;margin-top:0}#pageEarn .earn-hero h1{font-size:clamp(27px,7.5vw,36px)}#pageEarn .earn-hero-description{margin:10px 0 15px;font-size:12px;line-height:1.65}#pageEarn .earn-hero-facts{gap:6px}#pageEarn .earn-hero-fact{padding:9px 8px}#pageEarn .earn-hero-fact strong{font-size:16px}#pageEarn .earn-hero-fact span{font-size:9px}#pageEarn .earn-hero-disclaimer{font-size:8px;margin-top:10px}#pageEarn .earn-hero-coin{width:142px}#pageEarn .earn-hero-art-caption{bottom:0}}
-@media(max-width:360px){#pageEarn .earn-hero{padding:18px 12px 12px}#pageEarn .earn-hero-fact{padding:8px 6px}#pageEarn .earn-hero-fact strong{font-size:14px}#pageEarn .earn-hero-fact span{font-size:8px}#pageEarn .earn-hero-art{min-height:170px}#pageEarn .earn-hero-coin{width:128px}}
-@media(prefers-reduced-motion:reduce){#pageEarn .earn-hero-coin,#pageEarn .earn-hero-aura{animation:none}}
+@media(max-width:680px){}
+@media(max-width:360px){}
+@media(prefers-reduced-motion:reduce){}
 
 /* Mobile Earn hero: keep copy and NAVAA 3D coin side by side */
 @media(max-width:680px){
- #pageEarn .earn-hero{
-  grid-template-columns:minmax(0,1.28fr) minmax(104px,.72fr);
-  align-items:center;gap:4px;padding:16px 12px 13px;min-height:0;
- }
- #pageEarn .earn-hero-copy{grid-column:1;grid-row:1}
- #pageEarn .earn-hero-art{grid-column:2;grid-row:1;min-height:178px;height:100%;margin:0}
- #pageEarn .earn-hero-eyebrow{font-size:8px;letter-spacing:.8px;gap:5px;margin-bottom:9px}
- #pageEarn .earn-hero-eyebrow i{width:6px;height:6px;flex:0 0 6px}
- #pageEarn .earn-hero h1{font-size:clamp(20px,5.6vw,27px);line-height:1.12;letter-spacing:-.55px}
- #pageEarn .earn-hero-description{font-size:10px;line-height:1.48;margin:8px 0 10px}
- #pageEarn .earn-hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- #pageEarn .earn-hero-fact{padding:6px 4px;gap:3px;border-radius:7px}
- #pageEarn .earn-hero-fact strong{font-size:clamp(11px,3.4vw,14px)}
- #pageEarn .earn-hero-fact span{font-size:7px;line-height:1.25}
- #pageEarn .earn-hero-disclaimer{font-size:7px;line-height:1.35;margin-top:8px}
- #pageEarn .earn-hero-coin{width:clamp(88px,25vw,124px);padding:6px}
- #pageEarn .earn-hero-art-caption{font-size:7px;letter-spacing:1.3px;bottom:1px;white-space:nowrap}
- #pageEarn .earn-hero-orbit{width:112%;max-width:160px}
- #pageEarn .earn-hero-orbit-two{width:90%;max-width:132px}
 }
 @media(max-width:380px){
- #pageEarn .earn-hero{grid-template-columns:minmax(0,1.3fr) minmax(94px,.7fr);padding:13px 9px 11px;gap:2px}
- #pageEarn .earn-hero-art{min-height:158px}
- #pageEarn .earn-hero-description{font-size:9px}
- #pageEarn .earn-hero-fact{padding:5px 3px}
- #pageEarn .earn-hero-fact span{font-size:6.5px}
- #pageEarn .earn-hero-disclaimer{font-size:6.5px}
- #pageEarn .earn-hero-coin{width:clamp(84px,24vw,104px)}
 }
