@@ -6325,19 +6325,61 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
 }
 
 
-/* 2026-12-12: All Positions currency selector and approximate INR value */
+/* 2026-12-12: All Positions currency selector — inline with amount, dropdown opens below */
+#pagePositions .positions-balance-card{position:relative;z-index:5;overflow:visible}
+#pagePositions .positions-balance-info{position:relative;z-index:6;overflow:visible}
 #pagePositions .positions-balance-label{font-size:15px;font-weight:400;color:#dce4f2}
 [data-theme="light"] #pagePositions .positions-balance-label{color:#526174}
-#pagePositions .positions-balance-value{display:flex;align-items:flex-end;gap:9px;min-width:0}
-#pagePositions #allPositionsTotalStaked{min-width:0;overflow-wrap:anywhere}
-#pagePositions .positions-currency-picker{position:relative;flex:0 0 auto;margin-bottom:4px}
-#pagePositions .positions-currency-button{display:inline-flex;align-items:center;gap:5px;padding:3px 2px;border:0;background:transparent;color:var(--text);font-size:13px;font-weight:500;line-height:1.2;cursor:pointer;white-space:nowrap}
-#pagePositions .positions-currency-button svg{width:9px;height:6px;transition:transform .2s ease}
+#pagePositions .positions-balance-value{
+  display:flex;align-items:baseline;flex-wrap:nowrap;gap:8px;min-width:0;
+  margin-top:5px;overflow:visible;white-space:nowrap
+}
+#pagePositions #allPositionsTotalStaked{display:inline-block;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#pagePositions .positions-currency-picker{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;margin:0;z-index:12}
+#pagePositions .positions-currency-button{
+  display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:2px 3px;
+  border:0;border-radius:6px;background:transparent;color:var(--text);
+  font:500 13px/1.2 'BinancePlex',sans-serif;cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;transition:color .18s ease,background .18s ease
+}
+#pagePositions .positions-currency-button:hover,
+#pagePositions .positions-currency-button[aria-expanded="true"]{color:var(--accent);background:var(--surface2)}
+#pagePositions .positions-currency-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#pagePositions .positions-currency-button svg{width:9px;height:6px;flex:0 0 auto;transition:transform .2s ease}
 #pagePositions .positions-currency-button[aria-expanded="true"] svg{transform:rotate(180deg)}
-#pagePositions .positions-currency-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;min-width:112px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.24)}
+#pagePositions .positions-currency-menu{
+  position:absolute;top:calc(100% + 7px);left:0;bottom:auto;z-index:40;
+  min-width:128px;padding:5px;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.28);
+  transform-origin:top left;animation:positionsCurrencyMenuIn .18s cubic-bezier(.2,.75,.25,1) both
+}
 #pagePositions .positions-currency-menu[hidden]{display:none!important}
-#pagePositions .positions-currency-menu button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--text);font-size:12px;text-align:left;cursor:pointer}
-#pagePositions .positions-currency-menu button:hover,#pagePositions .positions-currency-menu button.is-selected{background:var(--surface2)}
+#pagePositions .positions-currency-menu button{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;
+  min-height:36px;padding:8px 10px;border:0;border-radius:7px;background:transparent;
+  color:var(--text);font:500 12px/1.25 'BinancePlex',sans-serif;text-align:left;cursor:pointer;
+  transition:background .15s ease,color .15s ease
+}
+#pagePositions .positions-currency-menu button:hover,
+#pagePositions .positions-currency-menu button.is-selected{background:var(--surface2);color:var(--accent)}
+#pagePositions .positions-currency-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 #pagePositions .positions-currency-tick{min-width:12px;color:var(--accent);font-weight:700;text-align:right}
 #pagePositions .positions-balance-approx{margin-top:3px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.4;font-variant-numeric:tabular-nums}
-@media(max-width:600px){#pagePositions .positions-balance-label{font-size:13px}#pagePositions .positions-currency-button{font-size:12px}#pagePositions .positions-balance-approx{font-size:11px}}
+@keyframes positionsCurrencyMenuIn{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){
+  #pagePositions .positions-balance-label{font-size:13px}
+  #pagePositions .positions-balance-value{gap:6px;font-size:24px}
+  #pagePositions .positions-currency-button{min-height:26px;font-size:12px}
+  #pagePositions .positions-currency-menu{min-width:120px;top:calc(100% + 6px)}
+  #pagePositions .positions-currency-menu button{min-height:38px;font-size:12px}
+  #pagePositions .positions-balance-approx{font-size:11px}
+}
+@media(max-width:360px){
+  #pagePositions .positions-balance-card{padding-left:10px;padding-right:10px}
+  #pagePositions .positions-balance-value{gap:4px;font-size:21px}
+  #pagePositions .positions-currency-button{gap:3px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pagePositions .positions-currency-button svg{transition:none}
+  #pagePositions .positions-currency-menu{animation:none}
+}
