@@ -374,7 +374,6 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
             'refer',
             'exchange',
             'positions',
-            'claim',
             'history'
           ];
 
@@ -428,7 +427,7 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
           const pageName = event.state?.navaaPage;
           const currentPage = document.querySelector('.app-page.active')?.id
             ?.replace('page', '').toLowerCase();
-          if (pageName && ['dashboard','earn','refer','exchange','positions','claim','history'].includes(pageName)
+          if (pageName && ['dashboard','earn','refer','exchange','positions','history'].includes(pageName)
               && pageName !== currentPage) {
             showPage(pageName, true);
           }
@@ -557,27 +556,6 @@ function updateEarnEligibility(rawBalance, tokenDecimals) {
           button.addEventListener('click', () => {
             showPage(button.dataset.pageTarget);
 
-            if (button.dataset.pageTarget === 'claim') {
-              const oldRain = button.querySelector('.claim-coin-rain');
-              if (oldRain) oldRain.remove();
-
-              const rain = document.createElement('span');
-              rain.className = 'claim-coin-rain';
-              rain.setAttribute('aria-hidden', 'true');
-
-              for (let i = 0; i < 12; i++) {
-                const coin = document.createElement('span');
-                coin.className = 'claim-coin-particle';
-                coin.textContent = 'N';
-                coin.style.setProperty('--coin-x', (5 + i * 8) + '%');
-                coin.style.setProperty('--coin-delay', (i * 38) + 'ms');
-                coin.style.setProperty('--coin-drift', ((i % 2 ? 1 : -1) * (8 + (i % 4) * 5)) + 'px');
-                rain.appendChild(coin);
-              }
-
-              button.appendChild(rain);
-              window.setTimeout(() => rain.remove(), 1250);
-            }
           });
         });
 
