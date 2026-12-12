@@ -1388,17 +1388,118 @@ if (referralInput) {
   ========================================= */
 
   let allPositionsBalanceHidden = false;
+  let positionsTotalNavaa = 0;
+  let positionsBalanceCurrency = "NAVAA";
+  let positionsPolPerNavaa = null;
+  let positionsPolUsd = null;
+  let positionsUsdInr = null;
   const positionsEyeOpenIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
   const positionsEyeClosedIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3-.5"/></svg>';
-  function updatePositionsTotal(value) {
-    const amount = $("allPositionsTotalStaked");
-    if (amount) amount.textContent = allPositionsBalanceHidden ? "••••••••" : value;
+
+  function formatPositionsValue(value, currency) {
+    if (!Number.isFinite(value)) return "—";
+    const digits = currency === "NAVAA" ? 4 : currency === "INR" ? 2 : 4;
+    return value.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
   }
+
+  function getPositionsCurrencyValue() {
+    if (positionsBalanceCurrency === "NAVAA") return positionsTotalNavaa;
+    if (positionsPolPerNavaa === null || positionsPolUsd === null || positionsUsdInr === null) return null;
+    const polValue = positionsTotalNavaa * positionsPolPerNavaa;
+    if (positionsBalanceCurrency === "POL") return polValue;
+    if (positionsBalanceCurrency === "USDT") return polValue * positionsPolUsd;
+    return polValue * positionsPolUsd * positionsUsdInr;
+  }
+
+  function updatePositionsTotal() {
+    const amount = $("allPositionsTotalStaked");
+    const inr = $("allPositionsApproxInr");
+    const currencyValue = getPositionsCurrencyValue();
+    if (amount) {
+      amount.textContent = allPositionsBalanceHidden
+        ? "••••••••"
+        : currencyValue === null ? "—" : formatPositionsValue(currencyValue, positionsBalanceCurrency);
+    }
+    if (inr) {
+      const inrValue = positionsPolPerNavaa !== null && positionsPolUsd !== null && positionsUsdInr !== null
+        ? positionsTotalNavaa * positionsPolPerNavaa * positionsPolUsd * positionsUsdInr
+        : null;
+      inr.textContent = allPositionsBalanceHidden
+        ? "≈ ₹••••"
+        : inrValue === null ? "≈ ₹—" : "≈ ₹" + formatPositionsValue(inrValue, "INR");
+    }
+  }
+
+  async function refreshPositionsValuation() {
+    try {
+      const provider = new ethers.JsonRpcProvider("https://polygon.drpc.org");
+      const exchange = new ethers.Contract(
+        "0xf31f82837b89f4d9a37b8e700cb175893766dd8f",
+        ["function buyRate() view returns (uint256)"],
+        provider
+      );
+      const [rawRate, marketResponse, fxResponse] = await Promise.all([
+        exchange.buyRate(),
+        fetch("https://api.coingecko.com/api/v3/simple/price?ids=polygon-ecosystem-token&vs_currencies=usd"),
+        fetch("https://open.er-api.com/v6/latest/USD")
+      ]);
+      if (!marketResponse.ok || !fxResponse.ok) throw new Error("Market valuation feed unavailable");
+      const [market, fx] = await Promise.all([marketResponse.json(), fxResponse.json()]);
+      const polPerNavaa = Number(ethers.formatUnits(rawRate, 18));
+      const polUsd = Number(market?.["polygon-ecosystem-token"]?.usd);
+      const usdInr = Number(fx?.rates?.INR);
+      if (!(polPerNavaa > 0) || !(polUsd > 0) || !(usdInr > 0)) throw new Error("Invalid valuation feed");
+      positionsPolPerNavaa = polPerNavaa;
+      positionsPolUsd = polUsd;
+      positionsUsdInr = usdInr;
+      updatePositionsTotal();
+    } catch (error) {
+      console.warn("NAVAA position valuation unavailable:", error);
+      updatePositionsTotal();
+    }
+  }
+
+  const positionsCurrencyButton = $("positionsCurrencyButton");
+  const positionsCurrencyMenu = $("positionsCurrencyMenu");
+  function setPositionsCurrency(currency) {
+    if (!["NAVAA", "USDT", "POL", "INR"].includes(currency)) return;
+    positionsBalanceCurrency = currency;
+    const label = $("positionsCurrencyLabel");
+    if (label) label.textContent = currency;
+    positionsCurrencyMenu?.querySelectorAll("[data-position-currency]").forEach(option => {
+      const selected = option.dataset.positionCurrency === currency;
+      option.classList.toggle("is-selected", selected);
+      option.setAttribute("aria-checked", selected ? "true" : "false");
+      const tick = option.querySelector(".positions-currency-tick");
+      if (tick) tick.textContent = selected ? "✓" : "";
+    });
+    positionsCurrencyButton?.setAttribute("aria-expanded", "false");
+    if (positionsCurrencyMenu) positionsCurrencyMenu.hidden = true;
+    updatePositionsTotal();
+  }
+  positionsCurrencyButton?.addEventListener("click", event => {
+    event.stopPropagation();
+    const open = positionsCurrencyMenu?.hidden ?? true;
+    if (positionsCurrencyMenu) positionsCurrencyMenu.hidden = !open;
+    positionsCurrencyButton.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  positionsCurrencyMenu?.querySelectorAll("[data-position-currency]").forEach(option => {
+    option.addEventListener("click", () => setPositionsCurrency(option.dataset.positionCurrency));
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".positions-currency-picker")) {
+      if (positionsCurrencyMenu) positionsCurrencyMenu.hidden = true;
+      positionsCurrencyButton?.setAttribute("aria-expanded", "false");
+    }
+  });
+  setPositionsCurrency("NAVAA");
+  refreshPositionsValuation();
+  window.setInterval(refreshPositionsValuation, 300000);
   const positionsEyeButton = $("positionsBalanceVisibilityBtn");
   if (positionsEyeButton) {
     positionsEyeButton.addEventListener("click", () => {
       allPositionsBalanceHidden = !allPositionsBalanceHidden;
-      updatePositionsTotal(positionsEyeButton.dataset.actualValue || "—");
+      updatePositionsTotal();
       positionsEyeButton.innerHTML = allPositionsBalanceHidden ? positionsEyeClosedIcon : positionsEyeOpenIcon;
       positionsEyeButton.setAttribute("aria-label", allPositionsBalanceHidden ? "Show total staked balance" : "Hide total staked balance");
       positionsEyeButton.title = allPositionsBalanceHidden ? "Show balance" : "Hide balance";
@@ -1703,7 +1804,8 @@ if (referralInput) {
       setText("allPositionsCount", activeTotal.toString());
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
-      updatePositionsTotal(totalStakedText);
+      positionsTotalNavaa = Number(ethers.formatUnits(principalTotal, decimals));
+      updatePositionsTotal();
       renderPositionsAssetAccordion(assetHoldings, totalStakedText);
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
