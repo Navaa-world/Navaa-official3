@@ -1413,13 +1413,8 @@ if (referralInput) {
   }
 
   function updatePositionsHoldingUsdtValues() {
-    const showUsdt = positionsBalanceCurrency === "USDT";
     document.querySelectorAll("#positionsHoldingStatus .positions-holding-usdt").forEach(value => {
-      value.style.display = showUsdt ? "block" : "none";
-      if (!showUsdt) {
-        value.textContent = "";
-        return;
-      }
+      value.style.display = "block";
       if (positionsPolPerNavaa === null || positionsPolUsd === null) {
         value.textContent = "— USDT";
         return;
@@ -1699,8 +1694,7 @@ if (referralInput) {
       identity.append(logo, name);
       const amountWrap = createElement("span", "positions-holding-amount-wrap");
       const amount = createElement("strong", "positions-asset-total", holding.principal);
-      const usdtValue = createElement("small", "positions-holding-usdt", "");
-      usdtValue.style.display = "none";
+      const usdtValue = createElement("small", "positions-holding-usdt", "— USDT");
       usdtValue.dataset.principalRaw = holding.principalRaw;
       amountWrap.append(amount, usdtValue);
       const chevron = createElement("span", "positions-asset-chevron");
