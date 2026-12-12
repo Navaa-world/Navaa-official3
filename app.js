@@ -1388,6 +1388,19 @@ if (referralInput) {
   let positionsPolUsd = null;
   let positionsUsdInr = null;
   const positionsEyeOpenIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  function updatePositionsRewardSummary(generatedRaw, claimedRaw) {
+    const generated = $("positionsTotalGeneratedReward");
+    const claimed = $("positionsTotalClaimedReward");
+    if (generated) generated.textContent = generatedRaw === null ? "— NAVAA" : formatAmount(generatedRaw) + " NAVAA";
+    if (claimed) claimed.textContent = claimedRaw === null ? "— NAVAA" : formatAmount(claimedRaw) + " NAVAA";
+    if (generatedRaw === null && generated) {
+      delete generated.dataset.baseRewardRaw;
+      delete generated.dataset.baseTime;
+      delete generated.dataset.livePositions;
+    }
+  }
+
   const positionsEyeClosedIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a14 14 0 0 1-3 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 3-.5"/></svg>';
 
   function formatPositionsValue(value, currency) {
@@ -1532,6 +1545,24 @@ if (referralInput) {
     const roots = document.querySelectorAll("#positionsAssetAccordion, #positionsHoldingStatus");
     if (!roots.length) return;
     const now = Math.floor(Date.now() / 1000);
+    const generatedSummary = $("positionsTotalGeneratedReward");
+    if (generatedSummary?.dataset.baseRewardRaw !== undefined) {
+      try {
+        let liveTotal = BigInt(generatedSummary.dataset.baseRewardRaw || "0");
+        const baseTime = Number(generatedSummary.dataset.baseTime || now);
+        const livePositions = JSON.parse(generatedSummary.dataset.livePositions || "[]");
+        for (const position of livePositions) {
+          const principal = BigInt(position.principalRaw || "0");
+          const unlockTime = Number(position.unlocksAt || baseTime);
+          const accrualEnd = Math.min(now, unlockTime);
+          const elapsed = BigInt(Math.max(0, accrualEnd - baseTime));
+          liveTotal += principal * DAILY_RATE * elapsed / (10n ** 18n * 86400n);
+        }
+        generatedSummary.textContent = formatAmount(liveTotal, 10) + " NAVAA";
+      } catch (error) {
+        console.warn("NAVAA live total generated reward update failed:", error);
+      }
+    }
     roots.forEach(root => {
       root.querySelectorAll(".positions-asset-cumulative").forEach(value => {
         try {
@@ -1646,6 +1677,7 @@ if (referralInput) {
     const box = $("allPositionsList");
     if (!box) return;
     if (!account || !staking || !provider) {
+      updatePositionsRewardSummary(null, null);
       positionsTotalAvailable = false;
       positionsTotalNavaa = 0;
       box.replaceChildren(emptyState("Connect your wallet", "Connect a Polygon wallet to load your staking positions."));
@@ -1659,6 +1691,7 @@ if (referralInput) {
     try {
       const total = count ?? await staking.positionCount(account);
       if (total === 0n) {
+        updatePositionsRewardSummary(0n, 0n);
         positionsTotalAvailable = true;
         positionsTotalNavaa = 0;
         box.replaceChildren(emptyState("No staking positions yet", "Once you stake at least 1,000 NAVAA, each position will appear here separately."));
@@ -1674,11 +1707,19 @@ if (referralInput) {
       const claimedEventsPromise = (async () => {
         try {
           const latestBlock = await provider.getBlockNumber();
-          const fromBlock = Math.max(0, latestBlock - HISTORY_BLOCK_WINDOW);
-          return await staking.queryFilter(staking.filters.RewardClaimed(account), fromBlock, latestBlock);
+          const filter = staking.filters.RewardClaimed(account);
+          const events = [];
+          // Read the complete wallet history in bounded chunks so the lifetime
+          // claimed total is not limited to only the most recent 500,000 blocks.
+          for (let fromBlock = 0; fromBlock <= latestBlock; fromBlock += HISTORY_BLOCK_WINDOW) {
+            const toBlock = Math.min(latestBlock, fromBlock + HISTORY_BLOCK_WINDOW - 1);
+            const chunk = await staking.queryFilter(filter, fromBlock, toBlock);
+            events.push(...chunk);
+          }
+          return { events, available: true };
         } catch (eventError) {
-          console.warn("NAVAA claimed reward index unavailable:", eventError);
-          return [];
+          console.warn("NAVAA claimed reward history unavailable:", eventError);
+          return { events: [], available: false };
         }
       })();
       const positionReadsPromise = Promise.all(Array.from({ length: positionCount }, (_, index) => {
@@ -1688,32 +1729,47 @@ if (referralInput) {
           staking.previewReward(account, positionId)
         ]);
       }));
-      const [claimedEvents, positionReads] = await Promise.all([claimedEventsPromise, positionReadsPromise]);
-      for (const event of claimedEvents) {
+      const [claimedEventResult, positionReads] = await Promise.all([claimedEventsPromise, positionReadsPromise]);
+      let totalClaimedReward = 0n;
+      for (const event of claimedEventResult.events) {
         const id = String(event.args.positionId ?? event.args[1]);
         const net = event.args.net ?? event.args[4] ?? 0n;
+        totalClaimedReward += net;
         claimedByPosition.set(id, (claimedByPosition.get(id) || 0n) + net);
       }
       const now = currentTime();
       let principalTotal = 0n;
       let activeTotal = 0n;
+      let totalGeneratedReward = 0n;
+      let rewardDataComplete = true;
+      const liveRewardPositions = [];
       const assetHoldings = [];
       box.replaceChildren();
       for (let i = 0n; i < total; i++) {
         const [positionResult, rewardResult] = positionReads[Number(i)];
         if (positionResult.status !== "fulfilled" || rewardResult.status !== "fulfilled") {
+          rewardDataComplete = false;
           box.appendChild(emptyState("Position #" + (i + 1n) + " unavailable", "The contract read failed for this position. Refresh and try again."));
           continue;
         }
         const position = positionResult.value;
         const reward = rewardResult.value;
+        totalGeneratedReward += reward;
         const principal = position.principal ?? position[0];
         const started = BigInt(position.started ?? position[2]);
         const unlocksAt = BigInt(position.unlocksAt ?? position[3]);
         const withdrawn = position.principalWithdrawn ?? position[5];
         const claimed = claimedByPosition.get(String(i)) || 0n;
         const remaining = unlocksAt > now ? unlocksAt - now : 0n;
-        if (!withdrawn) { principalTotal += principal; activeTotal++; }
+        if (!withdrawn) {
+          principalTotal += principal;
+          activeTotal++;
+          liveRewardPositions.push({
+            principalRaw: principal.toString(),
+            unlocksAt: unlocksAt.toString(),
+            withdrawn: false
+          });
+        }
         assetHoldings.push({
           number: (i + 1n).toString(),
           principal: formatAmount(principal),
@@ -1728,6 +1784,16 @@ if (referralInput) {
         });
 
       }
+      updatePositionsRewardSummary(
+        rewardDataComplete ? totalGeneratedReward : null,
+        claimedEventResult.available ? totalClaimedReward : null
+      );
+      const generatedSummary = $("positionsTotalGeneratedReward");
+      if (generatedSummary && rewardDataComplete) {
+        generatedSummary.dataset.baseRewardRaw = totalGeneratedReward.toString();
+        generatedSummary.dataset.baseTime = now.toString();
+        generatedSummary.dataset.livePositions = JSON.stringify(liveRewardPositions);
+      }
       setText("allPositionsCount", activeTotal.toString());
       const totalStakedText = formatAmount(principalTotal);
       if (positionsEyeButton) positionsEyeButton.dataset.actualValue = totalStakedText;
@@ -1738,6 +1804,7 @@ if (referralInput) {
       updatePositionsHoldingUsdtValues();
     } catch (error) {
       console.error("NAVAA All Positions error:", error);
+      updatePositionsRewardSummary(null, null);
       box.replaceChildren(emptyState("Positions temporarily unavailable", showError(error)));
     }
   }
