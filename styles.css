@@ -6257,3 +6257,28 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
   #pagePositions .positions-asset-locked-row .positions-asset-metric-label{font-size:14px}
   #pagePositions .positions-asset-locked-row .positions-asset-metric-value{font-size:16px}
 }
+
+
+/* 2026-12-12: All Positions balance drill-in and centered lock duration */
+#pagePositions .positions-asset-locked-row{align-items:center}
+#pagePositions .positions-asset-metric-label-group{align-items:center}
+#pagePositions .positions-asset-locked-days{color:var(--text);font-size:12px;font-weight:550;line-height:1.2}
+#pagePositions .positions-asset-detail.is-clickable{cursor:pointer}
+#pagePositions .positions-asset-detail.is-clickable:focus-visible,
+#pagePositions .positions-asset-locked-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+#pagePositions .positions-asset-locked-row{cursor:pointer}
+#pagePositions .position-balance-view{min-height:55vh}
+#pagePositions .position-balance-header{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+#pagePositions .position-balance-header h2{margin:0;color:var(--text);font-size:20px;font-weight:650}
+#pagePositions .position-balance-back{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer}
+#pagePositions .position-balance-back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pagePositions .position-balance-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#pagePositions .position-balance-card span{color:var(--muted);font-size:13px}
+#pagePositions .position-balance-card strong{color:var(--text);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#pagePositions .position-balance-card small{color:var(--muted);font-size:12px}
+@media(max-width:600px){
+ #pagePositions .positions-asset-locked-days{font-size:11px}
+ #pagePositions .position-balance-header h2{font-size:18px}
+ #pagePositions .position-balance-card{padding:17px 14px}
+ #pagePositions .position-balance-card strong{font-size:24px}
+}
