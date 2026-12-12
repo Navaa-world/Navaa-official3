@@ -1633,102 +1633,14 @@ if (referralInput) {
   });
 
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
-    const root = $("positionsAssetAccordion");
-    if (!root) return;
     if (positionsAssetLiveTimer) {
       clearInterval(positionsAssetLiveTimer);
       positionsAssetLiveTimer = null;
     }
-    root.replaceChildren();
+    // The legacy By assets accordion is removed; keep the individual holding cards
+    // as the single source of the visible position details.
     renderMyHoldingStatus(holdings);
-    if (!account) {
-      root.appendChild(createElement("div", "positions-assets-empty", "Connect wallet to view staked assets."));
-      return;
-    }
-    if (!holdings.length) {
-      root.appendChild(createElement("div", "positions-assets-empty", "No NAVAA holdings yet."));
-      return;
-    }
-    const group = createElement("section", "positions-asset-group");
-    const toggle = createElement("button", "positions-asset-toggle");
-    toggle.type = "button";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "positionsAssetDetails");
-    const identity = createElement("span", "positions-asset-identity");
-    const logo = createElement("img", "positions-asset-logo");
-    logo.src = "https://navaa-world.github.io/Navaa-official3/input-logo.png";
-    logo.alt = "NAVAA";
-    const name = createElement("span", "positions-asset-name");
-    name.append(createElement("strong", "", "NAVAA"), createElement("small", "", holdings.filter(holding => holding.status !== "Withdrawn").length + " holdings"));
-    identity.append(logo, name);
-    const amount = createElement("strong", "positions-asset-total", totalStakedText);
-    const chevron = createElement("span", "positions-asset-chevron");
-    chevron.setAttribute("aria-hidden", "true");
-    chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
-    toggle.append(identity, amount, chevron);
-    const details = createElement("div", "positions-asset-details");
-    details.id = "positionsAssetDetails";
-    details.hidden = true;
-    for (const holding of holdings) {
-      const item = createElement("article", "positions-asset-detail is-clickable");
-      const openBalance = () => showPositionBalance(holding);
-      item.setAttribute("role", "button");
-      item.setAttribute("tabindex", "0");
-      item.setAttribute("aria-label", "Open balance for this NAVAA position");
-      item.addEventListener("click", openBalance);
-      item.addEventListener("keydown", event => {
-        if (event.target === item && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          openBalance();
-        }
-      });
-      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row is-clickable");
-      lockedRow.setAttribute("role", "button");
-      lockedRow.setAttribute("tabindex", "0");
-      lockedRow.setAttribute("aria-label", "Open position balance");
-      lockedRow.addEventListener("click", event => {
-        event.stopPropagation();
-        openBalance();
-      });
-      lockedRow.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          event.stopPropagation();
-          openBalance();
-        }
-      });
-      const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
-      lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
-      const lockedDays = createElement("small", "positions-asset-locked-days", "0/1825 Days");
-      lockedDays.dataset.started = holding.startedAt;
-      lockedLabelGroup.append(lockedDays);
-      lockedRow.append(lockedLabelGroup,
-        createElement("strong", "positions-asset-metric-value", holding.principal));
-
-      const aprRow = createElement("div", "positions-asset-metric-row");
-      aprRow.append(createElement("span", "positions-asset-metric-label", "APR"),
-        createElement("strong", "positions-asset-metric-value", "≈25.55%"));
-
-      const interestRow = createElement("div", "positions-asset-metric-row");
-      const cumulative = createElement("strong", "positions-asset-metric-value positions-asset-cumulative", "0");
-      cumulative.dataset.principalRaw = holding.principalRaw;
-      cumulative.dataset.baseRewardRaw = holding.cumulativeRaw;
-      cumulative.dataset.baseTime = holding.liveBaseTime;
-      cumulative.dataset.unlockTime = holding.unlocksAt;
-      cumulative.dataset.withdrawn = String(holding.withdrawn);
-      interestRow.append(createElement("span", "positions-asset-metric-label", "Cumulative Interest"), cumulative);
-
-      item.append(lockedRow, aprRow, interestRow);
-      details.appendChild(item);
-    }
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      details.hidden = expanded;
-      group.classList.toggle("is-expanded", !expanded);
-    });
-    group.append(toggle, details);
-    root.appendChild(group);
+    if (!account || !holdings.length) return;
     updatePositionsAssetLiveValues();
     positionsAssetLiveTimer = window.setInterval(updatePositionsAssetLiveValues, 1000);
   }
@@ -1758,10 +1670,9 @@ if (referralInput) {
       logo.alt = "NAVAA";
       logo.loading = "lazy";
       const name = createElement("span", "positions-asset-name");
-      name.append(createElement("strong", "", "NAVAA"),
-        createElement("small", "", "Position #" + holding.number + " · 1 holding"));
+      name.append(createElement("strong", "", "NAVAA"));
       identity.append(logo, name);
-      const amount = createElement("strong", "positions-asset-total", holding.principal + " NAVAA");
+      const amount = createElement("strong", "positions-asset-total", holding.principal);
       const chevron = createElement("span", "positions-asset-chevron");
       chevron.setAttribute("aria-hidden", "true");
       chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
