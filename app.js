@@ -1252,18 +1252,7 @@ pausedState = isPaused === true;
         };
       }
 
-    /*  const referralInput = $("earnReferrer");
-
-      if (referralInput) {
-        if (alreadyStaked === true) {
-          referralInput.value = "";
-          referralInput.placeholder = "Not required for subsequent stakes";
-          referralInput.disabled = true;
-        } else {
-          referralInput.disabled = false;
-          referralInput.placeholder = "Enter referrer's wallet address";
-        }
-      }  */
+    
 
        const referralInput = $("earnReferrer");
 
@@ -1300,11 +1289,7 @@ if (referralInput) {
 
        
 
-     /* const referralAddress = $("earnReferralLink");
-
-      if (referralAddress) {
-        referralAddress.value = account;
-      } */
+     
 
        const referralAddress = $("earnReferralLink");
        if (referralAddress) {
@@ -1969,49 +1954,6 @@ if (referralInput) {
      CLAIM STAKING REWARD
   ========================================= */
 
-  async function claimReward(positionId) {
-    if (busy) return;
-
-    try {
-      if (!account) throw new Error("Connect your wallet first.");
-
-      const nextClaim = await staking.nextRewardClaimAt(account);
-
-      if (nextClaim > currentTime()) {
-        throw new Error(
-          "Your 30-day reward claim cooldown is still active."
-        );
-      }
-
-      const preview = await staking.previewReward(account, positionId);
-
-      if (preview === 0n) {
-        throw new Error("No staking reward is available.");
-      }
-
-      setBusy(true);
-      setStatus("Please confirm reward claim in your wallet...");
-
-      const tx = await staking.claimStakingReward(positionId);
-
-      setStatus("Reward claim submitted. Waiting for confirmation...");
-
-      await tx.wait();
-
-      setStatus("Staking reward claimed successfully.");
-
-    } catch (error) {
-      const message = showError(error);
-      setStatus(message, true);
-      setText("allPositionsNote", message);
-
-    } finally {
-      setBusy(false);
-      await refreshDashboard();
-      await loadHistory();
-    }
-  }
-
   /* =========================================
      WITHDRAW PRINCIPAL
   ========================================= */
@@ -2098,35 +2040,7 @@ if (referralInput) {
      COPY REFERRAL ADDRESS
   ========================================= */
 
-/*  async function copyReferralAddress() {
-    if (!account) {
-      setReferralStatus("Connect your wallet first.", true);
-      return;
-    }
 
-    try {
-      const field = $("earnReferralLink");
-
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(account);
-      } else if (field) {
-        field.focus();
-        field.select();
-
-        if (!document.execCommand("copy")) {
-          throw new Error("Copy unavailable.");
-        }
-      }
-
-      setReferralStatus("Your referral wallet address has been copied.");
-
-    } catch (error) {
-      setReferralStatus(
-        "Copy failed. Please copy your address manually.",
-        true
-      );
-    }
-  } */
 
    async function copyReferralAddress() {
   if (!account) {
