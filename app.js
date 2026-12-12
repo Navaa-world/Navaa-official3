@@ -2644,8 +2644,17 @@ function bindWalletEvents() {
     }
   }
 
+  async function getLatestEventBlock(){
+    let lastError=null;
+    for(const p of eventProviders){
+      try{const block=await p.getBlockNumber();eventProvider=p;return block;}
+      catch(error){lastError=error;console.warn("Polygon latest-block RPC failed; trying fallback.",error);}
+    }
+    throw lastError||new Error("No Polygon RPC could provide the latest block.");
+  }
+
   async function loadAllReferralEvents(){
-    const latest=await eventProvider.getBlockNumber();
+    const latest=await getLatestEventBlock();
     if(lastScannedBlock===null){
       await findDeploymentBlock();
       lastScannedBlock=historyStart-1;
