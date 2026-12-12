@@ -6491,3 +6491,7 @@ main.navaa-refreshing > .navaa-pull-indicator .navaa-pull-label {
  #pagePositions .position-balance-date-row{gap:8px}
  #pagePositions .position-balance-date-row>strong{max-width:62%;overflow-wrap:anywhere}
 }
+
+/* Position Balance timeline contrast in both themes */
+[data-theme="dark"] #pagePositions .position-balance-timeline{height:3px;background:rgba(220,230,245,.30)}
+[data-theme="light"] #pagePositions .position-balance-timeline{height:3px;background:rgba(70,85,105,.18)}
