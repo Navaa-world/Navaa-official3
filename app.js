@@ -1412,7 +1412,26 @@ if (referralInput) {
     return polValue * positionsPolUsd * positionsUsdInr;
   }
 
+  function updatePositionsHoldingUsdtValues() {
+    document.querySelectorAll("#positionsHoldingStatus .positions-holding-usdt").forEach(value => {
+      if (positionsPolPerNavaa === null || positionsPolUsd === null) {
+        value.textContent = "≈ — USDT";
+        return;
+      }
+      try {
+        const principal = Number(ethers.formatUnits(BigInt(value.dataset.principalRaw || "0"), 18));
+        const usdt = principal * positionsPolPerNavaa * positionsPolUsd;
+        value.textContent = Number.isFinite(usdt)
+          ? "≈ " + formatPositionsValue(usdt, "USDT") + " USDT"
+          : "≈ — USDT";
+      } catch (_) {
+        value.textContent = "≈ — USDT";
+      }
+    });
+  }
+
   function updatePositionsTotal() {
+    updatePositionsHoldingUsdtValues();
     const amount = $("allPositionsTotalStaked");
     const inr = $("allPositionsApproxInr");
     const currencyValue = getPositionsCurrencyValue();
@@ -1672,11 +1691,15 @@ if (referralInput) {
       const name = createElement("span", "positions-asset-name");
       name.append(createElement("strong", "", "NAVAA"));
       identity.append(logo, name);
+      const amountWrap = createElement("span", "positions-holding-amount-wrap");
       const amount = createElement("strong", "positions-asset-total", holding.principal);
+      const usdtValue = createElement("small", "positions-holding-usdt", "≈ — USDT");
+      usdtValue.dataset.principalRaw = holding.principalRaw;
+      amountWrap.append(amount, usdtValue);
       const chevron = createElement("span", "positions-asset-chevron");
       chevron.setAttribute("aria-hidden", "true");
       chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
-      toggle.append(identity, amount, chevron);
+      toggle.append(identity, amountWrap, chevron);
 
       const details = createElement("div", "positions-asset-details positions-holding-details");
       details.id = detailsId;
