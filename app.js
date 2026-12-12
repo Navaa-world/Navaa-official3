@@ -1430,6 +1430,26 @@ if (referralInput) {
     });
   }
 
+  function showPositionBalance(holding) {
+    const overview = $("positionsOverviewContent");
+    const balanceView = $("positionBalanceView");
+    const balanceAmount = $("positionBalanceAmount");
+    if (!overview || !balanceView || !balanceAmount) return;
+    balanceAmount.textContent = holding.principal;
+    overview.hidden = true;
+    balanceView.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("positionBalanceBackBtn")?.addEventListener("click", () => {
+    const overview = $("positionsOverviewContent");
+    const balanceView = $("positionBalanceView");
+    if (!overview || !balanceView) return;
+    balanceView.hidden = true;
+    overview.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   function renderPositionsAssetAccordion(holdings, totalStakedText) {
     const root = $("positionsAssetAccordion");
     if (!root) return;
@@ -1467,8 +1487,33 @@ if (referralInput) {
     details.id = "positionsAssetDetails";
     details.hidden = true;
     for (const holding of holdings) {
-      const item = createElement("article", "positions-asset-detail");
-      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row");
+      const item = createElement("article", "positions-asset-detail is-clickable");
+      const openBalance = () => showPositionBalance(holding);
+      item.setAttribute("role", "button");
+      item.setAttribute("tabindex", "0");
+      item.setAttribute("aria-label", "Open balance for this NAVAA position");
+      item.addEventListener("click", openBalance);
+      item.addEventListener("keydown", event => {
+        if (event.target === item && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openBalance();
+        }
+      });
+      const lockedRow = createElement("div", "positions-asset-metric-row positions-asset-locked-row is-clickable");
+      lockedRow.setAttribute("role", "button");
+      lockedRow.setAttribute("tabindex", "0");
+      lockedRow.setAttribute("aria-label", "Open position balance");
+      lockedRow.addEventListener("click", event => {
+        event.stopPropagation();
+        openBalance();
+      });
+      lockedRow.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          openBalance();
+        }
+      });
       const lockedLabelGroup = createElement("span", "positions-asset-metric-label-group");
       lockedLabelGroup.append(createElement("span", "positions-asset-metric-label", "Locked"));
       const lockedDays = createElement("small", "positions-asset-locked-days", "0/1825 Days");
