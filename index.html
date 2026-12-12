@@ -355,13 +355,15 @@
               </div>
               <div class="refer-token-mark"><img src="https://navaa-world.github.io/Navaa-official3/input-logo.png" alt="NAVAA logo" width="44" height="44"></div>
             </div>
-            <label class="refer-field-label refer-amount-label" for="referWithdrawAmount">Withdrawal amount (NAVAA)</label>
-            <div class="refer-amount-row">
-              <input id="referWithdrawAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" autocomplete="off" disabled>
-              <button id="referMaxBtn" type="button" disabled>MAX</button>
+            <label class="refer-field-label refer-amount-label" for="referWithdrawAmount">Amount (NAVAA)</label>
+            <div class="refer-claim-row">
+              <div class="refer-amount-row">
+                <input id="referWithdrawAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" autocomplete="off" disabled>
+                <button id="referMaxBtn" type="button" disabled>MAX</button>
+              </div>
+              <button class="refer-withdraw-btn" id="referWithdrawBtn" type="button" disabled>Claim</button>
             </div>
             <p class="refer-amount-hint" id="referAmountHint">Enter an amount or choose MAX to withdraw your full available balance.</p>
-            <button class="refer-withdraw-btn" id="referWithdrawBtn" type="button" disabled>Confirm</button>
           </section>
 
           <section class="refer-panel refer-link-panel">
