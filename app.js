@@ -1460,17 +1460,10 @@ if (referralInput) {
           : "Your NAVAA remains locked until the 1,825-day period is complete.";
     }
 
-    overview.hidden = false;
     balanceView.hidden = false;
-    overview.classList.remove("is-balance-entering", "is-balance-leaving");
     balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
     void balanceView.offsetWidth;
-    overview.classList.add("is-balance-leaving");
     balanceView.classList.add("is-balance-entering");
-    window.setTimeout(() => {
-      overview.hidden = true;
-      overview.classList.remove("is-balance-leaving");
-    }, 500);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1478,16 +1471,12 @@ if (referralInput) {
     const overview = $("positionsOverviewContent");
     const balanceView = $("positionBalanceView");
     if (!overview || !balanceView) return;
-    overview.hidden = false;
-    overview.classList.remove("is-balance-entering", "is-balance-leaving");
     balanceView.classList.remove("is-balance-entering", "is-balance-leaving");
-    void overview.offsetWidth;
-    overview.classList.add("is-balance-entering");
+    void balanceView.offsetWidth;
     balanceView.classList.add("is-balance-leaving");
     window.setTimeout(() => {
       balanceView.hidden = true;
       balanceView.classList.remove("is-balance-leaving");
-      overview.classList.remove("is-balance-entering");
       selectedPositionHolding = null;
     }, 500);
     window.scrollTo({ top: 0, behavior: "instant" });
